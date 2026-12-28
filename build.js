@@ -1,12 +1,14 @@
 import fs from "node:fs";
 import { build } from "esbuild";
-import { generate, hash } from "./generator.js";
+import { generate, hash, structural } from "./generator.js";
 import assert from "node:assert/strict";
 const read = (f) => fs.readFileSync(f, "utf8"),
   json = (f) => JSON.parse(read(f));
 const data = json("src/data.json"),
   manifest = json("src/manifest.json"),
-  day = "2026-12-27";
+  day = data.release.packagedAt;
+for(const file of ["package.json","package-lock.json"])assert.equal(json(file).version,data.version)
+assert.equal(json("package-lock.json").packages[""].version,data.version)
 const rules = generate(data, day);
 assert.equal(hash(read("src/data.json")), read("approved.sha256").trim());
 assert.equal(data.version, manifest.version);
@@ -32,6 +34,11 @@ if (rules.length) {
       { id: "curated", enabled: true, path: "rules/curated.json" },
     ],
   };
+}
+manifest.declarative_net_request??={rule_resources:[]}
+for(const [id,items] of Object.entries(structural(data))){
+ const path="rules/"+id+".json";put(path,items)
+ manifest.declarative_net_request.rule_resources.push({id,enabled:true,path})
 }
 put("manifest.json", manifest);
 for (const l of ["en", "zh_CN"])
@@ -72,7 +79,7 @@ put(
     data.sources.map((s) => s.attribution + " · " + s.referenceUrl).join("\n"),
 );
 put("release.json", {
-  schemaVersion: 1,
+  schemaVersion: 2,rulesPublishedAt:data.release.rulesPublishedAt,
   version: data.version,
   generatedAt: day,
   sourceVersions: {
@@ -80,7 +87,7 @@ put("release.json", {
     tldts: json("node_modules/tldts/package.json").version,
   },
   counts: Object.fromEntries(
-    ["brands", "sensitive", "threats"].map((k) => [k, data[k].length]),
+    ["brands", "sensitive", "threats","structuralRules"].map((k) => [k, data[k].length]),
   ),
   hashes: {
     data: hash(read("src/data.json")),

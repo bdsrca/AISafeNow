@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "brands": [
     {
       "id": "td",
@@ -30,7 +30,11 @@
       "sourceRefs": [
         "td"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "group": "bank",
+      "aliases": [
+        "TD"
+      ]
     },
     {
       "id": "rbc",
@@ -61,7 +65,11 @@
       "sourceRefs": [
         "rbc"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "group": "bank",
+      "aliases": [
+        "RBC"
+      ]
     },
     {
       "id": "bmo",
@@ -92,7 +100,11 @@
       "sourceRefs": [
         "bmo"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "group": "bank",
+      "aliases": [
+        "BMO"
+      ]
     },
     {
       "id": "cibc",
@@ -123,7 +135,11 @@
       "sourceRefs": [
         "cibc"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "group": "bank",
+      "aliases": [
+        "CIBC"
+      ]
     },
     {
       "id": "scotiabank",
@@ -154,7 +170,11 @@
       "sourceRefs": [
         "scotiabank"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "group": "bank",
+      "aliases": [
+        "Scotiabank"
+      ]
     },
     {
       "id": "cra",
@@ -181,7 +201,11 @@
       "sourceRefs": [
         "cra"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "group": "gov",
+      "aliases": [
+        "CRA"
+      ]
     },
     {
       "id": "ircc",
@@ -208,7 +232,11 @@
       "sourceRefs": [
         "ircc"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "group": "gov",
+      "aliases": [
+        "IRCC"
+      ]
     },
     {
       "id": "canadapost",
@@ -240,7 +268,13 @@
       "sourceRefs": [
         "canadapost"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "group": "life",
+      "aliases": [
+        "Canada Post",
+        "canadapost",
+        "Postes Canada"
+      ]
     },
     {
       "id": "microsoft",
@@ -275,7 +309,11 @@
       "sourceRefs": [
         "microsoft"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "group": "account",
+      "aliases": [
+        "Microsoft"
+      ]
     },
     {
       "id": "google",
@@ -305,6 +343,687 @@
       ],
       "sourceRefs": [
         "google"
+      ],
+      "reviewedAt": "2026-12-27",
+      "group": "account",
+      "aliases": [
+        "Google"
+      ]
+    },
+    {
+      "id": "interac",
+      "region": "CA",
+      "names": [
+        "Interac"
+      ],
+      "aliases": [
+        "Interac"
+      ],
+      "group": "bank",
+      "hostRules": [
+        {
+          "host": "www.interac.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "interac.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "interac",
+          "url": "https://www.interac.ca/en/"
+        }
+      ],
+      "sourceRefs": [
+        "interac"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "tangerine",
+      "region": "CA",
+      "names": [
+        "Tangerine"
+      ],
+      "aliases": [
+        "Tangerine"
+      ],
+      "group": "bank",
+      "hostRules": [
+        {
+          "host": "www.tangerine.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "tangerine.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "tangerine",
+          "url": "https://www.tangerine.ca/en/personal"
+        }
+      ],
+      "sourceRefs": [
+        "tangerine"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "simplii",
+      "region": "CA",
+      "names": [
+        "Simplii"
+      ],
+      "aliases": [
+        "Simplii",
+        "Simplii Financial"
+      ],
+      "group": "bank",
+      "hostRules": [
+        {
+          "host": "www.simplii.com",
+          "scope": "exact"
+        },
+        {
+          "host": "simplii.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "simplii",
+          "url": "https://www.simplii.com/en/home.html"
+        }
+      ],
+      "sourceRefs": [
+        "simplii"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "nationalbank",
+      "region": "CA",
+      "names": [
+        "National Bank"
+      ],
+      "aliases": [
+        "National Bank",
+        "Banque Nationale",
+        "NBC"
+      ],
+      "group": "bank",
+      "hostRules": [
+        {
+          "host": "www.nbc.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "nbc.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "nationalbank",
+          "url": "https://www.nbc.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "nationalbank"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "desjardins",
+      "region": "CA",
+      "names": [
+        "Desjardins"
+      ],
+      "aliases": [
+        "Desjardins"
+      ],
+      "group": "bank",
+      "hostRules": [
+        {
+          "host": "www.desjardins.com",
+          "scope": "exact"
+        },
+        {
+          "host": "desjardins.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "desjardins",
+          "url": "https://www.desjardins.com/en.html"
+        }
+      ],
+      "sourceRefs": [
+        "desjardins"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "fedex",
+      "region": "CA",
+      "names": [
+        "FedEx"
+      ],
+      "aliases": [
+        "FedEx"
+      ],
+      "group": "life",
+      "hostRules": [
+        {
+          "host": "www.fedex.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "fedex",
+          "url": "https://www.fedex.com/en-ca/home.html"
+        }
+      ],
+      "sourceRefs": [
+        "fedex"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "purolator",
+      "region": "CA",
+      "names": [
+        "Purolator"
+      ],
+      "aliases": [
+        "Purolator"
+      ],
+      "group": "life",
+      "hostRules": [
+        {
+          "host": "www.purolator.com",
+          "scope": "exact"
+        },
+        {
+          "host": "purolator.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "purolator",
+          "url": "https://www.purolator.com/en"
+        }
+      ],
+      "sourceRefs": [
+        "purolator"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "rogers",
+      "region": "CA",
+      "names": [
+        "Rogers"
+      ],
+      "aliases": [
+        "Rogers"
+      ],
+      "group": "life",
+      "hostRules": [
+        {
+          "host": "www.rogers.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "rogers",
+          "url": "https://www.rogers.com/"
+        }
+      ],
+      "sourceRefs": [
+        "rogers"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "bell",
+      "region": "CA",
+      "names": [
+        "Bell"
+      ],
+      "aliases": [
+        "Bell"
+      ],
+      "group": "life",
+      "hostRules": [
+        {
+          "host": "www.bell.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "bell.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "bell",
+          "url": "https://www.bell.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "bell"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "telus",
+      "region": "CA",
+      "names": [
+        "TELUS"
+      ],
+      "aliases": [
+        "TELUS"
+      ],
+      "group": "life",
+      "hostRules": [
+        {
+          "host": "www.telus.com",
+          "scope": "exact"
+        },
+        {
+          "host": "telus.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "telus",
+          "url": "https://www.telus.com/en"
+        }
+      ],
+      "sourceRefs": [
+        "telus"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "apple",
+      "region": "CA",
+      "names": [
+        "Apple"
+      ],
+      "aliases": [
+        "Apple"
+      ],
+      "group": "account",
+      "hostRules": [
+        {
+          "host": "www.apple.com",
+          "scope": "exact"
+        },
+        {
+          "host": "apple.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "apple",
+          "url": "https://www.apple.com/ca/"
+        }
+      ],
+      "sourceRefs": [
+        "apple"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "icloud",
+      "region": "CA",
+      "names": [
+        "iCloud"
+      ],
+      "aliases": [
+        "iCloud"
+      ],
+      "group": "account",
+      "hostRules": [
+        {
+          "host": "www.icloud.com",
+          "scope": "exact"
+        },
+        {
+          "host": "icloud.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "icloud",
+          "url": "https://www.icloud.com/"
+        }
+      ],
+      "sourceRefs": [
+        "icloud"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "msca",
+      "region": "CA",
+      "names": [
+        "My Service Canada Account"
+      ],
+      "aliases": [
+        "My Service Canada Account",
+        "MSCA",
+        "Mon dossier Service Canada"
+      ],
+      "group": "gov",
+      "hostRules": [
+        {
+          "host": "www.canada.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "msca",
+          "url": "https://www.canada.ca/en/employment-social-development/services/my-account.html"
+        }
+      ],
+      "sourceRefs": [
+        "msca"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "vancity",
+      "region": "CA",
+      "names": [
+        "Vancity"
+      ],
+      "aliases": [
+        "Vancity"
+      ],
+      "group": "bank",
+      "hostRules": [
+        {
+          "host": "www.vancity.com",
+          "scope": "exact"
+        },
+        {
+          "host": "vancity.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "vancity",
+          "url": "https://www.vancity.com/"
+        }
+      ],
+      "sourceRefs": [
+        "vancity"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "atbfinancial",
+      "region": "CA",
+      "names": [
+        "ATB Financial"
+      ],
+      "aliases": [
+        "ATB Financial",
+        "ATB"
+      ],
+      "group": "bank",
+      "hostRules": [
+        {
+          "host": "www.atb.com",
+          "scope": "exact"
+        },
+        {
+          "host": "atb.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "atbfinancial",
+          "url": "https://www.atb.com/personal/"
+        }
+      ],
+      "sourceRefs": [
+        "atbfinancial"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "freedommobile",
+      "region": "CA",
+      "names": [
+        "Freedom Mobile"
+      ],
+      "aliases": [
+        "Freedom Mobile"
+      ],
+      "group": "life",
+      "hostRules": [
+        {
+          "host": "www.freedommobile.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "freedommobile.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "freedommobile",
+          "url": "https://www.freedommobile.ca/en-CA"
+        }
+      ],
+      "sourceRefs": [
+        "freedommobile"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "koodomobile",
+      "region": "CA",
+      "names": [
+        "Koodo Mobile"
+      ],
+      "aliases": [
+        "Koodo Mobile"
+      ],
+      "group": "life",
+      "hostRules": [
+        {
+          "host": "www.koodomobile.com",
+          "scope": "exact"
+        },
+        {
+          "host": "koodomobile.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "koodomobile",
+          "url": "https://www.koodomobile.com/en"
+        }
+      ],
+      "sourceRefs": [
+        "koodomobile"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "sasktel",
+      "region": "CA",
+      "names": [
+        "SaskTel"
+      ],
+      "aliases": [
+        "SaskTel"
+      ],
+      "group": "life",
+      "hostRules": [
+        {
+          "host": "www.sasktel.com",
+          "scope": "exact"
+        },
+        {
+          "host": "sasktel.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "sasktel",
+          "url": "https://www.sasktel.com/"
+        }
+      ],
+      "sourceRefs": [
+        "sasktel"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "wealthsimple",
+      "region": "CA",
+      "names": [
+        "Wealthsimple"
+      ],
+      "aliases": [
+        "Wealthsimple"
+      ],
+      "group": "bank",
+      "hostRules": [
+        {
+          "host": "www.wealthsimple.com",
+          "scope": "exact"
+        },
+        {
+          "host": "wealthsimple.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "wealthsimple",
+          "url": "https://www.wealthsimple.com/en-ca"
+        }
+      ],
+      "sourceRefs": [
+        "wealthsimple"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "dropbox",
+      "region": "CA",
+      "names": [
+        "Dropbox"
+      ],
+      "aliases": [
+        "Dropbox"
+      ],
+      "group": "account",
+      "hostRules": [
+        {
+          "host": "www.dropbox.com",
+          "scope": "exact"
+        },
+        {
+          "host": "dropbox.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dropbox",
+          "url": "https://www.dropbox.com/"
+        }
+      ],
+      "sourceRefs": [
+        "dropbox"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "github",
+      "region": "CA",
+      "names": [
+        "GitHub"
+      ],
+      "aliases": [
+        "GitHub"
+      ],
+      "group": "account",
+      "hostRules": [
+        {
+          "host": "github.com",
+          "scope": "exact"
+        },
+        {
+          "host": "www.github.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "github",
+          "url": "https://github.com/"
+        }
+      ],
+      "sourceRefs": [
+        "github"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "proton",
+      "region": "CA",
+      "names": [
+        "Proton"
+      ],
+      "aliases": [
+        "Proton",
+        "Proton Mail"
+      ],
+      "group": "account",
+      "hostRules": [
+        {
+          "host": "proton.me",
+          "scope": "exact"
+        },
+        {
+          "host": "www.proton.me",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "proton",
+          "url": "https://proton.me/"
+        }
+      ],
+      "sourceRefs": [
+        "proton"
       ],
       "reviewedAt": "2026-12-27"
     }
@@ -471,6 +1190,348 @@
       "rights": "verification-only",
       "checkedAt": "2026-12-27",
       "attribution": "Canadian Anti-Fraud Centre"
+    },
+    {
+      "id": "government",
+      "publisher": "Government of Canada",
+      "referenceUrl": "https://www.canada.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Government of Canada"
+    },
+    {
+      "id": "interac",
+      "publisher": "Interac",
+      "referenceUrl": "https://www.interac.ca/en/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Interac"
+    },
+    {
+      "id": "tangerine",
+      "publisher": "Tangerine",
+      "referenceUrl": "https://www.tangerine.ca/en/personal",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Tangerine"
+    },
+    {
+      "id": "simplii",
+      "publisher": "Simplii",
+      "referenceUrl": "https://www.simplii.com/en/home.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Simplii"
+    },
+    {
+      "id": "nationalbank",
+      "publisher": "National Bank",
+      "referenceUrl": "https://www.nbc.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "National Bank"
+    },
+    {
+      "id": "desjardins",
+      "publisher": "Desjardins",
+      "referenceUrl": "https://www.desjardins.com/en.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Desjardins"
+    },
+    {
+      "id": "fedex",
+      "publisher": "FedEx",
+      "referenceUrl": "https://www.fedex.com/en-ca/home.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "FedEx"
+    },
+    {
+      "id": "purolator",
+      "publisher": "Purolator",
+      "referenceUrl": "https://www.purolator.com/en",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Purolator"
+    },
+    {
+      "id": "rogers",
+      "publisher": "Rogers",
+      "referenceUrl": "https://www.rogers.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Rogers"
+    },
+    {
+      "id": "bell",
+      "publisher": "Bell",
+      "referenceUrl": "https://www.bell.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Bell"
+    },
+    {
+      "id": "telus",
+      "publisher": "TELUS",
+      "referenceUrl": "https://www.telus.com/en",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "TELUS"
+    },
+    {
+      "id": "apple",
+      "publisher": "Apple",
+      "referenceUrl": "https://www.apple.com/ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Apple"
+    },
+    {
+      "id": "icloud",
+      "publisher": "iCloud",
+      "referenceUrl": "https://www.icloud.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "iCloud"
+    },
+    {
+      "id": "msca",
+      "publisher": "My Service Canada Account",
+      "referenceUrl": "https://www.canada.ca/en/employment-social-development/services/my-account.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "My Service Canada Account"
+    },
+    {
+      "id": "vancity",
+      "publisher": "Vancity",
+      "referenceUrl": "https://www.vancity.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Vancity"
+    },
+    {
+      "id": "atbfinancial",
+      "publisher": "ATB Financial",
+      "referenceUrl": "https://www.atb.com/personal/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "ATB Financial"
+    },
+    {
+      "id": "freedommobile",
+      "publisher": "Freedom Mobile",
+      "referenceUrl": "https://www.freedommobile.ca/en-CA",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Freedom Mobile"
+    },
+    {
+      "id": "koodomobile",
+      "publisher": "Koodo Mobile",
+      "referenceUrl": "https://www.koodomobile.com/en",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Koodo Mobile"
+    },
+    {
+      "id": "sasktel",
+      "publisher": "SaskTel",
+      "referenceUrl": "https://www.sasktel.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "SaskTel"
+    },
+    {
+      "id": "wealthsimple",
+      "publisher": "Wealthsimple",
+      "referenceUrl": "https://www.wealthsimple.com/en-ca",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Wealthsimple"
+    },
+    {
+      "id": "dropbox",
+      "publisher": "Dropbox",
+      "referenceUrl": "https://www.dropbox.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Dropbox"
+    },
+    {
+      "id": "github",
+      "publisher": "GitHub",
+      "referenceUrl": "https://github.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "GitHub"
+    },
+    {
+      "id": "proton",
+      "publisher": "Proton",
+      "referenceUrl": "https://proton.me/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Proton"
+    },
+    {
+      "id": "remote-65",
+      "publisher": "Splashtop",
+      "referenceUrl": "https://www.splashtop.com/downloads",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Splashtop"
+    },
+    {
+      "id": "remote-66",
+      "publisher": "Splashtop",
+      "referenceUrl": "https://www.splashtop.com/fr/downloads",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Splashtop"
+    },
+    {
+      "id": "remote-67",
+      "publisher": "Splashtop",
+      "referenceUrl": "https://www.splashtop.com/de/downloads",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Splashtop"
+    },
+    {
+      "id": "remote-68",
+      "publisher": "Splashtop",
+      "referenceUrl": "https://www.splashtop.com/es/downloads",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Splashtop"
+    },
+    {
+      "id": "remote-71",
+      "publisher": "UltraViewer",
+      "referenceUrl": "https://www.ultraviewer.net/en/download.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "UltraViewer"
+    },
+    {
+      "id": "remote-72",
+      "publisher": "Remote Utilities",
+      "referenceUrl": "https://www.remoteutilities.com/download/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Remote Utilities"
+    },
+    {
+      "id": "remote-73",
+      "publisher": "DWService",
+      "referenceUrl": "https://www.dwservice.net/en/download.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "DWService"
+    },
+    {
+      "id": "remote-74",
+      "publisher": "Supremo",
+      "referenceUrl": "https://www.supremocontrol.com/download-supremo/windows/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Supremo"
+    },
+    {
+      "id": "remote-75",
+      "publisher": "TeamViewer",
+      "referenceUrl": "https://www.teamviewer.com/de/download/windows/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "TeamViewer"
+    },
+    {
+      "id": "remote-76",
+      "publisher": "TeamViewer",
+      "referenceUrl": "https://www.teamviewer.com/es/download/windows/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "TeamViewer"
+    },
+    {
+      "id": "remote-77",
+      "publisher": "AnyDesk",
+      "referenceUrl": "https://anydesk.com/de/downloads/windows",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "AnyDesk"
+    },
+    {
+      "id": "remote-78",
+      "publisher": "AnyDesk",
+      "referenceUrl": "https://anydesk.com/es/downloads/windows",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "AnyDesk"
+    },
+    {
+      "id": "remote-79",
+      "publisher": "AnyDesk",
+      "referenceUrl": "https://anydesk.com/pt/downloads/windows",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "AnyDesk"
+    },
+    {
+      "id": "remote-80",
+      "publisher": "AnyDesk",
+      "referenceUrl": "https://anydesk.com/it/downloads/windows",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "AnyDesk"
+    },
+    {
+      "id": "remote-81",
+      "publisher": "AnyDesk",
+      "referenceUrl": "https://anydesk.com/ja/downloads/windows",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "AnyDesk"
     }
   ],
   "sensitive": [
@@ -483,7 +1544,11 @@
       "sourceRefs": [
         "anydesk-0"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "origin": "https://anydesk.com/en/downloads/windows",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
     },
     {
       "id": "anydesk-1",
@@ -494,7 +1559,11 @@
       "sourceRefs": [
         "anydesk-1"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "origin": "https://anydesk.com/fr/downloads/windows",
+      "language": "fr",
+      "region": "CA",
+      "neighbor": "/"
     },
     {
       "id": "anydesk-2",
@@ -505,7 +1574,11 @@
       "sourceRefs": [
         "anydesk-2"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "origin": "https://anydesk.com/zhs/downloads/windows",
+      "language": "zhs",
+      "region": "CA",
+      "neighbor": "/"
     },
     {
       "id": "teamviewer-3",
@@ -516,7 +1589,11 @@
       "sourceRefs": [
         "teamviewer-3"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "origin": "https://www.teamviewer.com/en/download/windows/",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
     },
     {
       "id": "teamviewer-5",
@@ -527,7 +1604,11 @@
       "sourceRefs": [
         "teamviewer-5"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "origin": "https://www.teamviewer.com/fr/download/windows/",
+      "language": "fr",
+      "region": "CA",
+      "neighbor": "/"
     },
     {
       "id": "teamviewer-6",
@@ -538,7 +1619,11 @@
       "sourceRefs": [
         "teamviewer-6"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "origin": "https://www.teamviewer.com/cn/download/windows/",
+      "language": "cn",
+      "region": "CA",
+      "neighbor": "/"
     },
     {
       "id": "microsoft-9",
@@ -549,9 +1634,344 @@
       "sourceRefs": [
         "microsoft-9"
       ],
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "origin": "https://www.microsoft.com/devicelogin",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-65",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.splashtop.com",
+      "pathRule": "/downloads",
+      "resumeEntryId": "remote-65",
+      "sourceRefs": [
+        "remote-65"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://www.splashtop.com/downloads",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-66",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.splashtop.com",
+      "pathRule": "/fr/downloads",
+      "resumeEntryId": "remote-66",
+      "sourceRefs": [
+        "remote-66"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://www.splashtop.com/fr/downloads",
+      "language": "fr",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-67",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.splashtop.com",
+      "pathRule": "/de/downloads",
+      "resumeEntryId": "remote-67",
+      "sourceRefs": [
+        "remote-67"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://www.splashtop.com/de/downloads",
+      "language": "de",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-68",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.splashtop.com",
+      "pathRule": "/es/downloads",
+      "resumeEntryId": "remote-68",
+      "sourceRefs": [
+        "remote-68"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://www.splashtop.com/es/downloads",
+      "language": "es",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-71",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.ultraviewer.net",
+      "pathRule": "/en/download.html",
+      "resumeEntryId": "remote-71",
+      "sourceRefs": [
+        "remote-71"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://ultraviewer.net/en/download.html",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-72",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.remoteutilities.com",
+      "pathRule": "/download/",
+      "resumeEntryId": "remote-72",
+      "sourceRefs": [
+        "remote-72"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://www.remoteutilities.com/download/",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-73",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.dwservice.net",
+      "pathRule": "/en/download.html",
+      "resumeEntryId": "remote-73",
+      "sourceRefs": [
+        "remote-73"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://www.dwservice.net/en/download.html",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-74",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.supremocontrol.com",
+      "pathRule": "/download-supremo/windows/",
+      "resumeEntryId": "remote-74",
+      "sourceRefs": [
+        "remote-74"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://www.supremocontrol.com/download-supremo/",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-75",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.teamviewer.com",
+      "pathRule": "/de/download/windows/",
+      "resumeEntryId": "remote-75",
+      "sourceRefs": [
+        "remote-75"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://www.teamviewer.com/de/download/windows/",
+      "language": "de",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-76",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.teamviewer.com",
+      "pathRule": "/es/download/windows/",
+      "resumeEntryId": "remote-76",
+      "sourceRefs": [
+        "remote-76"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://www.teamviewer.com/es/download/windows/",
+      "language": "es",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-77",
+      "category": "REMOTE_SUPPORT",
+      "host": "anydesk.com",
+      "pathRule": "/de/downloads/windows",
+      "resumeEntryId": "remote-77",
+      "sourceRefs": [
+        "remote-77"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://anydesk.com/de/downloads/windows",
+      "language": "de",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-78",
+      "category": "REMOTE_SUPPORT",
+      "host": "anydesk.com",
+      "pathRule": "/es/downloads/windows",
+      "resumeEntryId": "remote-78",
+      "sourceRefs": [
+        "remote-78"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://anydesk.com/es/downloads/windows",
+      "language": "es",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-79",
+      "category": "REMOTE_SUPPORT",
+      "host": "anydesk.com",
+      "pathRule": "/pt/downloads/windows",
+      "resumeEntryId": "remote-79",
+      "sourceRefs": [
+        "remote-79"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://anydesk.com/pt/downloads/windows",
+      "language": "pt",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-80",
+      "category": "REMOTE_SUPPORT",
+      "host": "anydesk.com",
+      "pathRule": "/it/downloads/windows",
+      "resumeEntryId": "remote-80",
+      "sourceRefs": [
+        "remote-80"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://anydesk.com/it/downloads/windows",
+      "language": "it",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remote-81",
+      "category": "REMOTE_SUPPORT",
+      "host": "anydesk.com",
+      "pathRule": "/ja/downloads/windows",
+      "resumeEntryId": "remote-81",
+      "sourceRefs": [
+        "remote-81"
+      ],
+      "reviewedAt": "2026-12-27",
+      "origin": "https://anydesk.com/ja/downloads/windows",
+      "language": "ja",
+      "region": "CA",
+      "neighbor": "/"
     }
   ],
   "threats": [],
-  "report": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm"
+  "report": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm",
+  "release": {
+    "packagedAt": "2026-12-27",
+    "rulesPublishedAt": "2026-12-27"
+  },
+  "government": {
+    "members": [
+      "cra",
+      "ircc",
+      "msca"
+    ],
+    "hosts": [
+      "canada.ca",
+      "www.canada.ca"
+    ],
+    "start": "https://www.canada.ca/"
+  },
+  "structuralRules": [
+    {
+      "ruleId": 80001,
+      "group": "bank",
+      "host": "easyweb.td.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "td",
+      "regression": "structure-1",
+      "reviewedAt": "2026-12-27",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80002,
+      "group": "bank",
+      "host": "secure.royalbank.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "rbc",
+      "regression": "structure-2",
+      "reviewedAt": "2026-12-27",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80003,
+      "group": "bank",
+      "host": "www1.bmo.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "bmo",
+      "regression": "structure-3",
+      "reviewedAt": "2026-12-27",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80004,
+      "group": "bank",
+      "host": "www.cibconline.cibc.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "cibc",
+      "regression": "structure-4",
+      "reviewedAt": "2026-12-27",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80005,
+      "group": "bank",
+      "host": "secure.scotiabank.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "scotiabank",
+      "regression": "structure-5",
+      "reviewedAt": "2026-12-27",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80006,
+      "group": "gov",
+      "host": "www.canada.ca",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "government",
+      "regression": "structure-6",
+      "reviewedAt": "2026-12-27",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80007,
+      "group": "account",
+      "host": "accounts.google.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "google",
+      "regression": "structure-7",
+      "reviewedAt": "2026-12-27",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80008,
+      "group": "account",
+      "host": "login.microsoftonline.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "microsoft",
+      "regression": "structure-8",
+      "reviewedAt": "2026-12-27",
+      "owner": "SafeNOW maintainers"
+    }
+  ]
 }
