@@ -25,7 +25,7 @@ def zoom(p):
   x.XFlush(display);p.wait_for_timeout(230)
   if p.evaluate('devicePixelRatio')>=2:break
  print('zoom',p.evaluate('[devicePixelRatio,innerWidth,innerHeight]'))
- assert p.evaluate('devicePixelRatio===2 && document.documentElement.scrollWidth<=innerWidth')
+ assert p.evaluate('devicePixelRatio===2 && document.documentElement.scrollWidth<=document.documentElement.clientWidth')
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  d=tmp+'/extension'
  zipfile.ZipFile('SafeNOW-Chrome-v1.0.0.zip').extractall(d)
@@ -77,7 +77,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    if screen=='settings':p.locator('summary').nth(1).click()
    if screen=='popup':p.set_viewport_size(dict(width=360,height=600))
    else:p.set_viewport_size(dict(width=1366,height=768))
-   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+   assert p.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth")
    snap(locale+'-'+screen)
  if not exe:
   p=c.new_page();p.goto(prefix+'settings.html');p.locator('h1').wait_for();zoom(p)
