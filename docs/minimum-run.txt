@@ -1,0 +1,7 @@
+121.0.6167.184
+Built-in rules on · 8
+Sites you block · 1
+Automatic reminders are off
+check 1.0.1 2 ['td'] ['bank', 'gov', 'account']
+upgrade, migration, personal block, 8 match checks passed
+private export, Escape and opt-in import passed

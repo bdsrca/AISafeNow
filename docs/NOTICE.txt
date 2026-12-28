@@ -47,3 +47,41 @@ TeamViewer · https://www.teamviewer.com/fr/download/windows/
 TeamViewer · https://www.teamviewer.com/cn/download/windows/
 Microsoft · https://login.microsoftonline.com/common/oauth2/deviceauth
 Canadian Anti-Fraud Centre · https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm
+Government of Canada · https://www.canada.ca/
+Interac · https://www.interac.ca/en/
+Tangerine · https://www.tangerine.ca/en/personal
+Simplii · https://www.simplii.com/en/home.html
+National Bank · https://www.nbc.ca/
+Desjardins · https://www.desjardins.com/en.html
+FedEx · https://www.fedex.com/en-ca/home.html
+Purolator · https://www.purolator.com/en
+Rogers · https://www.rogers.com/
+Bell · https://www.bell.ca/
+TELUS · https://www.telus.com/en
+Apple · https://www.apple.com/ca/
+iCloud · https://www.icloud.com/
+My Service Canada Account · https://www.canada.ca/en/employment-social-development/services/my-account.html
+Vancity · https://www.vancity.com/
+ATB Financial · https://www.atb.com/personal/
+Freedom Mobile · https://www.freedommobile.ca/en-CA
+Koodo Mobile · https://www.koodomobile.com/en
+SaskTel · https://www.sasktel.com/
+Wealthsimple · https://www.wealthsimple.com/en-ca
+Dropbox · https://www.dropbox.com/
+GitHub · https://github.com/
+Proton · https://proton.me/
+Splashtop · https://www.splashtop.com/downloads
+Splashtop · https://www.splashtop.com/fr/downloads
+Splashtop · https://www.splashtop.com/de/downloads
+Splashtop · https://www.splashtop.com/es/downloads
+UltraViewer · https://www.ultraviewer.net/en/download.html
+Remote Utilities · https://www.remoteutilities.com/download/
+DWService · https://www.dwservice.net/en/download.html
+Supremo · https://www.supremocontrol.com/download-supremo/windows/
+TeamViewer · https://www.teamviewer.com/de/download/windows/
+TeamViewer · https://www.teamviewer.com/es/download/windows/
+AnyDesk · https://anydesk.com/de/downloads/windows
+AnyDesk · https://anydesk.com/es/downloads/windows
+AnyDesk · https://anydesk.com/pt/downloads/windows
+AnyDesk · https://anydesk.com/it/downloads/windows
+AnyDesk · https://anydesk.com/ja/downloads/windows

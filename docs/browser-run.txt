@@ -1,17 +1,31 @@
 
-> safenow@1.0.0 test:e2e
-> python3 tests/browser.py
+> safenow@1.0.1 test:e2e
+> python3 tests/browser.py && python3 tests/upgrade.py
 
-151.0.7922.34 launch to worker ms 788
-151.0.7922.34 launch to worker ms 421
+151.0.7922.34 launch to worker ms 505
+151.0.7922.34 launch to worker ms 470
+All 8 production rules supported and matched in Chrome
+three structural blocks, server requests 0
+structural controls and neighbors passed
 restart, DNR and exact hosts passed
 granted {'origins': [], 'permissions': ['storage', 'webNavigation', 'declarativeNetRequest']}
-warning ms 246
-warning ms 214
+warning ms 367
+warning ms 263
 30 second expiry and cross-tab isolation passed
-warning ms 246
+warning ms 269
 back destination warning.html
-warning ms 293
-warning ms 304
-warning ms 356
+warning ms 314
+four warnings before fifth response ms 1073
+five tabs visible ms 1431
+warning ms 236
+warning ms 247
 Browser assertions passed
+151.0.7922.34
+Built-in rules on · 8
+Sites you block · 1
+Automatic reminders are off
+check 1.0.1 2 ['td'] ['bank', 'gov', 'account']
+upgrade, migration, personal block, 8 match checks passed
+private export, Escape and opt-in import passed
+zoom [2, 525, 421]
+native zoom layout passed

@@ -1,34 +1,42 @@
-# AISafeNow · SafeNOW 1.0.0 for Canada
+# SafeNOW 1.0.1 · Canada
 
-An unpacked Manifest V3 release candidate for ordinary desktop Chrome windows, English and Simplified Chinese. Free to use, offline detection, CAD 0 monthly server, database and model costs. Manual verification and any future store registration are separate. No account, donation URL, analytics, remote list, support endpoint or background network service.
+**Free to use. No account, ads or tracking.** Anyone can [read the code](src). Basic blocking works without giving SafeNOW access to the addresses you visit. English and 简体中文 are included.
 
-**A new install has zero blocking rules.** No third-party threat feed has redistribution approval. Choose automatic reminders for proactive detection or add exact personal blocks in Settings. A quiet page does not mean it is safe.
+[Download SafeNOW 1.0.1](https://github.com/bdsrca/AISafeNow/raw/refs/heads/main/SafeNOW-Chrome-v1.0.1.zip) · [Check the file](SHA256SUMS) · [Privacy](docs/PRIVACY.md) · [Test results](docs/TESTS.md)
 
-[English reminder](docs/en-remote.png) · [简体中文提醒](docs/zh-remote.png) · [All screenshots](docs/TESTS.md#screenshots)
+This is a test build for regular desktop Chrome windows. It hasn’t been published in the Chrome Web Store. No tool can catch every scam. Keep Chrome Safe Browsing on.
 
-## Five-minute Windows setup
+## What happens when I use it?
 
-1. Use Chrome 121 or newer. Download [SafeNOW-Chrome-v1.0.0.zip](https://github.com/bdsrca/AISafeNow/raw/refs/heads/main/SafeNOW-Chrome-v1.0.0.zip) and optionally check its [SHA-256](SHA256SUMS). In File Explorer choose **Extract All** into a permanent folder. Keep it there. No Node installation is required.
-2. Visit `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select the folder containing manifest.json. Developers can select `dist/` directly. Managed devices may prohibit this. Do not change an organization's policies.
-3. Select **Turn on automatic reminders** and review Chrome's own prompt, or choose **Use basic blocking only**. Closing the welcome page grants nothing. Pin SafeNOW through Chrome's puzzle icon to see the actual permission and block counts.
-4. Open **Settings** to change language or type size, manage brands, add exact hosts or store up to two phone numbers. Names accept letters, numbers, spaces, periods, apostrophes and hyphens. Use at least five digits. Select **Show phone number** and dial manually on another phone. Anyone sharing this profile may see those details.
-5. Open **I may have been scammed** for offline steps. If someone has control of the computer, disconnect its internet, hang up and contact your bank or family from another trusted device.
+- **Right away**, Chrome blocks a few very specific kinds of fake sign-in addresses. Eight rules cover banking, government and account sign-in. These are address patterns, not a count of scams. Closing the welcome page keeps this protection on.
+- **If you turn on reminders**, Chrome lets SafeNOW see the addresses you open. It checks them on your computer. It doesn’t upload them or read page text, email or passwords. Chrome may call this “Read your browsing history.” You can turn it off at any time.
+- **If someone calls and asks you to install a remote control app**, SafeNOW can remind you to hang up and check with someone you trust. Choose **Leave this page**. If the call was unexpected, use a number you already know. Leaving a page can’t undo a download or payment.
+- **If something has already happened**, select **I may have been scammed**. The steps work offline. If someone controls your computer, disconnect it from the internet and call your bank from another device.
 
-**中文安装**　将安装包全部解压到固定文件夹。在 Chrome 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择包含 manifest.json 的文件夹。欢迎页可切换简体中文及大字。初始没有内置或个人禁访规则。选择「开启自动提醒」后确认 Chrome 授权，或在设置中添加个人禁访。提醒可能晚于网页加载。安全退出不能撤销已完成的操作。请保留 Chrome 安全浏览。
+[See a reminder](docs/en-remote.png) · [查看中文提醒](docs/zh-remote.png)
 
-## What runs
+## Install or update on Windows
 
-* Required `storage` saves preferences locally and short-lived interaction state. Required `declarativeNetRequest` lets Chrome block matching top-level HTTP(S) requests, even without reminders. Chrome can display its own blocked page. There is no custom block screen, bypass button or hit counter.
-* Optional `webNavigation` can expose full navigation URLs and may warn about browsing history. It enables automatic local reminders after top-level commit and on history state updates. No host permissions, tabs permission, page scripts or history queries. See [privacy](docs/PRIVACY.md).
-* Ten default brands cover TD, RBC, BMO, CIBC, Scotiabank, CRA, IRCC, Canada Post, Microsoft and Google. The package contains 27 distinct exact brand hosts, ten official starting points and seven sensitive paths. See [sources and maintenance](docs/DATA.md).
-* Blocks override trust. Sensitive entries take priority over trust and brand opt-outs. Lookalike warnings use a full host as a deceptive prefix or an exact brand token paired with a login lure. A weak signal stays quiet. A saved address is user-supplied. Review the ASCII hostname in the confirmation. Paths, ports and parameters are discarded. Each list holds up to 100 hosts.
-* **Leave this page** replaces the warning with a local exit page. Only sensitive prompts allow a single return to a fixed HTTPS start. No query, fragment, form data or codes are replayed. Start again if needed. Use the official links or a familiar app for lookalike warnings.
+1. Download the **1.0.1 ZIP** above. Right-click it and choose **Extract All**. Keep the folder. You don’t need to install developer tools or sign in.
+2. In Chrome, open `chrome://extensions`. Turn on **Developer mode** and choose **Load unpacked**. Select the folder containing manifest.json. A managed computer may prevent this. Follow your organization’s rules.
+3. Choose **Turn on reminders** or **Not now**. Pin SafeNOW from the puzzle icon to check your settings. On a fresh install you should see eight built-in rules, no personal blocks and reminders off until you agree.
+4. **Already using 1.0.0?** Keep the same folder and Chrome profile. Close old SafeNOW pages, replace the folder contents with the extracted 1.0.1 files and click **Reload** in Chrome’s extension manager. Check your lists, numbers and choices before removing any backup. This ZIP needs manual updates. [Moving to a new installation](docs/STORE.md) takes a few extra steps.
 
-## Maintenance and limits
+## 中文使用说明
 
-Unpacked builds require manual updates. Replace the contents in the same folder with a reviewed build, click **Reload** in Chrome and verify your settings and block counts. Changing paths can change the extension ID. Use **Restore default settings** to reset preferences while retaining permission. **Clear my settings** also removes optional access, temporary state and personal rules. To uninstall, choose **Remove** in Chrome's extension manager, then delete the extracted folder if desired.
+SafeNOW 免费使用，代码公开可查。无需注册，没有广告，不追踪您。基础拦截不需要您授权查看浏览活动。即使关掉欢迎页，Chrome 也会按 8 条内置规则拦截部分仿冒网址。没有提醒也不代表网站一定安全。
 
-Reminders can arrive after scripts, downloads or data transfers begin. Back may revisit a page before a fresh reminder. Chrome provides no atomic check-and-switch operation. Cached content, browser pages, private windows, apps, phone calls, file contents and page text fall outside coverage. New paths, different languages, redirected flows, lookalike spellings and unknown suffixes can be missed. Shared public hosts can be ambiguous. Keep Chrome Safe Browsing enabled. No automated risk score, guaranteed protection or real-time threat coverage.
+下载并解压上方的 1.0.1 安装包。在 Chrome 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择含 manifest.json 的文件夹。旧版用户请在原文件夹替换文件，再点「重新加载」。先核对个人名单和家人号码，不要先卸载旧版。
+
+只有选择「开启自动提醒」并授权后，SafeNOW 才能看到您打开的网址。只在本机检查，不上传，不读取网页文字或密码。有人来电要求安装远程软件时，请先挂断，再用原来保存的号码确认。若已转账或给出密码，点「我可能被骗了」查看补救步骤。离开页面不能撤销已发生的操作。
+
+## Common questions
+
+**A page won’t open.** Chrome shows its own block screen. Open Settings → What to check. Review your personal blocks. If needed, pause only the affected group and turn it back on after checking. This does not remove personal blocks. A trusted address only silences lookalike reminders. Turning off a brand does not disable blocking.
+
+**Who can see my settings?** Anyone using this browser profile may be able to see them. You can save up to two numbers to dial yourself. Clear my settings deletes saved lists, contacts and temporary state, revokes reminder access and restores built-in blocking. To uninstall, choose Remove in Chrome’s extension manager.
+
+**What is covered?** The Canadian directory has 32 entries and 67 distinct comparison hosts, including aliases. Optional reminders check 22 specific pages for seven remote tools and Microsoft device sign-in. They appear after a page starts loading. Unlisted addresses, other languages, changed redirects, lookalike spellings and cached pages can be missed. SafeNOW cannot monitor calls, apps, incognito windows or files. There is no live blacklist. [Rules and sources](docs/DATA.md) · [Changes](CHANGELOG.md)
 
 ## Rebuild and test
 
@@ -55,6 +63,8 @@ In another terminal with an isolated Python environment run
 python -m pip install playwright==1.62.0
 python -m playwright install chromium --no-shell
 DISPLAY=:94 npm run test:e2e
+# Optional minimum-version run with a local Chrome for Testing 121 executable
+DISPLAY=:94 CHROME_TEST=/path/to/chrome python tests/upgrade.py
 ```
 
 The harness extracts the production ZIP in a temporary directory. It maps network hosts to loopback, serves synthetic HTTP and TLS pages, and intercepts HTTPS fixtures. It never needs actual banking logins. The temporary TLS key and profile are discarded. For a manual offline simulation use this test profile and the fixture addresses in tests/browser.py. Do not open simulated phishing domains in a normal browser. A simple manual check in any profile is to disconnect networking, open Help, expand the cards, switch language and verify hidden phone numbers.
