@@ -187,10 +187,17 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  tabs=[c.new_page() for _ in range(5)]
  sessions=[c.new_cdp_session(tab) for tab in tabs]
  start=time.perf_counter()
- for channel in sessions:channel.send('Page.navigate',{'url':remote})
- # Errors must not steal focus from the final tab.
+ # Keep the foreground tab loading while the other four finish.
+ slow=[]
+ tabs[-1].route(remote,lambda route:slow.append(route))
+ tabs[-1].evaluate("url=>{setTimeout(()=>location.href=url,0)}",remote)
+ for channel in sessions[:-1]:channel.send('Page.navigate',{'url':remote})
+ for t in tabs[:-1]:expect(t.locator('bdi')).to_contain_text('anydesk.com')
+ assert len(slow)==1
+ print('four warnings before fifth response ms',round(1000*(time.perf_counter()-start)))
+ slow.pop().fulfill(content_type='text/html',body='slow fixture')
+ expect(tabs[-1].locator('bdi')).to_contain_text('anydesk.com')
  assert tabs[-1].evaluate('document.visibilityState')=='visible'
- for t in tabs:expect(t.locator('bdi')).to_contain_text('anydesk.com')
  print('five tabs visible ms',round(1000*(time.perf_counter()-start)))
  for t in tabs:t.close()
  add(p,5,['Alex','555-0100'])
