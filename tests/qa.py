@@ -37,12 +37,12 @@ def command(label,*cmd):
  text=proc.stdout
  # Persist only allowlisted test metrics and locations. Never store Playwright page snapshots or raw exception payloads.
  for line in text.splitlines():
-  if re.match(r'^(?:[0-9.]+ launch|three structural|Fault message verified|toolbar popup|revoked during|Native consent|All 8 production|four warnings|five tabs|warning ms|30 second|Browser assertions|native zoom|private export|upgrade, migration|zoom \[|SILENT |WARN |PAUSE |additional (SILENT|WARN)|.+Processor p95 ms|Rejected fixture|restart, DNR|structural controls|ℹ (pass|fail|tests)|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$)',line) and not any(x in line for x in ['://','PRIVATE','QA_QUERY','QA_FRAGMENT','555-']):
+  if re.match(r'^(?:[0-9.]+ launch|three structural|Capture failure|Fault message verified|toolbar popup|revoked during|Native consent|All 8 production|four warnings|five tabs|warning ms|30 second|Browser assertions|native zoom|private export|upgrade, migration|zoom \[|SILENT |WARN |PAUSE |additional (SILENT|WARN)|.+Processor p95 ms|Rejected fixture|restart, DNR|structural controls|ℹ (pass|fail|tests)|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$)',line) and not any(x in line for x in ['://','PRIVATE','QA_QUERY','QA_FRAGMENT','555-']):
    log.append(line)
  if proc.returncode:
   for file,line in re.findall(r'File "[^"]*/(tests/[a-z]+\.py)", line (\d+)',text):
    log.append(f'{file} line {line}')
-  log.extend(re.findall(r'(?m)^(?:[a-zA-Z_.]+\.)?([A-Za-z]+Error|StopIteration|TimeoutExpired)(?=:|$)',text))
+  log.extend(re.findall(r'(?m)^(?:[a-zA-Z_.]+\.)?([A-Za-z]*Error|StopIteration|TimeoutExpired)(?=:|$)',text))
   print('Sanitized diagnostics',log[-16:])
   raise RuntimeError(label+' failed with exit '+str(proc.returncode))
  return text

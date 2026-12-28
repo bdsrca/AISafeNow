@@ -20,7 +20,7 @@ with sync_playwright() as pw:
                 context = pw.chromium.launch_persistent_context(
                     Path(temp) / "profile", channel="chromium", headless=False,
                     locale="en-CA", ignore_default_args=["--disable-extensions"],
-                    args=["--disable-background-networking", "--no-proxy-server",
+                    args=["--disable-gpu","--ozone-platform=x11","--disable-background-networking", "--no-proxy-server",
                           "--host-resolver-rules=MAP * 127.0.0.1",
                           "--disable-extensions-except="+str(folder), "--load-extension="+str(folder)])
                 try:

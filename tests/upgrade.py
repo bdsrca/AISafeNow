@@ -6,7 +6,7 @@ from pathlib import Path
 isolated()
 exe=os.getenv("CHROME_TEST")
 def launch():
- c=pw.chromium.launch_persistent_context(tmp+"/profile",channel=None if exe else "chromium",executable_path=exe,locale="en-CA",timezone_id="America/Toronto",headless=False,no_viewport=True,ignore_default_args=["--force-device-scale-factor=1","--disable-background-networking","--disable-extensions"],args=["--force-device-scale-factor=1","--disable-background-networking","--no-proxy-server","--host-resolver-rules=MAP * 127.0.0.1","--disable-extensions-except="+d,"--load-extension="+d])
+ c=pw.chromium.launch_persistent_context(tmp+"/profile",channel=None if exe else "chromium",executable_path=exe,locale="en-CA",timezone_id="America/Toronto",headless=False,no_viewport=True,ignore_default_args=["--disable-extensions"],args=["--disable-gpu","--ozone-platform=x11","--force-device-scale-factor=1","--disable-background-networking","--no-proxy-server","--host-resolver-rules=MAP * 127.0.0.1","--disable-extensions-except="+d,"--load-extension="+d])
  c.set_default_timeout(9000)
  w=c.service_workers[0] if c.service_workers else c.wait_for_event('serviceworker')
  c.pages[0].wait_for_timeout(700)

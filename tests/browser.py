@@ -47,7 +47,7 @@ def route(r):
 def launch():
  global c,w,base
  start=time.perf_counter()
- c=pw.chromium.launch_persistent_context(profile,ignore_https_errors=True,channel='chromium',locale="en-CA",timezone_id="America/Toronto",headless=False,ignore_default_args=["--force-device-scale-factor=1","--disable-background-networking",'--disable-extensions'],viewport={'width':1280,'height':720},args=["--force-device-scale-factor=1","--disable-background-networking",'--no-proxy-server','--host-resolver-rules=MAP login.microsoftonline.com 127.0.0.1:'+str(tls.server_port)+', MAP * 127.0.0.1','--disable-extensions-except='+d,'--load-extension='+d])
+ c=pw.chromium.launch_persistent_context(profile,ignore_https_errors=True,channel='chromium',locale="en-CA",timezone_id="America/Toronto",headless=False,ignore_default_args=['--disable-extensions'],viewport={'width':1280,'height':720},args=["--disable-gpu","--ozone-platform=x11","--force-device-scale-factor=1","--disable-background-networking",'--no-proxy-server','--host-resolver-rules=MAP login.microsoftonline.com 127.0.0.1:'+str(tls.server_port)+', MAP * 127.0.0.1','--disable-extensions-except='+d,'--load-extension='+d])
  c.set_default_timeout(15000)
  c.route('https://**/*',route)
  def audit(req):

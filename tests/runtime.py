@@ -46,5 +46,24 @@ def picture(p,name):
   p.screenshot(path=OUT/'failure.png',mask=[p.locator('input,bdi,.number,.row')])
   raise
  if FULL:
-  for full in (False,True):
-   p.screenshot(path=OUT/(name+('' if full else '-first')+'.png'),full_page=full,animations='disabled')
+  import re
+  from base64 import b64decode
+  p.bring_to_front()
+  p.evaluate("Promise.all([...document.images].map(img=>img.decode()))")
+  session=p.context.new_cdp_session(p)
+  try:
+   for full in (False,True):
+    try:
+     params={'format':'png','fromSurface':True,'captureBeyondViewport':full}
+     if full:
+      size=session.send('Page.getLayoutMetrics')['cssContentSize']
+      size['width']=p.evaluate('innerWidth')
+      params['clip']={**size,'scale':1}
+     png=b64decode(session.send('Page.captureScreenshot',params)['data'])
+     assert png.startswith(b'\x89PNG') and len(png)>1024
+     (OUT/(name+('' if full else '-first')+'.png')).write_bytes(png)
+    except Exception as err:
+     reason=re.sub(r'[^a-zA-Z ]',' ',str(err).splitlines()[0])[:100]
+     print('Capture failure',name,type(err).__name__,reason)
+     raise
+  finally:session.detach()
