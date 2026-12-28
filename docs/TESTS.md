@@ -14,7 +14,7 @@ The README lists setup and reproduction steps. npm ci, npm run lint, npm run typ
 
 The 1.0.0 test labels were frozen before adding new coverage. These synthetic tests do not establish real-world accuracy. The browser separately exercised a local 302 to the device path.
 
-For 2,000 synthetic brands, 200 warmups and 1,000 decisions the local Node p95 was 0.714 ms. First launch to worker took 1771 ms and restart took 441 ms. Ten navigation measurements ranged from 280 to 829 ms including test automation. Four reminders appeared in 703 ms with the fifth request held. All five were visible by 1088 ms. See the [local full run](browser-run.txt). Benchmarks vary with the host.
+For 2,000 synthetic brands, 200 warmups and 1,000 decisions the local Node p95 was 0.714 ms. First launch to worker took 1771 ms and restart took 441 ms. Ten navigation measurements ranged from 280 to 829 ms (median 434.5 ms, nearest-rank p95 829 ms) including test automation. Four reminders appeared in 703 ms with the fifth request held. All five were visible by 1088 ms. See the [local full run](browser-run.txt). Benchmarks vary with the host.
 
 ## Release checks
 
@@ -44,7 +44,7 @@ Rejected isolated fixtures for an extra permission, stale ZIP, disabled rule gro
 | B01 | PASS | Same required and optional permission arrays, no origins, strict local CSP and no external HTTPS subresource attempts in the harness. |
 | B02 | PASS | Closed welcome and denied access. After restart three top-level positives produced Chrome errors and zero loopback hits. Three near misses loaded. Production ZIP installed in a temporary profile. |
 | B03 | PASS | Chrome accepted eight regular expressions and matched each exact rule ID. All three sets enabled. Pausing the bank group restored access while preserving a personal rule. |
-| B04 | PARTIAL | Verified fresh counts, empty and invalid settings states, paused group, native denial, grant and removal. Missing-resource and worker initialization failures were not fully exercised in Chrome. |
+| B04 | PASS | Verified fresh counts, empty and invalid settings states, paused group, native denial, grant and removal. Separate browser fixtures removed a declared group and forced initialization failure through an unknown paused ID. Both showed a fault with a repair link. Chrome may refuse to load a damaged file entirely. |
 | B05 | PASS | Real unpacked 1.0.0 to 1.0.2 directory upgrade using seeded preferences. Retained language, size, contact, blocked and trusted addresses and TD opt-out. Unit tests covered all-off, merged, retired and new IDs and failed storage writes. |
 | B06 | PASS | Original 175 samples retained. Additional fixed set of 537 normal URLs across 26 site families and individual controls. Zero hard blocks or strong alerts on this set. |
 | B07 | PASS | 70 warnings and 192 normal cases in directory tests, including six normal and two positive cases per entry. All 22 sensitive paths and neighbors tested. Bilingual postal phrases, Chinese and French cues and shuffled government recommendations covered. |

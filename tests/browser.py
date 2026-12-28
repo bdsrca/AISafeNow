@@ -97,7 +97,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  profile=tmp+'/profile';d=tmp+'/ext'
  unpack(d)
  launch()
- p=next(p for p in c.pages if p.url.endswith('welcome.html'))
+ for attempt in range(100):
+  if any(tab.url==base+'welcome.html' for tab in c.pages):break
+  c.pages[0].wait_for_timeout(100)
+ p=next(p for p in c.pages if p.url==base+'welcome.html')
  assert not allow()
  assert p.locator('.primary').bounding_box()['y']<664
  shot(p,'en-welcome')

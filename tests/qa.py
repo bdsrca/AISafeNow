@@ -1,5 +1,5 @@
 """One local and CI entry point. Only a tested, unchanged full build may be staged."""
-import os,sys,re,subprocess,json,tempfile,shutil,time,platform,importlib.metadata as md
+import statistics,math,os,sys,re,subprocess,json,tempfile,shutil,time,platform,importlib.metadata as md
 from pathlib import Path
 from policy import read,require,verify,negatives,visual,digest
 mode=sys.argv[1]
@@ -37,11 +37,13 @@ def command(label,*cmd):
  text=proc.stdout
  # Persist only allowlisted test metrics and locations. Never store Playwright page snapshots or raw exception payloads.
  for line in text.splitlines():
-  if re.match(r'^(?:[0-9.]+ launch|three structural|toolbar popup|revoked during|Native consent|All 8 production|four warnings|five tabs|warning ms|30 second|Browser assertions|native zoom|private export|upgrade, migration|zoom \[|SILENT |WARN |PAUSE |additional (SILENT|WARN)|.+Processor p95 ms|Rejected fixture|restart, DNR|structural controls|ℹ (pass|fail|tests)|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$)',line) and not any(x in line for x in ['://','PRIVATE','QA_QUERY','QA_FRAGMENT','555-']):
+  if re.match(r'^(?:[0-9.]+ launch|three structural|Fault message verified|toolbar popup|revoked during|Native consent|All 8 production|four warnings|five tabs|warning ms|30 second|Browser assertions|native zoom|private export|upgrade, migration|zoom \[|SILENT |WARN |PAUSE |additional (SILENT|WARN)|.+Processor p95 ms|Rejected fixture|restart, DNR|structural controls|ℹ (pass|fail|tests)|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$)',line) and not any(x in line for x in ['://','PRIVATE','QA_QUERY','QA_FRAGMENT','555-']):
    log.append(line)
  if proc.returncode:
   for file,line in re.findall(r'File "[^"]*/(tests/[a-z]+\.py)", line (\d+)',text):
    log.append(f'{file} line {line}')
+  log.extend(re.findall(r'(?m)^(?:[a-zA-Z_.]+\.)?([A-Za-z]+Error|StopIteration|TimeoutExpired)(?=:|$)',text))
+  print('Sanitized diagnostics',log[-16:])
   raise RuntimeError(label+' failed with exit '+str(proc.returncode))
  return text
 def passed(*ids):
@@ -53,6 +55,7 @@ try:
   command('typecheck','npm','run','typecheck')
   unit=command('unit','npm','test')
   result['tests']=len(re.findall(r'^✔',unit,re.M)) or int(re.search(r'(?:pass |tests )(\d+)',unit)[1])
+  result['decisionP95ms']=sorted(read(directory/'timings.json'))[949]
   passed(6,11)
   command('package','npm','run','package')
  stage='policy'
@@ -76,10 +79,16 @@ try:
    require(result['rebuild']==sha256,'builds differ')
  if mode!='policy':
   env.update(SAFENOW_ZIP=str(path),SAFENOW_SHA256=sha256)
-  browser=command('browser','python3','tests/display.py','browser','upgrade')
+  suites=['browser','upgrade']
+  if full:suites.append('fault')
+  browser=command('browser','python3','tests/display.py',*suites)
+  if full:require(browser.count('Fault message verified')==2,'fault checks incomplete')
   require('Browser assertions passed' in browser and 'upgrade, migration' in browser,'browser checks incomplete')
   result['chromium']=re.search(r'([\d.]+) launch to worker',browser)[1]
   result['latencyMs']=[int(n) for n in re.findall(r'warning ms (\d+)',browser)]
+  latencies=sorted(result['latencyMs'])
+  result['navigationMs']={'p50':statistics.median(latencies),'p95':latencies[math.ceil(.95*len(latencies))-1]}
+  result['launchMs']=[int(n) for n in re.findall(r'launch to worker ms (\d+)',browser)]
   result['privacy']='Loopback fixtures, local storage and runtime checks passed'
   passed(3,4,5)
   if mode=='smoke':checks.update(C08='PARTIAL',C09='PARTIAL')

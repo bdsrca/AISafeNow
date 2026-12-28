@@ -17,6 +17,19 @@ import data from "../src/data.json" with { type: "json" };
 import os from "node:os";
 const p = defaults(data, "en"),
   decide = compile(data, p);
+// Case numbers let reviewers reproduce failures without retaining URLs or codes.
+const caseReports = [];
+function recordCases(expected, urls, errors) {
+  const out = process.env.SAFENOW_ARTIFACT_DIR;
+  if (!out) return;
+  const failures = [];
+  urls.forEach((url, index) => {
+    if (errors.includes(url)) failures.push({ index, actual: decide(url).action,
+      blocked: filters.some((pattern) => pattern.test(url)) });
+  });
+  caseReports.push({ expected, count: urls.length, failures });
+  fs.writeFileSync(out + "/cases.json", JSON.stringify(caseReports, null, 2));
+}
 test("normal / deceptive / context", () => {
   const groups = { SILENT: [], WARN: [], PAUSE: [] };
   for (const b of original.brands) {
@@ -59,6 +72,7 @@ test("normal / deceptive / context", () => {
   for (const [expected, urls] of Object.entries(groups)) {
     const unique = [...new Set(urls)];
     const errors = unique.filter((url) => decide(url).action !== expected);
+    recordCases(expected, unique, errors);
     console.log(expected, unique.length, "failures", errors);
     a.deepEqual(errors, []);
   }
@@ -250,6 +264,7 @@ function corpus(expected, urls) {
   const errors = urls.filter(
     (u) => decide(u).action !== expected || filters.some((re) => re.test(u)),
   );
+  recordCases(expected, urls, errors);
   console.log("additional", expected, urls.length, "failures", errors);
   a.deepEqual(errors, []);
 }
