@@ -1,20 +1,18 @@
+from runtime import unpack,isolated,picture,check_worker,VERSION,OUT,FULL
 """Real same-directory unpacked upgrade, isolated profile. No live sites."""
 import json,os,tempfile,zipfile,ctypes as ct
 from playwright.sync_api import sync_playwright,expect
 from pathlib import Path
-assert os.environ.get("DISPLAY")==":94"
+isolated()
 exe=os.getenv("CHROME_TEST")
 def launch():
- c=pw.chromium.launch_persistent_context(tmp+"/profile",channel=None if exe else "chromium",executable_path=exe,headless=False,no_viewport=True,ignore_default_args=["--disable-extensions"],args=["--no-proxy-server","--host-resolver-rules=MAP * 127.0.0.1","--disable-extensions-except="+d,"--load-extension="+d])
+ c=pw.chromium.launch_persistent_context(tmp+"/profile",channel=None if exe else "chromium",executable_path=exe,locale="en-CA",timezone_id="America/Toronto",headless=False,no_viewport=True,ignore_default_args=["--force-device-scale-factor=1","--disable-background-networking","--disable-extensions"],args=["--force-device-scale-factor=1","--disable-background-networking","--no-proxy-server","--host-resolver-rules=MAP * 127.0.0.1","--disable-extensions-except="+d,"--load-extension="+d])
  c.set_default_timeout(9000)
  w=c.service_workers[0] if c.service_workers else c.wait_for_event('serviceworker')
  c.pages[0].wait_for_timeout(700)
  return c,w
 def snap(name):
- if exe:return
- p.evaluate("document.fonts.ready")
- for full in [False,True]:
-  p.screenshot(path="docs/"+name+("" if full else "-first")+".png",full_page=full)
+ if not exe:picture(p,name)
 def zoom(p):
  x=ct.CDLL('libX11.so.6');xt=ct.CDLL('libXtst.so.6')
  x.XOpenDisplay.restype=ct.c_void_p
@@ -28,7 +26,7 @@ def zoom(p):
  assert p.evaluate('devicePixelRatio===2 && document.documentElement.scrollWidth<=document.documentElement.clientWidth')
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  d=tmp+'/extension'
- zipfile.ZipFile('SafeNOW-Chrome-v1.0.0.zip').extractall(d)
+ unpack(d,True)
  c,w=launch()
  prefix=w.url.rsplit('/',1)[0]+'/'
  print(c.browser.version)
@@ -36,9 +34,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  prefs=dict(schemaVersion=1,enabledBrands=[b['id'] for b in old['brands'] if b['id']!='td'],locale='en',largeText=True,contacts=[dict(name='A',phone='555-0100')],personalLists=dict(block=['demo.example'],watch=[],trust=['private.example']))
  w.evaluate('prefs=>chrome.storage.local.set({prefs,installed:true})',prefs)
  c.close()
- zipfile.ZipFile('SafeNOW-Chrome-v1.0.1.zip').extractall(d)
+ unpack(d)
  c,w=launch()
- w=c.service_workers[-1];assert w.url==prefix+"worker-1.0.1.js"
+ w=c.service_workers[-1];check_worker(w);assert w.url.startswith(prefix)
  assert not any(p.url.endswith('welcome.html') for p in c.pages)
  p=c.new_page();p.goto(prefix+'settings.html');p.locator('.status').wait_for();print(p.locator('.status').inner_text());p.wait_for_timeout(600);w=c.service_workers[-1]
  migrated=w.evaluate("chrome.storage.local.get('prefs')")['prefs']
@@ -78,8 +76,15 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    if screen=='popup':p.set_viewport_size(dict(width=360,height=600))
    else:p.set_viewport_size(dict(width=1366,height=768))
    assert p.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth")
-   snap(locale+'-'+screen)
+   if screen=='popup':
+    for width in (320,390):
+     p.set_viewport_size(dict(width=width,height=600));snap(locale+'-popup-'+str(width))
+   else:snap(locale+'-'+screen)
  if not exe:
+  p.bring_to_front()
+  w.evaluate("chrome.action.openPopup()")
+  assert w.evaluate("chrome.runtime.getContexts({contextTypes:['POPUP']}).then(a=>a.some(x=>x.documentUrl.endsWith('/popup.html')))")
+  print('toolbar popup opened')
   p=c.new_page();p.goto(prefix+'settings.html');p.locator('h1').wait_for();zoom(p)
   p.keyboard.press('Tab')
   print('native zoom layout passed')

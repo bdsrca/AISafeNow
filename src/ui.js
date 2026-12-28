@@ -2,6 +2,7 @@ import en from "./en.json" with { type: "json" };
 import zh from "./zh.json" with { type: "json" };
 import data from "./data.json" with { type: "json" };
 import { defaults, migrate, host, suffix, rules, validate } from "./core.js";
+const version=chrome.runtime.getManifest().version;
 const main = document.querySelector("main"),
   page = location.pathname.slice(1, -5);
 const lang = chrome.i18n.getUILanguage(),
@@ -34,6 +35,7 @@ function fail() {
 }
 function button(label, fn, parent = main, cls = "") {
   const b = el("button", label, parent, cls);
+  b.setAttribute("aria-label",label);
   b.onclick = async () => {
     try {
       await fn();
@@ -124,14 +126,18 @@ function state(s, parent) {
   if (!count && !s.count) para(t.empty, box);
 }
 function permission(parent, on) {
-  para(t.privacy, parent);
+  el("p",t.privacy,parent,"permission");
   button(
     on ? t.disable : t.enable,
     async () => {
       if (on) {
         if (!(await ask(t.disable + "?"))) return;
         await chrome.permissions.remove(access);
-      } else await chrome.permissions.request(access);
+      } else {
+        document.body.dataset.consent="pending"
+        try{ await chrome.permissions.request(access) }
+        finally{ document.body.dataset.consent="finished" }
+      }
       finished = true;
       await render();
     },
@@ -219,6 +225,7 @@ function family(parent = main, edit = false) {
       () => {
         b.textContent = c.name + " · " + c.phone;
         b.className = "number";
+        b.setAttribute("aria-label",b.textContent);
       },
       row,
     );
@@ -300,7 +307,7 @@ function settings(s) {
   para(t.free, general);
   para(t.default, general);
   para(t.late, general);
-  const protection = section("protection");
+  const protection = section("protection",location.hash==="#block");
   el("h2", t.groups, protection);
   for (const id of groups) {
     const live = s.live.includes(id);
@@ -355,7 +362,7 @@ function settings(s) {
     };
   }
   for (const k of ["watch", "block", "trust"]) {
-    const d = section(k, false, protection);
+    const d = section(k, location.hash==="#"+k, protection);
     para(t.exact, d);
     const items = p.personalLists[k];
     items.forEach((v, i) => {
@@ -367,7 +374,7 @@ function settings(s) {
     });
     add(k, d);
   }
-  family(section("family"), true);
+  family(section("family",location.hash==="#family"), true);
   const privacy = section("data");
   para(t.local, privacy);
   transfer(privacy);
@@ -395,7 +402,14 @@ function settings(s) {
     t.rulesDate + " · " + data.release.rulesPublishedAt + " · " + t.source,
     about,
   );
-  para("SafeNOW " + data.version + " · " + t.free, about);
+  para("SafeNOW " + version + " · " + t.free, about);
+  para(t.license,about)
+  el("h2",t.able,about);para(t.intro,about);para(t.default,about)
+  el("h2",t.cannot,about);para(t.limits,about);para(t.advice,about);para(t.late,about)
+  el("h2",t.accessInfo,about);para(t.privacy,about);para(t.local,about)
+  para(t.update,about)
+  link(t.code,"https://github.com/bdsrca/AISafeNow",about)
+  link(t.changes,"https://github.com/bdsrca/AISafeNow/blob/main/CHANGELOG.md",about)
   para(t.trouble, about);
   nav("help", "links");
 }
@@ -405,7 +419,7 @@ async function warning() {
     r = await send("show");
   } catch {}
   const pause = r?.action === "PAUSE";
-  el("strong", "⚠ " + t.warning, main, "risk");
+  el("div","⚠",main,"warningSign").setAttribute("aria-label",t.warning);
   title(!r ? t.expired : pause ? t[r.reason] : t.warn);
   if (r)
     para(
@@ -434,6 +448,7 @@ async function warning() {
   const address = el("bdi", r.host.slice(0, -domain.length), box);
   address.dir = "ltr";
   el("strong", domain, address);
+  leave.before(box);
   const brand = data.brands.find((b) => b.id === r.id);
   if (r.id === "government") {
     link(t.government + " · www.canada.ca", data.government.start);
@@ -452,22 +467,24 @@ async function warning() {
     if (b) para(t.watch + " · " + b.name + " · " + b.host);
     para(t.app);
   }
-  family(section("contact"));
-  nav("help");
+  if(p.contacts.length)family(section("shortContact"))
+  else link(t.addFamily,"settings.html#family").className="contact"
+
   if (pause) {
-    para(t.restart);
+
     const proceed = () => send("continue");
     button(t.continue, () => {
       if (!p.largeText) return proceed();
       return ask(t.sure).then((ok) => (ok ? proceed() : undefined));
     });
   }
+  if(pause)para(t.restart);nav("help");
   const d = section("diagnostic");
   para(t.copy, d);
   el(
     "code",
     "SN " +
-      data.version +
+      version +
       " · " +
       {
         REMOTE_SUPPORT: "R01",
@@ -497,12 +514,12 @@ async function render() {
   main.replaceChildren();
   const header = el("header");
   const logo = el("img", "", header);
-  logo.src = "48.png";
+  logo.src = "mark.svg";
   logo.alt = "";
   el("strong", "SafeNOW", header);
-  if (["welcome", "settings"].includes(page)) controls(header);
+  if (["welcome", "settings","warning"].includes(page)) controls(header);
   if (page === "warning") return warning();
-  title(t[page]);
+  if(page!=="popup")title(t[page]);
   if (notice) {
     el("p", t[notice]).setAttribute("role", "status");
     notice = "";
@@ -518,38 +535,51 @@ async function render() {
       "undo",
     );
   if (["welcome", "popup", "settings"].includes(page)) {
-    const s = await send("state");
-    if (!Array.isArray(s.live)) throw Error();
+    const s=await send("state").catch(()=>null)
+    if(!Array.isArray(s?.live)){title(t.fault);link(t.repair,"settings.html").className="primary";return}
+    const broken=s.broken||invalid
+    const active=data.structuralRules.filter(r=>s.live.includes(r.group)).length
+    const basic=!active?t.inactive:active<data.structuralRules.length?t.partial:t.basicOn
+
     if (page === "settings") settings(s);
     if (page === "welcome") {
-      const art = el("img", "", main, "art");
-      art.src = "shield.svg";
-      art.alt = "";
-      para(t.intro);
-      para(t.free);
-      state(s, main);
-      para(t.default);
-      if (!s.on && !finished && !s.broken && !invalid) {
-        permission(main, false);
-        button(t.basic, () => {
-          finished = true;
-          return render();
-        });
-      } else para(t.done);
-      nav("help", "links", "settings");
-      para(t.late);
+      const hero=el("section","",main,"hero")
+      hero.append(main.querySelector("h1"))
+      const art=el("img","",hero,"art");art.alt="";art.src="family.png"
+      el("p",t.intro,hero,"lead")
+      if(broken){para(t.fault,hero);link(t.repair,"settings.html",hero).className="primary"}
+      else if(!s.on&&!finished){
+        permission(hero,false)
+        button(t.basic,()=>{finished=true;return render()},hero,"later")
+      }else{el("strong",s.on?t.on:t.off,hero);para(t.done,hero)}
+      para(t.basicNote,hero)
+      const bar=el("nav","",main,"bar")
+      link(broken?t.fault:basic,"settings.html",bar).className="basic"
+      link(t.links,"links.html",bar).className="official"
+      link(t.help,"help.html",bar).className="emergency"
+      if(!active&&!s.count)para(t.empty)
+      el("footer","SafeNOW "+version+" · "+t.free)
+      para(t.late)
     }
-    if (page === "popup") {
-      state(s, main);
-      para(t.free);
-      if (s.broken || invalid)
-        link(t.repair, "settings.html").className = "primary";
-      else if (s.on) link(t.help, "help.html").className = "primary";
-      else permission(main, false);
-      nav(...(s.on && !s.broken ? [] : ["help"]), "links", "settings");
-      const d = section("problem");
-      para(t.trouble, d);
-      link(t.settings, "settings.html", d);
+    if(page==="popup"){
+      const gear=link(t.settings,"settings.html",header);gear.className="gear"
+      const badge=el("img","",main,"badge");badge.alt="";badge.src=broken||!active?"mark.svg":"shield.svg"
+      title(broken?t.fault:s.on?t.on:!active&&!s.count?t.empty:t.off)
+      const box=el("div","",main,"status")
+      el("strong",t.base+" · "+active,box)
+      el("span",basic,box)
+      if(active<data.structuralRules.length)para(groups.filter(id=>!s.live.includes(id)).map(id=>t[id]).join(", ")+" · "+t.paused,box)
+      link(t.count+" · "+s.count,"settings.html#block",box)
+      const n=el("nav")
+      link(t.links,"links.html",n)
+      link(p.contacts.length?t.shortContact:t.addFamily,"settings.html#family",n)
+      if(broken)link(t.repair,"settings.html").className="primary"
+      else if(s.on)link(t.help,"help.html").className="primary"
+      else permission(main,false)
+      main.append(n)
+      if(!s.on||broken)link(t.help,"help.html")
+      const d=section("problem");para(t.trouble,d);link(t.settings,"settings.html",d)
+      el("footer",t.localOnly+" · SafeNOW "+version)
     }
   }
   if (page === "exit") {
@@ -579,6 +609,10 @@ async function render() {
     family();
     link(t.report, data.report);
     nav("links");
+  }
+  if(page==="settings"&&!open.length&&["#family","#block"].includes(location.hash)){
+    const row=main.querySelectorAll("summary")[location.hash==="#family"?6:4]
+    row?.focus()
   }
   if (open.length) {
     document.querySelectorAll("details").forEach((d, i) => (d.open = open[i]));

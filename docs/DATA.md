@@ -1,4 +1,4 @@
-# Data and release notes · 1.0.1
+# Data and release notes · 1.0.2
 
 ## Verification record
 
@@ -107,3 +107,17 @@ These final HTTPS addresses also serve as the fixed restart links. Only the root
 | REMOTE_SUPPORT | pt | https://anydesk.com/pt/downloads/windows | https://anydesk.com/pt/downloads/windows |
 | REMOTE_SUPPORT | it | https://anydesk.com/it/downloads/windows | https://anydesk.com/it/downloads/windows |
 | REMOTE_SUPPORT | ja | https://anydesk.com/ja/downloads/windows | https://anydesk.com/ja/downloads/windows |
+
+## 1.0.2 review
+
+Only the version and package date changed in data.json. The original check dates, limited Canadian coverage and rule publication date remain unchanged. Recheck the listed destinations before distribution. No third-party blocklist was imported.
+
+| Resource | Origin and rights |
+|---|---|
+| Host and path facts | Public organization websites recorded in src/data.json. No page content or logos copied. Rules written for this project. |
+| Suffix matching | Bundled tldts and tldts-core under MIT. The Public Suffix List is under MPL-2.0. See [notices](NOTICE.txt) and [list source](https://publicsuffix.org/list/public_suffix_list.dat). |
+| Family scene | Generated for this project with OpenAI image generation. Illustrative people. No external image host or mockup included. Confirm distribution rights during owner review. |
+| Shield, mark and icons | Local project artwork. License decision pending. |
+| Text and fonts | Local translations and system fonts. No font redistributed. |
+
+The original software and artwork remain subject to the owner's license decision. Build tools are locked for development and do not run as services.

@@ -1,24 +1,24 @@
 
-> safenow@1.0.1 test
-> node --test tests/unit.js
+> safenow@1.0.2 test
+> node --test --test-reporter=spec tests/unit.js
 
 SILENT 124 failures []
 WARN 30 failures []
 PAUSE 21 failures []
-AMD EPYC 9V74 80-Core Processor p95 ms 1.01290199999994
+AMD EPYC 9V74 80-Core Processor p95 ms 1.1297329999999874
 additional SILENT 537 failures []
 additional WARN 70 failures []
 additional SILENT 192 failures []
-✔ normal / deceptive / context (16.683603ms)
-✔ normalization and scope (2.241039ms)
-✔ migration, priority and privacy (3.061437ms)
-✔ offline intake (42.059226ms)
-✔ hot path (575.069249ms)
-✔ personal settings and duplicate handling (3.081917ms)
-✔ migration and failed writes (5.09277ms)
-✔ independent benign corpus (38.038157ms)
-✔ directory and reviewed phrases (16.549196ms)
-✔ bounded static templates with ownership and negative controls (8.798939ms)
+✔ normal / deceptive / context (26.024769ms)
+✔ normalization and scope (1.729808ms)
+✔ migration, priority and privacy (2.460388ms)
+✔ offline intake (70.577699ms)
+✔ hot path (639.708283ms)
+✔ personal settings and duplicate handling (0.942121ms)
+✔ migration and failed writes (2.693129ms)
+✔ independent benign corpus (21.782238ms)
+✔ directory and reviewed phrases (13.55984ms)
+✔ bounded static templates with ownership and negative controls (7.466584ms)
 ℹ tests 10
 ℹ suites 0
 ℹ pass 10
@@ -26,4 +26,4 @@ additional SILENT 192 failures []
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 869.937263
+ℹ duration_ms 1076.931284

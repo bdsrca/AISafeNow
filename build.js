@@ -70,7 +70,7 @@ for (const name of [
     name + ".html",
     '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SafeNOW</title><link rel="stylesheet" href="style.css"><main></main><script type="module" src="ui.js"></script></html>',
   );
-for (const f of [...Object.values(manifest.icons), "style.css", "shield.svg"])
+for (const f of [...Object.values(manifest.icons), "style.css", "shield.svg","mark.svg","family.png"])
   fs.copyFileSync("src/" + f, dir + f);
 await build({
   entryPoints: {

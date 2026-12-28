@@ -1,4 +1,4 @@
-# SafeNOW privacy policy · version 1.0.1
+# SafeNOW privacy policy · version 1.0.2
 
 This extension runs locally in your regular desktop Chrome profile. There is no user account, synchronization, telemetry, advertising, server, automated report, profiling service, sale or sharing of data. It does not inspect web page text, typed passwords, mail, files, calls or device codes.
 

@@ -264,13 +264,14 @@ async function handle(m, s) {
   ) {
     const live = await dnr.getEnabledRulesets(),
       paused = await pausedIds();
+    const declared=runtime.getManifest().declarative_net_request?.rule_resources||[];
     return {
       on: await enabled(),
       count: (await personal()).length,
       live,
       broken:
         broken ||
-        !decide ||
+        !decide || groups.some(id=>!declared.some(item=>item.id===id)) ||
         groups.some((x) => live.includes(x) === paused.includes(x)),
     };
   }
@@ -294,7 +295,11 @@ async function handle(m, s) {
     }
     return true;
   }
-  if (m.type === "save" && (settings || url === page("welcome"))) {
+  if (m.type === "save" && (settings || url === page("welcome") || url===page("warning"))) {
+    if(url===page("warning")){
+      const tab=s.tab?.id,c=await context(tab)
+      if(!c?.ref||s.url!==warning(c.ref))throw Error()
+    }
     const old = await read();
     if (JSON.stringify(old) !== JSON.stringify(m.previous)) throw Error();
     if (

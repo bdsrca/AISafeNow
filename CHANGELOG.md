@@ -1,3 +1,14 @@
+# SafeNOW 1.0.2 · Internal test build
+
+| Area | 1.0.1 | 1.0.2 |
+|---|---|---|
+| Welcome, popup and reminders | Earlier layout | Local family photo, live status, prominent safe exit, language and text controls |
+| Browser checks | Manually assigned display | Isolated virtual screen, native permission checks and digest-verified ZIP |
+| Delivery | Manual tests | GitHub workflow, reproducible build, screenshot and license checks |
+| Protection and permissions | 8 rules, 3 groups, 32 entries, 22 sensitive pages | Unchanged. No additional permissions or running costs. |
+
+Update in the same folder. Check your lists after reloading. [Instructions](README.md) · [Known limits](docs/TESTS.md)
+
 # SafeNOW 1.0.1 · Test build
 
 - Eight built-in rules start working even if you close the welcome page. You can pause and restore banking, government and sign-in groups separately.

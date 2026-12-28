@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import original from "./catalog100.json" with { type: "json" };
 import { test } from "node:test";
 import a from "node:assert/strict";
@@ -102,7 +103,7 @@ test("migration, priority and privacy", () => {
   a.throws(() => validate(q, data));
 });
 test("offline intake", () => {
-  const day = "2026-12-27",
+  const day = data.release.packagedAt,
     d = structuredClone(data);
   a.deepEqual(generate(d, day), []);
   d.sources.push({
@@ -158,6 +159,7 @@ test("hot path", () => {
     run("https://news" + i + ".example.org/");
     if (i >= 200) times.push(performance.now() - start);
   }
+  if(process.env.SAFENOW_ARTIFACT_DIR)fs.writeFileSync(process.env.SAFENOW_ARTIFACT_DIR+"/timings.json",JSON.stringify(times))
   const p95 = times.sort((a, b) => a - b)[949];
   console.log(os.cpus()[0].model, "p95 ms", p95);
   a.ok(p95 <= 10);

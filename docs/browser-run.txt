@@ -1,31 +1,39 @@
-
-> safenow@1.0.1 test:e2e
-> python3 tests/browser.py && python3 tests/upgrade.py
-
-151.0.7922.34 launch to worker ms 505
-151.0.7922.34 launch to worker ms 470
+SILENT 124 failures []
+WARN 30 failures []
+PAUSE 21 failures []
+AMD EPYC 9V74 80-Core Processor p95 ms 0.7141460000000279
+additional SILENT 537 failures []
+additional WARN 70 failures []
+additional SILENT 192 failures []
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+151.0.7922.34 launch to worker ms 1771
+Native consent pending, page focus True
+151.0.7922.34 launch to worker ms 441
 All 8 production rules supported and matched in Chrome
 three structural blocks, server requests 0
 structural controls and neighbors passed
 restart, DNR and exact hosts passed
-granted {'origins': [], 'permissions': ['storage', 'webNavigation', 'declarativeNetRequest']}
-warning ms 367
-warning ms 263
+Native consent pending, page focus True
+warning ms 280
+warning ms 304
 30 second expiry and cross-tab isolation passed
-warning ms 269
-back destination warning.html
-warning ms 314
-four warnings before fifth response ms 1073
-five tabs visible ms 1431
-warning ms 236
-warning ms 247
+warning ms 534
+warning ms 829
+warning ms 546
+warning ms 512
+warning ms 458
+four warnings before fifth response ms 703
+five tabs visible ms 1088
+warning ms 367
+warning ms 331
+warning ms 411
+revoked during navigation
 Browser assertions passed
 151.0.7922.34
-Built-in rules on · 8
-Sites you block · 1
-Automatic reminders are off
-check 1.0.1 2 ['td'] ['bank', 'gov', 'account']
 upgrade, migration, personal block, 8 match checks passed
 private export, Escape and opt-in import passed
+toolbar popup opened
 zoom [2, 525, 421]
 native zoom layout passed

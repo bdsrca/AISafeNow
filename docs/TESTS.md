@@ -1,10 +1,10 @@
-# SafeNOW 1.0.1 · Verification report
+# SafeNOW 1.0.2 · Verification report
 
-Tested in Debian Linux on an AMD EPYC 9V74 80-Core Processor, Node 24.22.3, Python 3.12, Playwright 1.62.0 and headed Chrome for Testing 151.0.7922.34 on isolated Xvfb. No real sign-in or live malicious site was used. The browser loaded the extracted production archive with a disposable profile. Separate test fixtures supply web responses. Optional permission tests used Chrome's native Deny and Allow controls via X11 input. The installed system browser was managed and did not allow unpacked extensions.
+Tested in Debian Linux on an AMD EPYC 9V74 80-Core Processor, Node 24.22.3, Python 3.12, Playwright 1.62.0 and headed Chrome for Testing 151.0.7922.34 on isolated Xvfb. No real sign-in or live malicious site was used. The browser loaded the extracted production archive with a disposable profile. Separate test fixtures supply web responses. Optional permission tests used Chrome's native Deny and Allow controls via X11 input. Chrome for Testing ran on Linux. Windows testing is outstanding.
 
 ## Commands and results
 
-The README lists setup and reproduction steps. npm ci, npm run lint, npm run typecheck, npm test (10 tests), npm run build, npm run package and npm run test:e2e passed. A clean npm ci rebuild matched [SHA256SUMS](../SHA256SUMS). unzip -t passed. See [unit output](unit-run.txt) and [browser output](browser-run.txt).
+The README lists setup and reproduction steps. npm ci, npm run lint, npm run typecheck, npm test (10 tests), packaging and the full browser suite via npm run qa:full passed. A clean npm ci rebuild matched [SHA256SUMS](../SHA256SUMS). unzip -t passed. See [unit output](unit-run.txt) and [browser output](browser-run.txt).
 
 | Fixed sample group | Correct | Misses | False alerts or wrong actions | Failed samples |
 |---|---:|---:|---:|---|
@@ -14,24 +14,45 @@ The README lists setup and reproduction steps. npm ci, npm run lint, npm run typ
 
 The 1.0.0 test labels were frozen before adding new coverage. These synthetic tests do not establish real-world accuracy. The browser separately exercised a local 302 to the device path.
 
-For 2,000 synthetic brands, 200 warmups and 1,000 local decisions, Node p95 was 1.013 ms. Chrome 151 launch to worker took 505 ms at first install and 470 ms on restart. The six timed navigations took [367, 263, 269, 314, 236, 247] ms from the automated navigation call to a visible hostname. Median 266 ms and nearest-rank p95 367 ms include automation. Four warnings became visible in 1073 ms while a fifth request remained pending. All five were visible by 1431 ms after start. This small set is not a field benchmark.
+For 2,000 synthetic brands, 200 warmups and 1,000 decisions the local Node p95 was 0.714 ms. First launch to worker took 1771 ms and restart took 441 ms. Ten navigation measurements ranged from 280 to 829 ms including test automation. Four reminders appeared in 703 ms with the fifth request held. All five were visible by 1088 ms. See the [local full run](browser-run.txt). Benchmarks vary with the host.
+
+## Release checks
+
+The following results describe a local 1.0.2 run. [Hosted checks](https://github.com/bdsrca/AISafeNow/actions) have independent results. The internal ZIP is not a public release.
+
+| ID | Result | Evidence |
+|---|---|---|
+| C01 | PASS | Exact permissions, entry points, CSP and resource allowlist in the ZIP |
+| C02 | PASS | Source digest, schema, ownership, live groups, eight matches |
+| C03 | PASS | Native refusal and three ERR_BLOCKED_BY_CLIENT checks with adjacent successful requests |
+| C04 | PASS | Native grant, pause, imitation, exit, normal pages and revocation |
+| C05 | PASS | 1.0.0 same-directory upgrade plus ID migration tests |
+| C06 | PASS | 175 original and 537 additional benign cases. No incorrect decisions on those sets |
+| C07 | PASS | Real 31-second delayed response, restart, five tabs, wrong tab, Back and removal on navigation commit |
+| C08 | PASS | Synthetic query and fragment absent from storage. Number hidden, excluded from export and cleared. Sanitized artifacts |
+| C09 | PASS | Runtime request checks and offline help and settings. No commerce, remote code or analytics found |
+| C10 | PARTIAL | 64 real screenshots, target bounds, keyboard focus, tool popup opened via Chrome API. Pixel comparison awaits human baseline approval |
+| C11 | PASS | Raw timings retained in timings.json. Local p95 below 10 ms |
+| C12 | NOT RUN | No release tag. Formal license, public wording, version links and baseline approval pending |
+
+Rejected isolated fixtures for an extra permission, stale ZIP, disabled rule group, wrong version and missing screenshot. [How to reproduce](QA.md)
 
 ## New acceptance checks
 
 | ID | Result | Evidence and limits |
 |---|---|---|
-| B01 | Pass | Same required and optional permission arrays, no origins, strict local CSP and no external HTTPS subresource attempts in the harness. |
-| B02 | Pass | Closed welcome and denied access. After restart three top-level positives produced Chrome errors and zero loopback hits. Three near misses loaded. Production ZIP installed in a temporary profile. |
-| B03 | Pass | Chrome accepted eight regular expressions and matched each exact rule ID. All three sets enabled. Pausing the bank group restored access while preserving a personal rule. |
-| B04 | Partial | Verified fresh counts, paused group, native denial, grant and removal. Missing-resource and worker initialization failures were not fully exercised in Chrome. |
-| B05 | Pass | Real unpacked 1.0.0 to 1.0.1 directory upgrade using seeded preferences. Retained language, size, contact, blocked and trusted addresses and TD opt-out. Unit tests covered all-off, merged, retired and new IDs and failed storage writes. |
-| B06 | Pass | Original 175 samples retained. Additional fixed set of 537 normal URLs across 26 site families and individual controls. Zero hard blocks or strong alerts on this set. |
-| B07 | Pass | 70 warnings and 192 normal cases in directory tests, including six normal and two positive cases per entry. All 22 sensitive paths and neighbors tested. Bilingual postal phrases, Chinese and French cues and shuffled government recommendations covered. |
-| B08 | Pass with limits | Five tabs, foreground visibility, slow response, back, refresh, history, two windows, forced worker termination, withdrawal and 31-second expiry. The final browser navigation race and long sleep across a same-document event remain risks. |
-| B09 | Pending Windows | Linux Chrome for Testing 121.0.6167.184 passed the [upgrade smoke run](minimum-run.txt). No Windows or stable consumer Chrome result is claimed. |
-| B10 | Partial | Linux screenshots at 1280×720 and 1366×768, 360×600 popup document, large text, native 200% Chrome zoom on Settings, CSS 200% warning, Tab, Enter and Escape. Full visual contrast audit, native toolbar popup, NVDA and three voluntary usability sessions remain. |
-| B11 | Pending store | Same-folder upgrade and settings export/import tested locally. No actual store ID, delivery trial or unpacked-to-store installation was used. |
-| B12 | Pass | Clean clone, offline npm ci using a populated cache, lint, typecheck, tests, packaging, browser and migration suite, ZIP CRC and SHA-256 comparison. |
+| B01 | PASS | Same required and optional permission arrays, no origins, strict local CSP and no external HTTPS subresource attempts in the harness. |
+| B02 | PASS | Closed welcome and denied access. After restart three top-level positives produced Chrome errors and zero loopback hits. Three near misses loaded. Production ZIP installed in a temporary profile. |
+| B03 | PASS | Chrome accepted eight regular expressions and matched each exact rule ID. All three sets enabled. Pausing the bank group restored access while preserving a personal rule. |
+| B04 | PARTIAL | Verified fresh counts, empty and invalid settings states, paused group, native denial, grant and removal. Missing-resource and worker initialization failures were not fully exercised in Chrome. |
+| B05 | PASS | Real unpacked 1.0.0 to 1.0.2 directory upgrade using seeded preferences. Retained language, size, contact, blocked and trusted addresses and TD opt-out. Unit tests covered all-off, merged, retired and new IDs and failed storage writes. |
+| B06 | PASS | Original 175 samples retained. Additional fixed set of 537 normal URLs across 26 site families and individual controls. Zero hard blocks or strong alerts on this set. |
+| B07 | PASS | 70 warnings and 192 normal cases in directory tests, including six normal and two positive cases per entry. All 22 sensitive paths and neighbors tested. Bilingual postal phrases, Chinese and French cues and shuffled government recommendations covered. |
+| B08 | PARTIAL | Five tabs, foreground visibility, slow response, back, refresh, history, two windows, forced worker termination, withdrawal and 31-second expiry. The final browser navigation race and long sleep across a same-document event remain risks. |
+| B09 | PARTIAL | Linux Chrome for Testing 121.0.6167.184 passed the [upgrade smoke run](minimum-run.txt). No Windows or stable consumer Chrome result is claimed. |
+| B10 | PARTIAL | Linux screenshots at 1280×720 and 1366×768, 360×600 popup document, large text, native 200% Chrome zoom on Settings, CSS 200% warning, Tab, Enter and Escape. The real toolbar popup opened and Chrome reported a POPUP context. Full visual contrast audit, manual popup review, NVDA and three voluntary usability sessions remain. |
+| B11 | PARTIAL | Same-folder upgrade and settings export/import tested locally. No actual store ID, delivery trial or unpacked-to-store installation was used. |
+| B12 | PASS | Clean clone, offline npm ci using a populated cache, lint, typecheck, tests, packaging, browser and migration suite, ZIP CRC and SHA-256 comparison. |
 
 The additional normal set initially produced 15 false reminders when a private hosting suffix counted as a brand or a distant login term matched a news label. After excluding suffix tokens and requiring an adjacent cue, all 537 passed without relabeling. Chrome initially ignored larger structural expressions because of its memory limit. The smaller final template passed Chrome's regex checks and actual network tests. Versioning the worker file fixed stale worker code during an unpacked upgrade. Chrome 121 also lacks the local storage access-level method. Feature detection restored migration on that version. No content script or host permissions were added.
 
@@ -41,26 +62,26 @@ A pass describes the checks named here. Partial indicates a remaining manual or 
 
 | ID | Result | Evidence and remaining work |
 |---|---|---|
-| A01 | Pass | Close welcome without grant, eight built-in rules and no personal blocks and no repeat after restart. |
-| A02 | Pass | Native denial, subsequent grant, removal, no later pause and empty session. |
-| A03 | Pass | Add while ungranted, restart, native block, no HTTP server hit. Removing the block restored access. |
-| A04 | Pass | Sibling and subdomain of demo.example both reached the loopback server. |
-| A05 | Pass | Production TD prefix on verify.example.org showed the warning, registered domain and official start without continuation. Unit test also covered a user-added DemoBank. A recognized suffix replaces .test so production keeps unknown suffixes quiet. |
-| A06 | Pass | Path, query, short-token and international samples. Secret marker absent in local and session storage. |
-| A07 | Pass | Trusted AnyDesk download still paused. Blog and embedded frame remained quiet. |
-| A08 | Pass | Local 302 to Microsoft device path paused, generic login stayed quiet. No code entered. |
-| A09 | Pass | Continue, refresh, independent tab during held navigation, real 31-second held response and expired pass. The next different host consumes pending state by design. |
-| A10 | Pass | Rapid replacement, closed tab and simultaneous warning pages in different windows. A final race between getFrame and tabs.update remains possible. Window focus was not instrumented. |
-| A11 | Pass | Exit, refresh, Back and stolen reference. Back triggered a new warning. The destination may load before it. |
-| A12 | Pass | Browser restart persisted DNR. CDP terminated the extension worker, navigation woke it and produced a warning. |
-| A13 | Pass | Offline large-text help and settings changes, fictional hidden phone manually revealed. |
-| A14 | Pass | Invalid name and credential rejection, unauthorized continue message and copied warning reference rejected. |
-| A15 | Pass | Source, expiry, conflict, field, suffix, count and rights failures. Validation runs before replacing output. |
-| A16 | Partial | Both languages, large mode, Enter, cancel, 1280×720, widths 360 and 640, CSS zoom 200% on warning. Native zoom checked on Settings. Full focus order and screen-reader review remain. |
-| A17 | Pass | Trusted personal host still blocked. Two confirmations removed data, active permission and dynamic rules. |
-| A18 | Pass | Bundled page inspection and offline browser test. No external HTTPS subresource requests were observed. No donations, paywalls or remote SDK. No OS packet capture. |
-| A19 | Partial | Multi-level suffix, private suffix and legitimate brand cases passed. Short continuation deduplication now uses session storage. A history change after continuing stayed on the same page. Repeated same-document events across suspension need soak testing. |
-| A20 | Partial | ZIP allowlist, integrity, installed permissions, empty origins and native optional prompt verified. Store installation wording remains unverified. |
+| A01 | PASS | Close welcome without grant, eight built-in rules and no personal blocks and no repeat after restart. |
+| A02 | PASS | Native denial, subsequent grant, removal, no later pause and empty session. |
+| A03 | PASS | Add while ungranted, restart, native block, no HTTP server hit. Removing the block restored access. |
+| A04 | PASS | Sibling and subdomain of demo.example both reached the loopback server. |
+| A05 | PASS | Production TD prefix on verify.example.org showed the warning, registered domain and official start without continuation. Unit test also covered a user-added DemoBank. A recognized suffix replaces .test so production keeps unknown suffixes quiet. |
+| A06 | PASS | Path, query, short-token and international samples. Secret marker absent in local and session storage. |
+| A07 | PASS | Trusted AnyDesk download still paused. Blog and embedded frame remained quiet. |
+| A08 | PASS | Local 302 to Microsoft device path paused, generic login stayed quiet. No code entered. |
+| A09 | PASS | Continue, refresh, independent tab during held navigation, real 31-second held response and expired pass. The next different host consumes pending state by design. |
+| A10 | PASS | Rapid replacement, closed tab and simultaneous warning pages in different windows. A final race between getFrame and tabs.update remains possible. Window focus was not instrumented. |
+| A11 | PASS | Exit, refresh, Back and stolen reference. Back triggered a new warning. The destination may load before it. |
+| A12 | PASS | Browser restart persisted DNR. CDP terminated the extension worker, navigation woke it and produced a warning. |
+| A13 | PASS | Offline large-text help and settings changes, fictional hidden phone manually revealed. |
+| A14 | PASS | Invalid name and credential rejection, unauthorized continue message and copied warning reference rejected. |
+| A15 | PASS | Source, expiry, conflict, field, suffix, count and rights failures. Validation runs before replacing output. |
+| A16 | PARTIAL | Both languages, large mode, Enter, cancel, 1280×720, widths 360 and 640, CSS zoom 200% on warning. Native zoom checked on Settings. Full focus order and screen-reader review remain. |
+| A17 | PASS | Trusted personal host still blocked. Two confirmations removed data, active permission and dynamic rules. |
+| A18 | PASS | Bundled page inspection and offline browser test. No external HTTPS subresource requests were observed. No donations, paywalls or remote SDK. No OS packet capture. |
+| A19 | PARTIAL | Multi-level suffix, private suffix and legitimate brand cases passed. Short continuation deduplication now uses session storage. A history change after continuing stayed on the same page. Repeated same-document events across suspension need soak testing. |
+| A20 | PARTIAL | ZIP allowlist, integrity, installed permissions, empty origins and native optional prompt verified. Store installation wording remains unverified. |
 
 ## Before public distribution
 
@@ -70,7 +91,7 @@ The product owner should invite at least three consenting adults unfamiliar with
 
 ## Screenshots
 
-Each pair links to the first viewport and full page. The popup is rendered at a representative small window size. Help uses large text. No real personal information was used.
+Each pair links to the first viewport and full page. The popup is rendered at a representative small window size. Help is available at standard and large sizes. Popup images show the popup document at controlled dimensions. No real personal information was used.
 
 | Screen | English | 简体中文 |
 |---|---|---|
@@ -82,3 +103,6 @@ Each pair links to the first viewport and full page. The popup is rendered at a 
 | settings | [First](en-settings-first.png) · [Full](en-settings.png) | [First](zh-settings-first.png) · [Full](zh-settings.png) |
 | links | [First](en-links-first.png) · [Full](en-links.png) | [First](zh-links-first.png) · [Full](zh-links.png) |
 | help | [First](en-help-first.png) · [Full](en-help.png) | [First](zh-help-first.png) · [Full](zh-help.png) |
+| device sign-in | [First](en-device-first.png) · [Full](en-device.png) | [First](zh-device-first.png) · [Full](zh-device.png) |
+
+[Large welcome](large-welcome.png) · [Large remote](large-remote.png) · [Large device](large-device.png) · [Large warning](large-warning.png) · [No active rules](empty.png) · [Fault](fault.png) · [Hidden phone](contact-hidden.png) · [320 px](en-popup-320.png) · [390 px](zh-popup-390.png)

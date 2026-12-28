@@ -1,8 +1,8 @@
-# SafeNOW 1.0.1 · Canada
+# SafeNOW 1.0.2 · Canada
 
-**Free to use. No account, ads or tracking.** Anyone can [read the code](src). Basic blocking works without giving SafeNOW access to the addresses you visit. English and 简体中文 are included.
+SafeNOW is a free browser extension for everyday scam prevention. **Always free. No account, ads, tracking or data sales.** Anyone can [read the code](src). Basic blocking works without giving SafeNOW access to the addresses you visit. English and 简体中文 are included.
 
-[Download SafeNOW 1.0.1](https://github.com/bdsrca/AISafeNow/raw/refs/heads/main/SafeNOW-Chrome-v1.0.1.zip) · [Check the file](SHA256SUMS) · [Privacy](docs/PRIVACY.md) · [Test results](docs/TESTS.md)
+Internal test package · `SafeNOW-Chrome-v1.0.2.zip` · [QA runs](https://github.com/bdsrca/AISafeNow/actions/workflows/qa.yml) · [Check the file](SHA256SUMS) · [Privacy](docs/PRIVACY.md) · [Test results](docs/TESTS.md)
 
 This is a test build for regular desktop Chrome windows. It hasn’t been published in the Chrome Web Store. No tool can catch every scam. Keep Chrome Safe Browsing on.
 
@@ -17,16 +17,16 @@ This is a test build for regular desktop Chrome windows. It hasn’t been publis
 
 ## Install or update on Windows
 
-1. Download the **1.0.1 ZIP** above. Right-click it and choose **Extract All**. Keep the folder. You don’t need to install developer tools or sign in.
+1. Get the **1.0.2 ZIP** from the maintainer or build it below. Check its SHA-256 before installing. Right-click it and choose **Extract All**. Keep the folder. You don’t need to install developer tools or sign in.
 2. In Chrome, open `chrome://extensions`. Turn on **Developer mode** and choose **Load unpacked**. Select the folder containing manifest.json. A managed computer may prevent this. Follow your organization’s rules.
 3. Choose **Turn on reminders** or **Not now**. Pin SafeNOW from the puzzle icon to check your settings. On a fresh install you should see eight built-in rules, no personal blocks and reminders off until you agree.
-4. **Already using 1.0.0?** Keep the same folder and Chrome profile. Close old SafeNOW pages, replace the folder contents with the extracted 1.0.1 files and click **Reload** in Chrome’s extension manager. Check your lists, numbers and choices before removing any backup. This ZIP needs manual updates. [Moving to a new installation](docs/STORE.md) takes a few extra steps.
+4. **Already using 1.0.0 or 1.0.1?** Keep the same folder and Chrome profile. Close old SafeNOW pages, replace the folder contents with the extracted 1.0.2 files and click **Reload** in Chrome’s extension manager. Check your lists, numbers and choices before removing any backup. This ZIP needs manual updates. [Moving to a new installation](docs/STORE.md) takes a few extra steps.
 
 ## 中文使用说明
 
-SafeNOW 免费使用，代码公开可查。无需注册，没有广告，不追踪您。基础拦截不需要您授权查看浏览活动。即使关掉欢迎页，Chrome 也会按 8 条内置规则拦截部分仿冒网址。没有提醒也不代表网站一定安全。
+SafeNOW 是一款免费的浏览器防骗小插件。永久免费，代码公开可查，开源许可尚未选定。无需注册，没有广告，不追踪您。基础拦截不需要您授权查看浏览活动。即使关掉欢迎页，Chrome 也会按 8 条内置规则拦截部分仿冒网址。没有提醒也不代表网站一定安全。
 
-下载并解压上方的 1.0.1 安装包。在 Chrome 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择含 manifest.json 的文件夹。旧版用户请在原文件夹替换文件，再点「重新加载」。先核对个人名单和家人号码，不要先卸载旧版。
+请向维护者索取 1.0.2 内测包，核对 SHA-256 后解压。在 Chrome 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择含 manifest.json 的文件夹。旧版用户请在原文件夹替换文件，再点「重新加载」。先核对个人名单和家人号码，不要先卸载旧版。
 
 只有选择「开启自动提醒」并授权后，SafeNOW 才能看到您打开的网址。只在本机检查，不上传，不读取网页文字或密码。有人来电要求安装远程软件时，请先挂断，再用原来保存的号码确认。若已转账或给出密码，点「我可能被骗了」查看补救步骤。离开页面不能撤销已发生的操作。
 
@@ -51,23 +51,9 @@ npm run build
 npm run package
 ```
 
-Run browser tests on a disposable Linux test host with OpenSSL, libXtst, Xvfb and CJK fonts. Use a **dedicated empty display** because the test sends Tab and Enter to the browser's real permission dialog. Never use a shared display. The script expects display 94. In one terminal start the following server and stop it after testing.
+On Linux with the [QA prerequisites](docs/QA.md), run **`sh tests/local.sh`** for a clean build and full browser tests. With dependencies installed, use `npm run qa:policy`, `npm run qa:smoke`, `npm run qa:full` or `npm run qa:release`. The last command requires a matching tag and formal release approvals. Run `npm run test:e2e` after packaging to test the existing ZIP. Screenshots and results go to a new folder in `artifacts/`.
 
-```sh
-Xvfb :94 -screen 0 1440x950x24 -nolisten tcp
-```
-
-In another terminal with an isolated Python environment run
-
-```sh
-python -m pip install playwright==1.62.0
-python -m playwright install chromium --no-shell
-DISPLAY=:94 npm run test:e2e
-# Optional minimum-version run with a local Chrome for Testing 121 executable
-DISPLAY=:94 CHROME_TEST=/path/to/chrome python tests/upgrade.py
-```
-
-The harness extracts the production ZIP in a temporary directory. It maps network hosts to loopback, serves synthetic HTTP and TLS pages, and intercepts HTTPS fixtures. It never needs actual banking logins. The temporary TLS key and profile are discarded. For a manual offline simulation use this test profile and the fixture addresses in tests/browser.py. Do not open simulated phishing domains in a normal browser. A simple manual check in any profile is to disconnect networking, open Help, expand the cards, switch language and verify hidden phone numbers.
+[What SafeNOW can do](CAPABILITIES.md) · [Report a problem safely](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 See the [test report](docs/TESTS.md), [third-party notices](docs/NOTICE.txt) and [source registry](src/data.json). This build has not been submitted to the Chrome Web Store. The working name has not undergone trademark clearance.
 
@@ -88,4 +74,4 @@ Please avoid adding permissions, external services, or paid dependencies without
 
 ## License
 
-No license has been selected yet. Until a license is added, the project is not granted an open-source license; please check with the repository owner before reusing or distributing its contents.
+We plan to keep SafeNOW free and open source. The code is public. The owner has yet to choose an open-source license. Please ask before reusing or redistributing the code. Third-party licenses remain in effect.
