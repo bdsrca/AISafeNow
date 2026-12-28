@@ -1,3 +1,4 @@
+import { setId } from "./src/region.js";
 import { host, rule, suffix, entry } from "./src/core.js";
 import { createHash } from "node:crypto";
 export const hash = (x) => createHash("sha256").update(x).digest("hex");
@@ -66,7 +67,7 @@ export function generate(data, day) {
         "id region names aliases group hostRules officialStarts sourceRefs reviewedAt",
       );
       check(
-        b.region === "CA" &&
+        ["CA", "US"].includes(b.region) &&
           b.names.length &&
           ["bank", "account", "life", "gov"].includes(b.group) &&
           b.aliases.length &&
@@ -105,7 +106,7 @@ export function generate(data, day) {
           b.resumeEntryId === b.id &&
           valid(b.host) &&
           safe(b.origin) &&
-          b.region === "CA" &&
+          ["CA", "US"].includes(b.region) &&
           /^[a-z]{2,3}$/.test(b.language) &&
           b.neighbor === "/" &&
           safe(entry(b)) &&
@@ -160,7 +161,9 @@ export function generate(data, day) {
 // Require both a standalone lure AND a second access-related registrant.
 // No arbitrary path, suffix expression or vendor-supplied pattern.
 export function structural(data) {
-  const sets = { bank: [], gov: [], account: [] },
+  const sets = Object.fromEntries(
+      data.structuralRules.map((r) => [setId(data, r), []]),
+    ),
     seen = new Set();
   for (const r of data.structuralRules) {
     fields(
@@ -171,15 +174,33 @@ export function structural(data) {
     check(
       r.sourceId === "government"
         ? r.group === "gov" && r.host === "www.canada.ca"
-        : b?.group === r.group && b.hostRules.some((x) => x.host === r.host),
+        : (r.group === "delivery"
+            ? b?.group === "life" &&
+              [
+                "dhl",
+                "canpar",
+                "fido",
+                "virginplus",
+                "publicmobile",
+                "us-usps",
+                "us-verizon",
+                "us-t-mobile",
+              ].includes(b.id)
+            : b?.group === r.group) &&
+            b.hostRules.some((x) => x.host === r.host),
     );
     check(
-      Object.hasOwn(sets, r.group) &&
+      ["bank", "gov", "delivery", "account"].includes(r.group) &&
         r.scope === "main_frame" &&
         r.reason === "full-host-lure-and-access-domain" &&
         r.owner &&
         r.regression &&
-        r.reviewedAt === data.release.rulesPublishedAt &&
+        /^\d{4}-\d{2}-\d{2}$/.test(r.reviewedAt) &&
+        new Date(r.reviewedAt).toISOString().startsWith(r.reviewedAt) &&
+        r.reviewedAt >=
+          (b?.reviewedAt ||
+            data.sources.find((x) => x.id === r.sourceId).checkedAt) &&
+        r.reviewedAt <= data.release.rulesPublishedAt &&
         host(r.host) === r.host &&
         Number.isInteger(r.ruleId) &&
         r.ruleId >= 80000 &&
@@ -201,7 +222,7 @@ export function structural(data) {
         ),
       ),
     ];
-    sets[r.group].push({
+    sets[setId(data, r)].push({
       id: r.ruleId,
       priority: 1,
       action: { type: "block" },
@@ -216,5 +237,23 @@ export function structural(data) {
     data.structuralRules.length <= 100 &&
       Object.values(sets).every((s) => s.length),
   );
+  return sets;
+}
+
+// Advanced adds a separate case per scope and category. The exact host must be
+// followed by a sign-in label and a numbered verification registrant.
+export function packagedSets(data) {
+  const sets = structural(data);
+  let i = 0;
+  for (const [id, rows] of Object.entries(sets)) {
+    const first = structuredClone(rows[0]);
+    first.id = 90001 + i++;
+    const host = data.structuralRules.find((r) => r.ruleId === rows[0].id).host;
+    first.condition.regexFilter =
+      "^https?://" +
+      host.replaceAll(".", "\\.") +
+      String.raw`\.signin\.verify-(account|identity)-[0-9]{3,8}\.(com|net|org)\.?(:[0-9]+)?/`;
+    sets["adv_" + id] = [first];
+  }
   return sets;
 }

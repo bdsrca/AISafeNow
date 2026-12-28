@@ -1,3 +1,5 @@
+import { scope, regional } from "./region.js";
+import factory from "./defaults.json" with { type: "json" };
 import { parse } from "tldts";
 export const suffix = (h) => parse(h, { allowPrivateDomains: true });
 export function host(input) {
@@ -53,17 +55,33 @@ export function rules(list) {
     return rule(h, id);
   });
 }
-export function defaults(data, lang) {
-  return {
-    schemaVersion: 2,
-    catalogVersion: data.version,
-    allOff: false,
-    locale: lang.startsWith("zh") ? "zh" : "en",
-    largeText: false,
-    disabledBrandIds: [],
-    personalLists: { block: [], trust: [], watch: [] },
-    contacts: [],
-  };
+export function defaults(data, ..._ignored) {
+  void _ignored;
+  const base = Object.fromEntries(
+    Object.entries(structuredClone(factory)).filter(
+      ([k]) => !["groups", "categories"].includes(k),
+    ),
+  );
+  return { ...base, catalogVersion: data.version, locale: "en" };
+}
+// Only explicit differences and schema identifiers go to disk.
+export function overrides(p, data, lang) {
+  const base = defaults(data, lang);
+  return Object.fromEntries(
+    Object.entries(p).filter(
+      ([key, value]) =>
+        ["schemaVersion", "catalogVersion"].includes(key) ||
+        JSON.stringify(value) !== JSON.stringify(base[key]),
+    ),
+  );
+}
+export function upgradeGroups(paused, prefs, groups) {
+  if (!Array.isArray(paused) || !paused.every((x) => groups.includes(x)))
+    throw Error();
+  return prefs?.schemaVersion !== 3 &&
+    ["bank", "gov", "account"].every((id) => paused.includes(id))
+    ? [...groups]
+    : paused;
 }
 export function validate(p, data) {
   const keys = (o, s) => Object.keys(o).sort().join() == s;
@@ -76,12 +94,23 @@ export function validate(p, data) {
   if (
     !keys(
       p,
-      "allOff,catalogVersion,contacts,disabledBrandIds,largeText,locale,personalLists,schemaVersion",
+      "advanced,allOff,catalogVersion,contacts,disabledBrandIds,disabledCategories,disabledScenes,largeText,locale,personalLists,regions,schemaVersion,useList",
     ) ||
-    p.schemaVersion !== 2 ||
+    p.schemaVersion !== 3 ||
+    typeof p.useList !== "boolean" ||
+    !list(p.disabledCategories, 4) ||
+    !p.disabledCategories.every((id) => factory.categories.includes(id)) ||
+    !list(p.disabledScenes, 2) ||
+    !p.disabledScenes.every((id) =>
+      ["DEVICE_CODE", "REMOTE_SUPPORT"].includes(id),
+    ) ||
     p.catalogVersion !== data.version ||
     typeof p.allOff !== "boolean" ||
-    !["en", "zh"].includes(p.locale) ||
+    typeof p.advanced !== "boolean" ||
+    !list(p.regions, 2) ||
+    !p.regions.length ||
+    !p.regions.every((id) => factory.regions.includes(id)) ||
+    !["en", "zh", "fr", "es"].includes(p.locale) ||
     typeof p.largeText !== "boolean" ||
     !list(p.disabledBrandIds, data.brands.length) ||
     !p.disabledBrandIds.every((id) => data.brands.some((b) => b.id === id)) ||
@@ -111,6 +140,7 @@ const original =
 export function migrate(p, data, lang) {
   const fresh = defaults(data, lang);
   if (p === undefined) return fresh;
+  p = structuredClone(p);
   const ids = data.brands.map((b) => b.id);
   let old, allOff, rest;
   if ([0, 1].includes(p.schemaVersion)) {
@@ -123,7 +153,19 @@ export function migrate(p, data, lang) {
     old = original.filter((id) => !enabledBrands.includes(id));
     allOff = enabledBrands.length === 0;
     rest = { ...fresh, ...legacy };
-  } else if (p.schemaVersion === 2) {
+  } else if ([2, 3].includes(p.schemaVersion)) {
+    if (
+      p.schemaVersion === 2 &&
+      [
+        "disabledCategories",
+        "disabledScenes",
+        "useList",
+        "advanced",
+        "regions",
+      ].some((k) => Object.hasOwn(p, k))
+    )
+      throw Error();
+    p = { ...fresh, ...p };
     old = p.disabledBrandIds;
     allOff = p.allOff;
     rest = p;
@@ -133,12 +175,18 @@ export function migrate(p, data, lang) {
   // A merged brand stays off only if every predecessor was off.
   const disabledBrandIds = ids.filter((id) => {
     const previous = data.predecessors?.[id] || [id];
-    return allOff || previous.every((x) => old.includes(x));
+    return (
+      allOff ||
+      rest.disabledCategories?.includes(
+        data.brands.find((x) => x.id === id)?.group,
+      ) ||
+      previous.every((x) => old.includes(x))
+    );
   });
   return validate(
     {
       ...rest,
-      schemaVersion: 2,
+      schemaVersion: 3,
       catalogVersion: data.version,
       disabledBrandIds,
       allOff,
@@ -149,8 +197,11 @@ export function migrate(p, data, lang) {
 export async function loadPreferences(store, data, lang) {
   const { prefs } = await store.get("prefs");
   const next = migrate(prefs, data, lang);
-  if (prefs !== undefined && JSON.stringify(prefs) !== JSON.stringify(next))
-    await store.set({ prefs: next });
+  if (
+    prefs !== undefined &&
+    JSON.stringify(prefs) !== JSON.stringify(overrides(next, data, lang))
+  )
+    await store.set({ prefs: overrides(next, data, lang) });
   return next;
 }
 // Match only reviewed labels via Chrome's IDNA encoder. No arbitrary Unicode display.
@@ -174,13 +225,22 @@ function aliases(names) {
       .split(/[ .'-]+/)
       .filter(Boolean);
     if (!parts.length) return [];
-    return [parts.map(label).join(" "), label(parts.join(""))];
+    return [
+      parts.map(label).join(" "),
+      label(parts.join("")),
+      label(parts.join("-")),
+    ];
   });
 }
 export const entry = (e) => "https://" + e.host + e.pathRule;
 export function compile(data, p) {
+  const areas = regional(data, p);
   const brands = data.brands
-    .filter((b) => !p.disabledBrandIds.includes(b.id))
+    .filter(
+      (b) =>
+        (scope(b) === "global" || !b.region || areas.includes(b.region)) &&
+        !p.disabledBrandIds.includes(b.id),
+    )
     .map((b) => ({
       id: b.id,
       hosts: b.hostRules.map((r) => r.host),
@@ -205,8 +265,7 @@ export function compile(data, p) {
       return silent;
     }
     if (blocked.has(h)) return { action: "BLOCK", reason: "PERSONAL_BLOCK" };
-    if (data.threats.some((t) => t.value === h))
-      return { action: "BLOCK", reason: "CURATED_BLOCK" };
+
     const e = data.sensitive.find(
       (e) =>
         e.host === h &&
@@ -214,7 +273,8 @@ export function compile(data, p) {
         u.protocol === "https:" &&
         e.pathRule.replace(/\/$/, "") === u.pathname.replace(/\/$/, ""),
     );
-    if (e) return { action: "PAUSE", reason: e.category, id: e.id, host: h };
+    if (e && !p.disabledScenes.includes(e.category))
+      return { action: "PAUSE", reason: e.category, id: e.id, host: h };
     const s = suffix(h);
     if (trusted.has(h) || !(s.isIcann || s.isPrivate)) return silent;
     // A hosting suffix is not a brand signal. Require an adjacent access cue.

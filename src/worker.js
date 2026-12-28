@@ -1,8 +1,13 @@
+import { groups, plan, regional, setId, countDay } from "./region.js";
+import trust from "./trust.json" with { type: "json" };
+import { reconcileList } from "./threat.js";
 import data from "./data.json" with { type: "json" };
 import {
   compile,
   entry,
-  loadPreferences,
+  defaults,
+  overrides,
+  upgradeGroups,
   migrate,
   rules,
   validate,
@@ -25,24 +30,22 @@ const personal = async () =>
   (await dnr.getDynamicRules()).filter(
     (r) => r.id >= 100000 && r.id < 1000200000,
   );
-const groups = [...new Set(data.structuralRules.map((r) => r.group))];
 async function pausedIds() {
   const { paused = [] } = await local.get("paused");
   if (!Array.isArray(paused)) throw Error();
   return paused;
 }
-async function reconcileGroups(paused) {
+async function reconcileGroups(paused, prefs) {
   if (!Array.isArray(paused) || !paused.every((x) => groups.includes(x)))
     throw Error();
-  const current = await dnr.getEnabledRulesets();
-  const enableRulesetIds = groups.filter(
-    (x) => !paused.includes(x) && !current.includes(x),
-  );
-  const disableRulesetIds = paused.filter((x) => current.includes(x));
+  const current = await dnr.getEnabledRulesets(),
+    wanted = plan(data, prefs, paused);
+  const enableRulesetIds = wanted.filter((id) => !current.includes(id));
+  const disableRulesetIds = current.filter((id) => !wanted.includes(id));
   if (enableRulesetIds.length || disableRulesetIds.length)
     await dnr.updateEnabledRulesets({ enableRulesetIds, disableRulesetIds });
   const live = await dnr.getEnabledRulesets();
-  if (groups.some((x) => live.includes(x) === paused.includes(x)))
+  if (live.length !== wanted.length || wanted.some((x) => !live.includes(x)))
     throw Error();
 }
 async function syncRules(p) {
@@ -71,21 +74,41 @@ async function syncRules(p) {
     addRules: /** @type {chrome.declarativeNetRequest.Rule[]} */ (after),
   });
 }
-async function save(p) {
+const lang = chrome.i18n.getUILanguage();
+const listState = (on) => reconcileList(local, dnr, trust, data, on);
+async function save(p, paused = undefined) {
   validate(p, data);
-  const old = await read();
-  await local.set({ prefs: p });
+  const old = await read(),
+    before = await pausedIds();
+  const persist = (prefs, groups) =>
+    local.set({ prefs: overrides(prefs, data, lang), paused: groups });
   try {
+    if (
+      p.advanced &&
+      !old.advanced &&
+      !plan(data, p, paused ?? before).some((id) => id.startsWith("adv_"))
+    )
+      throw Error();
+    await persist(p, paused ?? before);
+    await reconcileGroups(paused ?? before, p);
     await syncRules(p);
+    if (
+      old.useList !== p.useList &&
+      (await listState(p.useList)).status === "failedList"
+    )
+      throw Error();
+    decide = compile(data, p);
+    broken = false;
   } catch {
     broken = true;
-    await local.set({ prefs: old });
+    await persist(old, before);
+    await reconcileGroups(before, old);
     await syncRules(old);
+    await listState(old.useList);
+    decide = compile(data, old);
     broken = false;
     throw Error();
   }
-  broken = false;
-  decide = compile(data, p);
 }
 let queue = Promise.resolve();
 function serial(job) {
@@ -200,6 +223,7 @@ function navigate(d) {
 listen();
 permissions.onAdded.addListener(() => {
   listen();
+  serial(snapshot).catch(() => {});
 });
 permissions.onRemoved.addListener(() => {
   generations.clear();
@@ -242,9 +266,14 @@ runtime.onInstalled.addListener((info) => {
 });
 const ready = serial(async () => {
   // Older Chrome only exposes this method on session. We ship no content scripts.
+  await listState((await read().catch(() => defaults(data, lang))).useList);
   await local.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" });
-  await reconcileGroups(await pausedIds());
-  const p = await loadPreferences(local, data, chrome.i18n.getUILanguage());
+  const { prefs, paused = [] } = await local.get(["prefs", "paused"]);
+  const next = upgradeGroups(paused, prefs, groups);
+  const p = migrate(prefs, data, lang);
+  if (prefs || next.length)
+    await local.set({ prefs: overrides(p, data, lang), paused: next });
+  await reconcileGroups(next, p);
   decide = compile(data, p);
   await syncRules(p);
   if (await enabled()) {
@@ -254,6 +283,78 @@ const ready = serial(async () => {
 }).catch(() => {
   broken = true;
 });
+async function snapshot() {
+  const liveSets = await dnr.getEnabledRulesets(),
+    paused = await pausedIds(),
+    actual = await personal();
+  let valid = true;
+  const prefs = await read().catch(() => {
+    valid = false;
+    return defaults(data, lang);
+  });
+  const expected = rules(prefs.personalLists.block);
+  const consistent =
+    expected.length === actual.length &&
+    expected.every((r) =>
+      actual.some(
+        (x) =>
+          x.id === r.id &&
+          x.action.type === "block" &&
+          x.condition.regexFilter === r.condition.regexFilter &&
+          String(x.condition.resourceTypes) === "main_frame",
+      ),
+    );
+  const list = await listState(prefs.useList);
+  const planned = plan(data, prefs, paused);
+  const declared =
+    runtime.getManifest().declarative_net_request?.rule_resources || [];
+  const basic = data.structuralRules.filter((r) =>
+    liveSets.includes(setId(data, r)),
+  );
+  const live = groups.filter((g) => basic.some((r) => r.group === g));
+  const on = await enabled();
+  const fault =
+    broken ||
+    !valid ||
+    !consistent ||
+    !decide ||
+    planned.length !== liveSets.length ||
+    planned.some((id) => !liveSets.includes(id)) ||
+    plan(data, defaults(data, lang), []).some(
+      (id) => !declared.some((r) => r.id === id),
+    );
+  const active = !!(
+    basic.length ||
+    actual.length ||
+    list.count ||
+    (on &&
+      decide &&
+      data.sensitive.some((e) => !prefs.disabledScenes.includes(e.category)))
+  );
+  const { protection } = await local.get("protection");
+  const record = countDay(
+    protection,
+    active && !fault && list.status !== "failedList",
+  );
+  if (record !== protection) await local.set({ protection: record });
+  return {
+    live,
+    paused,
+    on,
+    count: actual.length,
+    basic: basic.length,
+    advanced: liveSets.filter((id) => id.startsWith("adv_")).length,
+    active,
+    days: record?.days || 0,
+    list,
+    broken: fault,
+    degraded: regional(data, prefs).length !== prefs.regions.length,
+  };
+}
+runtime.onStartup.addListener(() => {
+  serial(snapshot).catch(() => {});
+});
+ready.then(() => serial(snapshot)).catch(() => {});
 async function handle(m, s) {
   if (s.id !== runtime.id || s.frameId > 0 || !s.url) throw Error();
   const url = s.url.split("#")[0],
@@ -262,43 +363,31 @@ async function handle(m, s) {
     m.type === "state" &&
     ["settings", "popup", "welcome"].some((n) => url === page(n))
   ) {
-    const live = await dnr.getEnabledRulesets(),
-      paused = await pausedIds();
-    const declared=runtime.getManifest().declarative_net_request?.rule_resources||[];
-    return {
-      on: await enabled(),
-      count: (await personal()).length,
-      live,
-      broken:
-        broken ||
-        !decide || groups.some(id=>!declared.some(item=>item.id===id)) ||
-        groups.some((x) => live.includes(x) === paused.includes(x)),
-    };
+    return snapshot();
   }
-  if (
-    m.type === "group" &&
-    settings &&
-    groups.includes(m.id) &&
-    typeof m.pause === "boolean"
-  ) {
-    const old = await pausedIds();
-    const paused = groups.filter((x) =>
-      x === m.id ? m.pause : old.includes(x),
-    );
-    await local.set({ paused });
-    try {
-      await reconcileGroups(paused);
-    } catch {
-      await local.set({ paused: old });
-      await reconcileGroups(old);
+  if (settings && m.type === "group") {
+    const old = await pausedIds(),
+      prefs = await read();
+    if (
+      JSON.stringify(m.before) !== JSON.stringify(old) ||
+      JSON.stringify(m.previous) !== JSON.stringify(prefs)
+    )
       throw Error();
-    }
+    if (!groups.includes(m.id) || typeof m.pause !== "boolean") throw Error();
+    await save(
+      prefs,
+      groups.filter((x) => (x === m.id ? m.pause : old.includes(x))),
+    );
     return true;
   }
-  if (m.type === "save" && (settings || url === page("welcome") || url===page("warning"))) {
-    if(url===page("warning")){
-      const tab=s.tab?.id,c=await context(tab)
-      if(!c?.ref||s.url!==warning(c.ref))throw Error()
+  if (
+    m.type === "save" &&
+    (settings || url === page("welcome") || url === page("warning"))
+  ) {
+    if (url === page("warning")) {
+      const tab = s.tab?.id,
+        c = await context(tab);
+      if (!c?.ref || s.url !== warning(c.ref)) throw Error();
     }
     const old = await read();
     if (JSON.stringify(old) !== JSON.stringify(m.previous)) throw Error();
@@ -318,8 +407,9 @@ async function handle(m, s) {
     await permissions.remove({ permissions: ["webNavigation"] });
     await revoke();
     await syncRules({ personalLists: { block: [] } });
-    await reconcileGroups([]);
-    await local.clear();
+    await reconcileGroups([], defaults(data, lang));
+    await local.remove(["paused", "prefs", "protection"]);
+    await listState(true);
     await local.set({ installed: true });
     decide = compile(data, await read());
     broken = false;

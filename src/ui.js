@@ -1,8 +1,11 @@
+import fr from "./fr.json" with { type: "json" };
+import es from "./es.json" with { type: "json" };
+import { scope, regional, available } from "./region.js";
 import en from "./en.json" with { type: "json" };
 import zh from "./zh.json" with { type: "json" };
 import data from "./data.json" with { type: "json" };
-import { defaults, migrate, host, suffix, rules, validate } from "./core.js";
-const version=chrome.runtime.getManifest().version;
+import { defaults, migrate, host, suffix, validate } from "./core.js";
+const version = chrome.runtime.getManifest().version;
 const main = document.querySelector("main"),
   page = location.pathname.slice(1, -5);
 const lang = chrome.i18n.getUILanguage(),
@@ -15,7 +18,16 @@ let p,
   notice = "",
   invalid = false;
 async function send(type, fields = {}) {
-  const result = await chrome.runtime.sendMessage({ type, ...fields });
+  let result;
+  const write = ["save", "restore", "restoreGroups", "group", "clear"].includes(
+    type,
+  );
+  if (write) saving = true;
+  try {
+    result = await chrome.runtime.sendMessage({ type, ...fields });
+  } finally {
+    if (write) saving = false;
+  }
   if (!result) throw Error();
   return result;
 }
@@ -35,7 +47,7 @@ function fail() {
 }
 function button(label, fn, parent = main, cls = "") {
   const b = el("button", label, parent, cls);
-  b.setAttribute("aria-label",label);
+  b.setAttribute("aria-label", label);
   b.onclick = async () => {
     try {
       await fn();
@@ -83,12 +95,7 @@ function controls(header) {
     () => change((n) => (n.largeText = !p.largeText)),
     header,
   );
-  const b = button(
-    p.locale === "en" ? "简体中文" : "English",
-    () => change((n) => (n.locale = p.locale === "en" ? "zh" : "en")),
-    header,
-  );
-  b.lang = p.locale === "en" ? "zh-CN" : "en";
+  if (page !== "settings") language(header);
 }
 
 let finished = false;
@@ -108,42 +115,33 @@ function ask(message, extra = null) {
   });
 }
 const groups = [...new Set(data.structuralRules.map((x) => x.group))];
-function state(s, parent) {
-  const box = el("div", "", parent, "status");
-  const count =
-    data.structuralRules.filter((x) => s.live.includes(x.group)).length +
-    (s.live.includes("curated") ? data.threats.length : 0);
-  if (s.broken || invalid) {
-    el("strong", t.fault, box, "error");
-    if (page === "settings") para(t.error, box);
-  }
-  el("strong", t.base + " · " + count, box);
-  el("span", t.count + " · " + s.count, box);
-  if (!s.on || (!s.broken && !invalid)) el("span", s.on ? t.on : t.off, box);
-  for (const id of groups)
-    if (!s.live.includes(id))
-      el("strong", t[id] + " · " + t.paused, box, "error");
-  if (!count && !s.count) para(t.empty, box);
-}
-function permission(parent, on) {
-  el("p",t.privacy,parent,"permission");
-  button(
-    on ? t.disable : t.enable,
-    async () => {
-      if (on) {
-        if (!(await ask(t.disable + "?"))) return;
-        await chrome.permissions.remove(access);
-      } else {
-        document.body.dataset.consent="pending"
-        try{ await chrome.permissions.request(access) }
-        finally{ document.body.dataset.consent="finished" }
+function permission(parent, on, compact = false) {
+  const act = async () => {
+    if (on) {
+      if (!(await ask(t.disable + "?"))) return;
+      await chrome.permissions.remove(access);
+    } else {
+      document.body.dataset.consent = "pending";
+      try {
+        await chrome.permissions.request(access);
+      } finally {
+        document.body.dataset.consent = "finished";
       }
-      finished = true;
-      await render();
-    },
-    parent,
-    "primary",
-  );
+    }
+    finished = true;
+    await render();
+  };
+  if (compact) {
+    const b = toggle(parent, t.reminders, on, act, on ? "" : t.accessShort);
+    b.classList.add("access");
+    b.setAttribute(
+      "aria-label",
+      t.reminders + " · " + (on ? t.disable : t.enable),
+    );
+  } else {
+    el("p", t.privacy, parent, "permission");
+    button(on ? t.disable : t.enable, act, parent, "primary");
+  }
 }
 function transfer(parent) {
   el("h2", t.transfer, parent);
@@ -174,13 +172,17 @@ function transfer(parent) {
       if (!f || f.size > 250000) throw Error();
       const raw = JSON.parse(await f.text());
       if (
-        raw.schemaVersion !== 2 ||
+        ![2, 3].includes(raw.schemaVersion) ||
         "contacts" in raw ||
         !Array.isArray(raw.disabledBrandIds) ||
         raw.disabledBrandIds.length > 1000
       )
         throw Error();
       const next = migrate({ ...raw, contacts: p.contacts }, data, lang);
+      next.useList = p.useList;
+      next.disabledScenes = p.disabledScenes;
+      next.regions = p.regions;
+      next.advanced = p.advanced;
       const lists = next.personalLists;
       const selected = new Set();
       const ok = await ask(t.importInfo, (d) => {
@@ -225,11 +227,22 @@ function family(parent = main, edit = false) {
       () => {
         b.textContent = c.name + " · " + c.phone;
         b.className = "number";
-        b.setAttribute("aria-label",b.textContent);
+        b.setAttribute("aria-label", b.textContent);
       },
       row,
     );
-    if (edit) remove(row, (n) => n.contacts.splice(i, 1));
+    if (edit) {
+      button(
+        t.edit,
+        async () => {
+          editing = i;
+          await render();
+          main.querySelector(".box")?.querySelector("input")?.focus();
+        },
+        row,
+      );
+      remove(row, (n) => n.contacts.splice(i, 1));
+    }
   });
   if (edit) add("family", parent);
 }
@@ -237,8 +250,10 @@ function remove(row, fn) {
   button(
     t.remove,
     async () => {
-      if (await ask(t.removeInfo + " " + row.firstChild.textContent))
+      if (await ask(t.removeInfo + " " + row.firstChild.textContent)) {
+        editing = -1;
         return change(fn, true);
+      }
     },
     row,
   );
@@ -252,7 +267,8 @@ function add(key, parent) {
     parent,
     "box",
   );
-  if (items.length >= (family ? 2 : 100)) return;
+  const edit = editing;
+  if (edit < 0 && items.length >= (family ? 2 : 100)) return;
   function field(label) {
     const l = el("label", t[label], box),
       input = el("input", "", l);
@@ -262,8 +278,20 @@ function add(key, parent) {
   }
   const name = family || key === "watch" ? field("name") : null;
   const input = field(family ? "phone" : "host");
+  if (edit >= 0 && items[edit]) {
+    input.value = items[edit].phone || items[edit].host || items[edit];
+    if (name) name.value = items[edit].name;
+    button(
+      t.cancel,
+      () => {
+        editing = -1;
+        return render();
+      },
+      box,
+    );
+  }
   button(
-    t.add,
+    edit >= 0 ? t.apply : t.add,
     async () => {
       const h = family ? input.value.trim() : host(input.value.trim());
       const item = name
@@ -279,7 +307,11 @@ function add(key, parent) {
         (key === "block"
           ? p.personalLists.trust.includes(h)
           : p.personalLists.block.includes(h));
-      const fn = (n) => (family ? n.contacts : n.personalLists[key]).push(item);
+      const fn = (n) => {
+        const arr = family ? n.contacts : n.personalLists[key];
+        if (edit >= 0) arr[edit] = item;
+        else arr.push(item);
+      };
       const next = structuredClone(p);
       fn(next);
       validate(next, data);
@@ -294,124 +326,335 @@ function add(key, parent) {
             conflict ? t.conflict : "",
           ].join("\n"),
         )
-      )
+      ) {
+        editing = -1;
         return change(fn, true);
+      }
     },
     box,
   );
 }
+let lastSection = "",
+  editing = -1;
+const languages = {
+  en: "English",
+  zh: "简体中文",
+  fr: "Français",
+  es: "Español",
+};
+function picker(parent, label, choices, current, save, cls) {
+  const row = el("label", label, parent, "pick");
+  const field = el("select", "", row, cls);
+  field.setAttribute("aria-label", label);
+  for (const [id, name] of Object.entries(choices)) {
+    const option = el("option", name, field);
+    option.value = id;
+  }
+  field.value = current;
+  field.onchange = async () => {
+    const next = field.value;
+    field.value = current;
+    try {
+      await save(next);
+      field.ownerDocument
+        .querySelector("select." + cls)
+        ?.scrollIntoView({ block: "nearest" });
+      const active = main.querySelector("select." + cls);
+      if (active instanceof HTMLElement) active.focus({ preventScroll: true });
+    } catch {
+      fail();
+    }
+  };
+  return field;
+}
+function language(parent) {
+  picker(
+    parent,
+    t.language,
+    languages,
+    p.locale,
+    (value) => change((n) => (n.locale = value)),
+    "language",
+  );
+}
+function panel(parent, label = "") {
+  if (label) el("h2", label, parent);
+  return el("div", "", parent, "card");
+}
+function toggle(parent, label, on, fn, note = "") {
+  const b = button("", fn, parent, "choice");
+  b.setAttribute("role", "switch");
+  b.setAttribute("aria-checked", String(on));
+  b.setAttribute("aria-label", label);
+  const text = el("span", label, b);
+  if (note) el("small", note, text);
+  el("span", on ? t.yes : t.no, b, "yn");
+  el("span", "", b, "switch");
+  return b;
+}
+function days(parent, s) {
+  const line = el("div", "", parent, "days");
+  if (s.broken || invalid) {
+    line.textContent = t.fault;
+    return;
+  }
+  if (!s.active) line.before(el("strong", t.stopped, parent));
+  const parts = (!s.active ? t.total : s.days === 1 ? t.day : t.days).split(
+    "#",
+  );
+  line.append(parts[0]);
+  el("em", String(s.days), line);
+  line.append(parts[1] || "");
+}
+const parents = {
+  groups: "home",
+  advanced: "home",
+  block: "advanced",
+  trust: "advanced",
+  family: "advanced",
+  about: "home",
+  clear: "about",
+};
+const offsets = {};
+let returning = "";
 function settings(s) {
-  const general = section("general", true);
-  state(s, general);
-  permission(general, s.on);
-  para(t.free, general);
-  para(t.default, general);
-  para(t.late, general);
-  const protection = section("protection",location.hash==="#block");
-  el("h2", t.groups, protection);
-  for (const id of groups) {
-    const live = s.live.includes(id);
-    const row = el("div", "", protection, "row");
-    el(
-      "strong",
-      t[id] +
-        " · " +
-        (live
-          ? data.structuralRules.filter((x) => x.group === id).length
-          : t.paused),
-      row,
-    );
-    button(
-      live ? t.pauseGroup : t.resume,
-      async () => {
-        if (live && !(await ask(t[id] + " · " + t.pauseInfo))) return;
-        await send("group", { id, pause: live });
-        notice = "saved";
-        await render();
+  const key = Object.hasOwn(parents, location.hash.slice(1))
+    ? location.hash.slice(1)
+    : "home";
+  const changed = key !== lastSection;
+  if (changed) editing = -1;
+  lastSection = key;
+  const detail = el("section", "", main, "detail");
+  detail.dataset.view = key;
+  const remote = s.on && !p.disabledScenes.includes("REMOTE_SUPPORT");
+  function route(parent, id, value = "") {
+    const b = button(
+      "",
+      () => {
+        offsets[key] = scrollY;
+        history.pushState({ from: key }, "", "#" + id);
+        return render();
       },
-      row,
-      "group",
+      parent,
+      "menuItem",
+    );
+    b.dataset.route = id;
+    b.setAttribute("aria-label", t[id] + (value ? " · " + value : ""));
+    const icon = el("span", "", b, "symbol");
+    const paths = {
+      groups: "M12 3L3 7v5q0 6 9 10 9-4 9-10V7Z M8 12l3 3 5-6",
+      advanced: "M3 6h18M3 12h18M3 18h18M7 4v4m9 2v4m-7 2v4",
+      block: "M5 5l14 14M12 2a10 10 0 1 0 .01 0",
+      trust: "M5 12l5 5L20 6",
+      family: "M4 21q0-8 8-8t8 8M12 3a4 4 0 1 0 .01 0",
+      about: "M12 2a10 10 0 1 0 .01 0M12 11v6M12 7v.5",
+      clear: "M4 7h16M9 4h6M6 7l1 14h10l1-14",
+    };
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"),
+      path = document.createElementNS(svg.namespaceURI, "path");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    path.setAttribute("d", paths[id]);
+    svg.append(path);
+    icon.append(svg);
+    el("span", t[id], b);
+    if (value) el("span", String(value), b, "val");
+    el("span", "›", b, "chevron");
+  }
+  if (key !== "home") {
+    button(
+      "‹ " + t.back,
+      () => {
+        if (history.state?.from === parents[key]) history.back();
+        else location.replace("#" + parents[key]);
+      },
+      detail,
+      "back",
     );
   }
-  const brands = section("brands", false, protection);
-  para(t.scope, brands);
-  for (const b of data.brands) {
-    const row = el("label", "", brands),
-      check = el("input", "", row);
-    check.type = "checkbox";
-    check.checked = !p.disabledBrandIds.includes(b.id);
-    el("span", b.names[0], row);
-    check.onchange = async () => {
-      try {
-        if (!check.checked && !(await ask(t.offBrand + " " + b.names[0]))) {
-          check.checked = true;
+  const regionName = (ids) => ids.map((id) => t[id] || id).join(" + ");
+  if (key === "home") {
+    const top = el("div", "", detail, "card summary");
+    top.setAttribute("role", "status");
+    days(top, s);
+    el(
+      "small",
+      [
+        s.degraded
+          ? t.degraded
+          : s.live.length === 4
+            ? t.basicOn
+            : s.live.length
+              ? t.partial
+              : t.inactive,
+        regionName(regional(data, p)),
+        s.advanced ? t.strict : "",
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      top,
+    );
+    if (
+      ["failedList", "invalidList", "expiredList", "fallback"].includes(
+        s.list.status,
+      )
+    )
+      para(t[s.list.status], top);
+    const protection = panel(detail, t.protection);
+    const availableRegions = available(data);
+    const options = availableRegions.map((id) => [id]);
+    if (availableRegions.length === 2) options.unshift(availableRegions);
+    const select = picker(
+      protection,
+      t.region,
+      Object.fromEntries(
+        options.map((ids) => [ids.join(","), regionName(ids)]),
+      ),
+      p.regions.join(","),
+      (value) => change((n) => (n.regions = value.split(","))),
+      "region",
+    );
+    select.disabled = options.length <= 1;
+    route(protection, "groups", s.live.length + " / 4");
+    permission(protection, s.on, true);
+    toggle(protection, t.remoteHelp, remote, async () => {
+      if (!s.on) {
+        if (!(await ask(t.both + " " + t.privacy))) return;
+        if (!(await chrome.permissions.request(access))) return;
+      }
+      if (remote && !(await ask(t.turnOff))) return;
+      await change(
+        (n) => (n.disabledScenes = remote ? ["REMOTE_SUPPORT"] : []),
+      );
+    }).classList.add("remoteSwitch");
+    const updates = panel(detail, t.updates);
+    toggle(updates, t.auto, p.useList, async () => {
+      if (!p.useList || (await ask(t.pauseUpdates)))
+        await change((n) => (n.useList = !n.useList));
+    }).classList.add("auto");
+    const stamp = el("div", "", updates, "pick");
+    el("span", t.last, stamp);
+    el(
+      "span",
+      s.list.checked
+        ? new Date(s.list.checked).toLocaleString(p.locale)
+        : t.never,
+      stamp,
+      "val",
+    );
+    route(panel(detail), "advanced");
+    route(el("footer", "", detail), "about");
+  }
+  if (key === "groups") {
+    const card = panel(detail);
+    for (const id of groups) {
+      const on = s.live.includes(id);
+      toggle(card, t[id], on, async () => {
+        if (!on || (await ask(t.pauseInfo))) {
+          await send("group", { before: s.paused, previous: p, id, pause: on });
+          notice = "saved";
+          await render();
+        }
+      }).classList.add("group");
+    }
+    para(t.default, detail);
+    para(t.newGroup, detail);
+  }
+  if (key === "advanced") {
+    const card = panel(detail);
+    toggle(
+      card,
+      t.strict,
+      !!s.advanced,
+      async () => {
+        if (!s.advanced && !s.live.length) {
+          para(t.noGroup, detail);
           return;
         }
-        await change((n) => {
-          n.disabledBrandIds = data.brands
-            .map((x) => x.id)
-            .filter((id) =>
-              id === b.id ? !check.checked : p.disabledBrandIds.includes(id),
-            );
-          n.allOff = n.disabledBrandIds.length === data.brands.length;
-        }, true);
-      } catch {
-        check.checked = !check.checked;
-        fail();
-      }
-    };
+        if (s.advanced || (await ask(t.strictInfo)))
+          await change((n) => (n.advanced = !s.advanced));
+      },
+      t.strictInfo,
+    ).classList.add("strict");
+    for (const id of ["block", "trust", "family"])
+      route(
+        card,
+        id,
+        String(
+          id === "family" ? p.contacts.length : p.personalLists[id].length,
+        ),
+      );
   }
-  for (const k of ["watch", "block", "trust"]) {
-    const d = section(k, location.hash==="#"+k, protection);
-    para(t.exact, d);
-    const items = p.personalLists[k];
-    items.forEach((v, i) => {
-      const h = v.host || v,
-        row = el("div", (v.name ? v.name + " · " : "") + h, d, "row");
-      if (k === "block")
-        para("P–" + rules(items)[[...items].sort().indexOf(h)].id, row);
-      remove(row, (n) => n.personalLists[k].splice(i, 1));
+  if (["block", "trust"].includes(key)) {
+    para(t.exact, detail);
+    const card = panel(detail);
+    p.personalLists[key].forEach((x, i) => {
+      const row = el("div", "", card, "entry");
+      el("bdi", x, row);
+      button(
+        t.edit,
+        async () => {
+          editing = i;
+          await render();
+          main.querySelector(".box")?.querySelector("input")?.focus();
+        },
+        row,
+      );
+      remove(row, (n) => n.personalLists[key].splice(i, 1));
     });
-    add(k, d);
+    add(key, detail);
   }
-  family(section("family",location.hash==="#family"), true);
-  const privacy = section("data");
-  para(t.local, privacy);
-  transfer(privacy);
-  button(
-    t.reset,
-    async () => {
-      if (await ask(t.resetInfo))
-        return change((n) => Object.assign(n, defaults(data, lang)));
-    },
-    privacy,
-  );
-  button(
-    t.clear,
-    async () => {
-      if ((await ask(t.clearInfo)) && (await ask(t.clear + "?"))) {
-        await send("clear");
-        location.reload();
-      }
-    },
-    privacy,
-  );
-  const about = privacy;
-  el("h2", t.about, about);
-  para(
-    t.rulesDate + " · " + data.release.rulesPublishedAt + " · " + t.source,
-    about,
-  );
-  para("SafeNOW " + version + " · " + t.free, about);
-  para(t.license,about)
-  el("h2",t.able,about);para(t.intro,about);para(t.default,about)
-  el("h2",t.cannot,about);para(t.limits,about);para(t.advice,about);para(t.late,about)
-  el("h2",t.accessInfo,about);para(t.privacy,about);para(t.local,about)
-  para(t.update,about)
-  link(t.code,"https://github.com/bdsrca/AISafeNow",about)
-  link(t.changes,"https://github.com/bdsrca/AISafeNow/blob/main/CHANGELOG.md",about)
-  para(t.trouble, about);
-  nav("help", "links");
+  if (key === "family") family(panel(detail), true);
+  if (key === "clear") {
+    para(t.clearInfo, detail);
+    button(
+      t.clear,
+      async () => {
+        if ((await ask(t.clearInfo)) && (await ask(t.clear + "?"))) {
+          await send("clear");
+          location.replace("settings.html");
+        }
+      },
+      detail,
+      "danger",
+    );
+  }
+  if (key === "about") {
+    const about = panel(detail);
+    language(about);
+    para("SafeNOW " + version + " · " + t.free, about);
+    for (const text of [
+      t.license,
+      t.default,
+      t.privacy,
+      t.local,
+      t.dayNote,
+      t.limits,
+      t.late,
+      t.update,
+      t[s.list.status],
+      t.rulesDate + " · " + data.release.rulesPublishedAt,
+      t.source,
+    ])
+      para(text, about);
+    transfer(about);
+    for (const [label, path] of [
+      [t.code, ""],
+      [t.changes, "/blob/main/CHANGELOG.md"],
+      [t.correction, "/blob/main/SECURITY.md"],
+    ])
+      link(label, "https://github.com/bdsrca/AISafeNow" + path, about);
+    route(panel(detail), "clear");
+  }
+  if (changed) {
+    const back =
+      Object.hasOwn(parents, returning) && parents[returning] === key;
+    const target = back
+      ? detail.querySelector('[data-route="' + returning + '"]')
+      : main.querySelector("h1");
+    if (target instanceof HTMLElement) target.focus({ preventScroll: true });
+    scrollTo(0, back ? offsets[key] || 0 : 0);
+    returning = key;
+  }
 }
 async function warning() {
   let r;
@@ -419,7 +662,7 @@ async function warning() {
     r = await send("show");
   } catch {}
   const pause = r?.action === "PAUSE";
-  el("div","⚠",main,"warningSign").setAttribute("aria-label",t.warning);
+  el("div", "⚠", main, "warningSign").setAttribute("aria-label", t.warning);
   title(!r ? t.expired : pause ? t[r.reason] : t.warn);
   if (r)
     para(
@@ -467,18 +710,18 @@ async function warning() {
     if (b) para(t.watch + " · " + b.name + " · " + b.host);
     para(t.app);
   }
-  if(p.contacts.length)family(section("shortContact"))
-  else link(t.addFamily,"settings.html#family").className="contact"
+  if (p.contacts.length) family(section("shortContact"));
+  else link(t.addFamily, "settings.html#family").className = "contact";
 
   if (pause) {
-
     const proceed = () => send("continue");
     button(t.continue, () => {
       if (!p.largeText) return proceed();
       return ask(t.sure).then((ok) => (ok ? proceed() : undefined));
     });
   }
-  if(pause)para(t.restart);nav("help");
+  if (pause) para(t.restart);
+  nav("help");
   const d = section("diagnostic");
   para(t.copy, d);
   el(
@@ -495,7 +738,9 @@ async function warning() {
     d,
   );
 }
+let renderId = 0;
 async function render() {
+  const attempt = ++renderId;
   const previous = document.activeElement;
   const index = [...main.querySelectorAll("button,input,summary")].findIndex(
     (x) => x === previous,
@@ -503,13 +748,16 @@ async function render() {
   const open = [...document.querySelectorAll("details")].map((d) => d.open);
   const scroll = scrollY;
   try {
-    p = migrate((await chrome.storage.local.get("prefs")).prefs, data, lang);
+    const saved = await chrome.storage.local.get("prefs");
+    if (renderId !== attempt) return;
+    invalid = false;
+    p = migrate(saved.prefs, data, lang);
   } catch {
     invalid = true;
     p = defaults(data, lang);
   }
-  t = p.locale === "zh" ? zh : en;
-  document.documentElement.lang = p.locale === "zh" ? "zh-CN" : "en";
+  t = { en, zh, fr, es }[p.locale] || en;
+  document.documentElement.lang = p.locale === "zh" ? "zh-CN" : p.locale;
   document.body.className = (p.largeText ? "large " : "") + page;
   main.replaceChildren();
   const header = el("header");
@@ -517,11 +765,27 @@ async function render() {
   logo.src = "mark.svg";
   logo.alt = "";
   el("strong", "SafeNOW", header);
-  if (["welcome", "settings","warning"].includes(page)) controls(header);
+  if (["welcome", "settings", "warning"].includes(page)) controls(header);
   if (page === "warning") return warning();
-  if(page!=="popup")title(t[page]);
+  if (page !== "popup")
+    title(
+      t[
+        page === "settings" && Object.hasOwn(parents, location.hash.slice(1))
+          ? location.hash.slice(1)
+          : page
+      ],
+    );
+  if (
+    page === "settings" &&
+    lastSection !== (location.hash.slice(1) || "home")
+  ) {
+    notice = "";
+    undo = null;
+  }
   if (notice) {
-    el("p", t[notice]).setAttribute("role", "status");
+    const toast = el("p", t[notice]);
+    toast.setAttribute("role", "status");
+    setTimeout(() => toast.remove(), 1800);
     notice = "";
   }
   if (undo)
@@ -535,51 +799,104 @@ async function render() {
       "undo",
     );
   if (["welcome", "popup", "settings"].includes(page)) {
-    const s=await send("state").catch(()=>null)
-    if(!Array.isArray(s?.live)){title(t.fault);link(t.repair,"settings.html").className="primary";return}
-    const broken=s.broken||invalid
-    const active=data.structuralRules.filter(r=>s.live.includes(r.group)).length
-    const basic=!active?t.inactive:active<data.structuralRules.length?t.partial:t.basicOn
-
-    if (page === "settings") settings(s);
-    if (page === "welcome") {
-      const hero=el("section","",main,"hero")
-      hero.append(main.querySelector("h1"))
-      const art=el("img","",hero,"art");art.alt="";art.src="family.png"
-      el("p",t.intro,hero,"lead")
-      if(broken){para(t.fault,hero);link(t.repair,"settings.html",hero).className="primary"}
-      else if(!s.on&&!finished){
-        permission(hero,false)
-        button(t.basic,()=>{finished=true;return render()},hero,"later")
-      }else{el("strong",s.on?t.on:t.off,hero);para(t.done,hero)}
-      para(t.basicNote,hero)
-      const bar=el("nav","",main,"bar")
-      link(broken?t.fault:basic,"settings.html",bar).className="basic"
-      link(t.links,"links.html",bar).className="official"
-      link(t.help,"help.html",bar).className="emergency"
-      if(!active&&!s.count)para(t.empty)
-      el("footer","SafeNOW "+version+" · "+t.free)
-      para(t.late)
+    const loading = page === "settings" ? para(t.checking) : null;
+    const s = await send("state").catch(() => null);
+    if (attempt !== renderId) return;
+    loading?.remove();
+    if (!Array.isArray(s?.live)) {
+      title(t.fault);
+      link(t.repair, "settings.html").className = "primary";
+      return;
     }
-    if(page==="popup"){
-      const gear=link(t.settings,"settings.html",header);gear.className="gear"
-      const badge=el("img","",main,"badge");badge.alt="";badge.src=broken||!active?"mark.svg":"shield.svg"
-      title(broken?t.fault:s.on?t.on:!active&&!s.count?t.empty:t.off)
-      const box=el("div","",main,"status")
-      el("strong",t.base+" · "+active,box)
-      el("span",basic,box)
-      if(active<data.structuralRules.length)para(groups.filter(id=>!s.live.includes(id)).map(id=>t[id]).join(", ")+" · "+t.paused,box)
-      link(t.count+" · "+s.count,"settings.html#block",box)
-      const n=el("nav")
-      link(t.links,"links.html",n)
-      link(p.contacts.length?t.shortContact:t.addFamily,"settings.html#family",n)
-      if(broken)link(t.repair,"settings.html").className="primary"
-      else if(s.on)link(t.help,"help.html").className="primary"
-      else permission(main,false)
-      main.append(n)
-      if(!s.on||broken)link(t.help,"help.html")
-      const d=section("problem");para(t.trouble,d);link(t.settings,"settings.html",d)
-      el("footer",t.localOnly+" · SafeNOW "+version)
+    const broken = s.broken || invalid;
+    const active = s.basic;
+    const basic = !active
+      ? t.inactive
+      : s.live.length < groups.length
+        ? t.partial
+        : t.basicOn;
+
+    if (page === "settings") {
+      const prior = lastSection;
+      settings(s);
+      if (prior === lastSection) {
+        scrollTo(0, scroll);
+        if (previous instanceof HTMLElement) {
+          const label = previous.getAttribute("aria-label");
+          const match = [...main.querySelectorAll("button,input")].find(
+            (b) => label && b.getAttribute("aria-label") === label,
+          );
+          if (match instanceof HTMLElement)
+            match.focus({ preventScroll: true });
+        }
+      }
+      return;
+    }
+    if (page === "welcome") {
+      const hero = el("section", "", main, "hero");
+      hero.append(main.querySelector("h1"));
+      const art = el("img", "", hero, "art");
+      art.alt = "";
+      art.src = "family.png";
+      el("p", t.intro, hero, "lead");
+      if (broken) {
+        para(t.fault, hero);
+        link(t.repair, "settings.html", hero).className = "primary";
+      } else if (!s.on && !finished) {
+        permission(hero, false);
+        button(
+          t.basic,
+          () => {
+            finished = true;
+            return render();
+          },
+          hero,
+          "later",
+        );
+      } else {
+        el("strong", s.on ? t.on : t.off, hero);
+        para(t.done, hero);
+      }
+      para(t.basicNote, hero);
+      const bar = el("nav", "", main, "bar");
+      link(broken ? t.fault : basic, "settings.html", bar).className = "basic";
+      link(t.links, "links.html", bar).className = "official";
+      link(t.help, "help.html", bar).className = "emergency";
+      if (!active && !s.count) para(t.empty);
+      el("footer", "SafeNOW " + version + " · " + t.free);
+      para(t.late);
+    }
+    if (page === "popup") {
+      const gear = link(t.settings, "settings.html", header);
+      gear.className = "gear";
+      const badge = el("img", "", main, "badge");
+      badge.alt = "";
+      badge.src = broken || !active ? "mark.svg" : "shield.svg";
+      title(
+        broken ? t.fault : s.on ? t.on : !active && !s.count ? t.empty : t.off,
+      );
+      const box = el("div", "", main, "status");
+      el("strong", t.base + " · " + active, box);
+      el("span", basic, box);
+      if (s.live.length < groups.length)
+        para(
+          groups
+            .filter((id) => !s.live.includes(id))
+            .map((id) => t[id])
+            .join(", ") +
+            " · " +
+            t.paused,
+          box,
+        );
+      link(t.count + " · " + s.count, "settings.html#block", box);
+      if (broken) link(t.repair, "settings.html").className = "primary";
+      else if (s.on) link(t.help, "help.html").className = "primary";
+      else link(t.enable, "settings.html").className = "primary";
+      if (!s.on || broken) link(t.help, "help.html");
+      const d = section("problem");
+      para(t.trouble, d);
+      link(t.settings, "settings.html", d);
+      el("footer", t.localOnly + " · SafeNOW " + version);
     }
   }
   if (page === "exit") {
@@ -590,7 +907,11 @@ async function render() {
   if (page === "links") {
     for (const group of ["bank", "gov", "account", "life"]) {
       const d = section(group, group === "bank");
-      for (const b of data.brands.filter((b) => b.group === group)) {
+      for (const b of data.brands.filter(
+        (b) =>
+          b.group === group &&
+          (scope(b) === "global" || regional(data, p).includes(b.region)),
+      )) {
         const url = b.officialStarts[0].url;
         link(b.names[0] + " · " + new URL(url).hostname, url, d);
       }
@@ -607,12 +928,10 @@ async function render() {
       for (const step of t["a" + i].split(" / ")) el("li", step, list);
     }
     family();
-    link(t.report, data.report);
+    if (p.regions.includes("CA")) link(t.report, data.report);
+    if (p.regions.includes("US"))
+      link(t.usReport, "https://reportfraud.ftc.gov/");
     nav("links");
-  }
-  if(page==="settings"&&!open.length&&["#family","#block"].includes(location.hash)){
-    const row=main.querySelectorAll("summary")[location.hash==="#family"?6:4]
-    row?.focus()
   }
   if (open.length) {
     document.querySelectorAll("details").forEach((d, i) => (d.open = open[i]));
@@ -634,6 +953,22 @@ async function render() {
     }
   }
 }
+let saving = false;
+if (page === "settings")
+  window.addEventListener("hashchange", () => render().catch(fail));
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (
+    area === "local" &&
+    !saving &&
+    (changes.prefs || changes.paused) &&
+    ["settings", "popup", "welcome"].includes(page)
+  ) {
+    editing = -1;
+    undo = null;
+    notice = "";
+    render().catch(fail);
+  }
+});
 render().catch(fail);
 
 function refreshAccess() {

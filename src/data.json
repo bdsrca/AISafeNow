@@ -1,5 +1,5 @@
 {
-  "version": "1.0.2",
+  "version": "1.1.0",
   "brands": [
     {
       "id": "td",
@@ -1026,6 +1026,1422 @@
         "proton"
       ],
       "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "coastcapitalsavings",
+      "names": [
+        "Coast Capital"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.coastcapitalsavings.com",
+          "scope": "exact"
+        },
+        {
+          "host": "coastcapitalsavings.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "coastcapitalsavings",
+          "url": "https://www.coastcapitalsavings.com/"
+        }
+      ],
+      "sourceRefs": [
+        "coastcapitalsavings"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "bank",
+      "aliases": [
+        "Coast Capital",
+        "coastcapitalsavings"
+      ]
+    },
+    {
+      "id": "servus",
+      "names": [
+        "Servus Credit Union"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "servus.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "www.servus.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "servus",
+          "url": "https://servus.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "servus"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "bank",
+      "aliases": [
+        "Servus Credit Union",
+        "servus"
+      ]
+    },
+    {
+      "id": "duca",
+      "names": [
+        "DUCA"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.duca.com",
+          "scope": "exact"
+        },
+        {
+          "host": "duca.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "duca",
+          "url": "https://www.duca.com/"
+        }
+      ],
+      "sourceRefs": [
+        "duca"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "bank",
+      "aliases": [
+        "DUCA",
+        "duca"
+      ]
+    },
+    {
+      "id": "alternabank",
+      "names": [
+        "Alterna Bank"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.alternabank.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "alternabank.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "alternabank",
+          "url": "https://www.alternabank.ca/en/personal"
+        }
+      ],
+      "sourceRefs": [
+        "alternabank"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "bank",
+      "aliases": [
+        "Alterna Bank",
+        "alternabank"
+      ]
+    },
+    {
+      "id": "laurentianbank",
+      "names": [
+        "Laurentian Bank"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.laurentianbank.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "laurentianbank.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "laurentianbank",
+          "url": "https://www.laurentianbank.ca/en"
+        }
+      ],
+      "sourceRefs": [
+        "laurentianbank"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "bank",
+      "aliases": [
+        "Laurentian Bank",
+        "laurentianbank"
+      ]
+    },
+    {
+      "id": "ctfs",
+      "names": [
+        "Canadian Tire Bank"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.ctfs.com",
+          "scope": "exact"
+        },
+        {
+          "host": "ctfs.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "ctfs",
+          "url": "https://www.ctfs.com/content/ctfs3/en/homepage.html"
+        }
+      ],
+      "sourceRefs": [
+        "ctfs"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "bank",
+      "aliases": [
+        "Canadian Tire Bank",
+        "ctfs"
+      ]
+    },
+    {
+      "id": "questrade",
+      "names": [
+        "Questrade"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.questrade.com",
+          "scope": "exact"
+        },
+        {
+          "host": "questrade.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "questrade",
+          "url": "https://www.questrade.com/"
+        }
+      ],
+      "sourceRefs": [
+        "questrade"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "bank",
+      "aliases": [
+        "Questrade",
+        "questrade"
+      ]
+    },
+    {
+      "id": "koho",
+      "names": [
+        "KOHO"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.koho.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "koho.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "koho",
+          "url": "https://www.koho.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "koho"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "bank",
+      "aliases": [
+        "KOHO",
+        "koho"
+      ]
+    },
+    {
+      "id": "drivetest",
+      "names": [
+        "DriveTest"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "drivetest.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "www.drivetest.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "drivetest",
+          "url": "https://drivetest.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "drivetest"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "DriveTest",
+        "drivetest"
+      ]
+    },
+    {
+      "id": "revenuquebec",
+      "names": [
+        "Revenu Québec"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.revenuquebec.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "revenuquebec.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "revenuquebec",
+          "url": "https://www.revenuquebec.ca/fr/"
+        }
+      ],
+      "sourceRefs": [
+        "revenuquebec"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "Revenu Québec",
+        "revenuquebec"
+      ]
+    },
+    {
+      "id": "saaq",
+      "names": [
+        "SAAQ"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "saaq.gouv.qc.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "saaq",
+          "url": "https://saaq.gouv.qc.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "saaq"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "SAAQ",
+        "saaq"
+      ]
+    },
+    {
+      "id": "icbc",
+      "names": [
+        "ICBC"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.icbc.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "icbc",
+          "url": "https://www.icbc.com/"
+        }
+      ],
+      "sourceRefs": [
+        "icbc"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "ICBC",
+        "icbc"
+      ]
+    },
+    {
+      "id": "manitoba",
+      "names": [
+        "Manitoba"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.manitoba.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "manitoba.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "manitoba",
+          "url": "https://www.manitoba.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "manitoba"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "Manitoba",
+        "manitoba"
+      ]
+    },
+    {
+      "id": "alberta",
+      "names": [
+        "Alberta"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.alberta.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "alberta.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "alberta",
+          "url": "https://www.alberta.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "alberta"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "Alberta",
+        "alberta"
+      ]
+    },
+    {
+      "id": "novascotia",
+      "names": [
+        "Nova Scotia"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.novascotia.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "novascotia.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "novascotia",
+          "url": "https://www.novascotia.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "novascotia"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "Nova Scotia",
+        "novascotia"
+      ]
+    },
+    {
+      "id": "saskatchewan",
+      "names": [
+        "Saskatchewan"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.saskatchewan.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "saskatchewan",
+          "url": "https://www.saskatchewan.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "saskatchewan"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "Saskatchewan",
+        "saskatchewan"
+      ]
+    },
+    {
+      "id": "toronto",
+      "names": [
+        "City of Toronto"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.toronto.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "toronto.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "toronto",
+          "url": "https://www.toronto.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "toronto"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "City of Toronto",
+        "toronto"
+      ]
+    },
+    {
+      "id": "halifax",
+      "names": [
+        "Halifax"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.halifax.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "halifax.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "halifax",
+          "url": "https://www.halifax.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "halifax"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "Halifax",
+        "halifax"
+      ]
+    },
+    {
+      "id": "edmonton",
+      "names": [
+        "Edmonton"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.edmonton.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "edmonton.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "edmonton",
+          "url": "https://www.edmonton.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "edmonton"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "Edmonton",
+        "edmonton"
+      ]
+    },
+    {
+      "id": "calgary",
+      "names": [
+        "Calgary"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.calgary.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "calgary.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "calgary",
+          "url": "https://www.calgary.ca/home.html"
+        }
+      ],
+      "sourceRefs": [
+        "calgary"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "Calgary",
+        "calgary"
+      ]
+    },
+    {
+      "id": "hydroone",
+      "names": [
+        "Hydro One"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.hydroone.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "hydroone",
+          "url": "https://www.hydroone.com/"
+        }
+      ],
+      "sourceRefs": [
+        "hydroone"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "Hydro One",
+        "hydroone"
+      ]
+    },
+    {
+      "id": "torontohydro",
+      "names": [
+        "Toronto Hydro"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.torontohydro.com",
+          "scope": "exact"
+        },
+        {
+          "host": "torontohydro.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "torontohydro",
+          "url": "https://www.torontohydro.com/"
+        }
+      ],
+      "sourceRefs": [
+        "torontohydro"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "Toronto Hydro",
+        "torontohydro"
+      ]
+    },
+    {
+      "id": "hwy407",
+      "names": [
+        "407 ETR"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.407etr.com",
+          "scope": "exact"
+        },
+        {
+          "host": "407etr.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "hwy407",
+          "url": "https://www.407etr.com/"
+        }
+      ],
+      "sourceRefs": [
+        "hwy407"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "407 ETR",
+        "407etr"
+      ]
+    },
+    {
+      "id": "dhl",
+      "names": [
+        "DHL"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.dhl.com",
+          "scope": "exact"
+        },
+        {
+          "host": "dhl.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dhl",
+          "url": "https://www.dhl.com/ca-en/home.html"
+        }
+      ],
+      "sourceRefs": [
+        "dhl"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "DHL",
+        "dhl"
+      ]
+    },
+    {
+      "id": "canpar",
+      "names": [
+        "Canpar"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.canpar.com",
+          "scope": "exact"
+        },
+        {
+          "host": "canpar.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "canpar",
+          "url": "https://www.canpar.com/"
+        }
+      ],
+      "sourceRefs": [
+        "canpar"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "Canpar",
+        "canpar"
+      ]
+    },
+    {
+      "id": "fido",
+      "names": [
+        "Fido"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.fido.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "fido",
+          "url": "https://www.fido.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "fido"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "Fido",
+        "fido"
+      ]
+    },
+    {
+      "id": "virginplus",
+      "names": [
+        "Virgin Plus"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.virginplus.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "virginplus.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "virginplus",
+          "url": "https://www.virginplus.ca/index.html"
+        }
+      ],
+      "sourceRefs": [
+        "virginplus"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "Virgin Plus",
+        "virginplus"
+      ]
+    },
+    {
+      "id": "publicmobile",
+      "names": [
+        "Public Mobile"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "publicmobile.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "www.publicmobile.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "publicmobile",
+          "url": "https://publicmobile.ca/en"
+        }
+      ],
+      "sourceRefs": [
+        "publicmobile"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "Public Mobile",
+        "publicmobile"
+      ]
+    },
+    {
+      "id": "costco",
+      "names": [
+        "Costco"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.costco.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "costco.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "costco",
+          "url": "https://www.costco.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "costco"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "Costco",
+        "costco"
+      ]
+    },
+    {
+      "id": "bestbuy",
+      "names": [
+        "Best Buy"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.bestbuy.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "bestbuy.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "bestbuy",
+          "url": "https://www.bestbuy.ca/en-ca"
+        }
+      ],
+      "sourceRefs": [
+        "bestbuy"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "Best Buy",
+        "bestbuy"
+      ]
+    },
+    {
+      "id": "bchydro",
+      "names": [
+        "BC Hydro"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.bchydro.com",
+          "scope": "exact"
+        },
+        {
+          "host": "bchydro.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "bchydro",
+          "url": "https://www.bchydro.com/index.html"
+        }
+      ],
+      "sourceRefs": [
+        "bchydro"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "BC Hydro",
+        "bchydro"
+      ]
+    },
+    {
+      "id": "westjet",
+      "names": [
+        "WestJet"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.westjet.com",
+          "scope": "exact"
+        },
+        {
+          "host": "westjet.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "westjet",
+          "url": "https://www.westjet.com/en-ca"
+        }
+      ],
+      "sourceRefs": [
+        "westjet"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "WestJet",
+        "westjet"
+      ]
+    },
+    {
+      "id": "aircanada",
+      "names": [
+        "Air Canada"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.aircanada.com",
+          "scope": "exact"
+        },
+        {
+          "host": "aircanada.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "aircanada",
+          "url": "https://www.aircanada.com/home/ca/en/aco/flights"
+        }
+      ],
+      "sourceRefs": [
+        "aircanada"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "Air Canada",
+        "aircanada"
+      ]
+    },
+    {
+      "id": "bcaa",
+      "names": [
+        "BCAA"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.bcaa.com",
+          "scope": "exact"
+        },
+        {
+          "host": "bcaa.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "bcaa",
+          "url": "https://www.bcaa.com/"
+        }
+      ],
+      "sourceRefs": [
+        "bcaa"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "BCAA",
+        "bcaa"
+      ]
+    },
+    {
+      "id": "viarail",
+      "names": [
+        "VIA Rail"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.viarail.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "viarail.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "viarail",
+          "url": "https://www.viarail.ca/en"
+        }
+      ],
+      "sourceRefs": [
+        "viarail"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "VIA Rail",
+        "viarail"
+      ]
+    },
+    {
+      "id": "translink",
+      "names": [
+        "TransLink"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.translink.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "translink.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "translink",
+          "url": "https://www.translink.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "translink"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "TransLink",
+        "translink"
+      ]
+    },
+    {
+      "id": "us-chase",
+      "names": [
+        "Chase"
+      ],
+      "region": "US",
+      "hostRules": [
+        {
+          "host": "www.chase.com",
+          "scope": "exact"
+        },
+        {
+          "host": "chase.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "us-chase",
+          "url": "https://www.chase.com/"
+        }
+      ],
+      "sourceRefs": [
+        "us-chase"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "bank",
+      "aliases": [
+        "Chase",
+        "chase"
+      ]
+    },
+    {
+      "id": "us-wellsfargo",
+      "names": [
+        "Wells Fargo"
+      ],
+      "region": "US",
+      "hostRules": [
+        {
+          "host": "www.wellsfargo.com",
+          "scope": "exact"
+        },
+        {
+          "host": "wellsfargo.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "us-wellsfargo",
+          "url": "https://www.wellsfargo.com/"
+        }
+      ],
+      "sourceRefs": [
+        "us-wellsfargo"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "bank",
+      "aliases": [
+        "Wells Fargo",
+        "wellsfargo"
+      ]
+    },
+    {
+      "id": "us-bankofamerica",
+      "names": [
+        "Bank of America"
+      ],
+      "region": "US",
+      "hostRules": [
+        {
+          "host": "www.bankofamerica.com",
+          "scope": "exact"
+        },
+        {
+          "host": "bankofamerica.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "us-bankofamerica",
+          "url": "https://www.bankofamerica.com/"
+        }
+      ],
+      "sourceRefs": [
+        "us-bankofamerica"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "bank",
+      "aliases": [
+        "Bank of America",
+        "bankofamerica"
+      ]
+    },
+    {
+      "id": "us-irs",
+      "names": [
+        "IRS"
+      ],
+      "region": "US",
+      "hostRules": [
+        {
+          "host": "www.irs.gov",
+          "scope": "exact"
+        },
+        {
+          "host": "irs.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "us-irs",
+          "url": "https://www.irs.gov/"
+        }
+      ],
+      "sourceRefs": [
+        "us-irs"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "IRS",
+        "irs"
+      ]
+    },
+    {
+      "id": "us-ssa",
+      "names": [
+        "Social Security"
+      ],
+      "region": "US",
+      "hostRules": [
+        {
+          "host": "www.ssa.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "us-ssa",
+          "url": "https://www.ssa.gov/"
+        }
+      ],
+      "sourceRefs": [
+        "us-ssa"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "Social Security",
+        "ssa"
+      ]
+    },
+    {
+      "id": "us-usa",
+      "names": [
+        "USAGov"
+      ],
+      "region": "US",
+      "hostRules": [
+        {
+          "host": "www.usa.gov",
+          "scope": "exact"
+        },
+        {
+          "host": "usa.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "us-usa",
+          "url": "https://www.usa.gov/"
+        }
+      ],
+      "sourceRefs": [
+        "us-usa"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "gov",
+      "aliases": [
+        "USAGov",
+        "usa"
+      ]
+    },
+    {
+      "id": "us-usps",
+      "names": [
+        "USPS"
+      ],
+      "region": "US",
+      "hostRules": [
+        {
+          "host": "www.usps.com",
+          "scope": "exact"
+        },
+        {
+          "host": "usps.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "us-usps",
+          "url": "https://www.usps.com/"
+        }
+      ],
+      "sourceRefs": [
+        "us-usps"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "USPS",
+        "usps"
+      ]
+    },
+    {
+      "id": "us-verizon",
+      "names": [
+        "Verizon"
+      ],
+      "region": "US",
+      "hostRules": [
+        {
+          "host": "www.verizon.com",
+          "scope": "exact"
+        },
+        {
+          "host": "verizon.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "us-verizon",
+          "url": "https://www.verizon.com/"
+        }
+      ],
+      "sourceRefs": [
+        "us-verizon"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "Verizon",
+        "verizon"
+      ]
+    },
+    {
+      "id": "us-t-mobile",
+      "names": [
+        "T-Mobile"
+      ],
+      "region": "US",
+      "hostRules": [
+        {
+          "host": "www.t-mobile.com",
+          "scope": "exact"
+        },
+        {
+          "host": "t-mobile.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "us-t-mobile",
+          "url": "https://www.t-mobile.com/"
+        }
+      ],
+      "sourceRefs": [
+        "us-t-mobile"
+      ],
+      "reviewedAt": "2026-12-28",
+      "group": "life",
+      "aliases": [
+        "T-Mobile",
+        "t-mobile"
+      ]
     }
   ],
   "sources": [
@@ -1532,6 +2948,546 @@
       "rights": "verification-only",
       "checkedAt": "2026-12-27",
       "attribution": "AnyDesk"
+    },
+    {
+      "id": "coastcapitalsavings",
+      "publisher": "Coast Capital",
+      "referenceUrl": "https://www.coastcapitalsavings.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Coast Capital"
+    },
+    {
+      "id": "servus",
+      "publisher": "Servus Credit Union",
+      "referenceUrl": "https://servus.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Servus Credit Union"
+    },
+    {
+      "id": "duca",
+      "publisher": "DUCA",
+      "referenceUrl": "https://www.duca.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "DUCA"
+    },
+    {
+      "id": "alternabank",
+      "publisher": "Alterna Bank",
+      "referenceUrl": "https://www.alternabank.ca/en/personal",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Alterna Bank"
+    },
+    {
+      "id": "laurentianbank",
+      "publisher": "Laurentian Bank",
+      "referenceUrl": "https://www.laurentianbank.ca/en",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Laurentian Bank"
+    },
+    {
+      "id": "ctfs",
+      "publisher": "Canadian Tire Bank",
+      "referenceUrl": "https://www.ctfs.com/content/ctfs3/en/homepage.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Canadian Tire Bank"
+    },
+    {
+      "id": "questrade",
+      "publisher": "Questrade",
+      "referenceUrl": "https://www.questrade.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Questrade"
+    },
+    {
+      "id": "koho",
+      "publisher": "KOHO",
+      "referenceUrl": "https://www.koho.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "KOHO"
+    },
+    {
+      "id": "drivetest",
+      "publisher": "DriveTest",
+      "referenceUrl": "https://drivetest.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "DriveTest"
+    },
+    {
+      "id": "revenuquebec",
+      "publisher": "Revenu Québec",
+      "referenceUrl": "https://www.revenuquebec.ca/fr/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Revenu Québec"
+    },
+    {
+      "id": "saaq",
+      "publisher": "SAAQ",
+      "referenceUrl": "https://saaq.gouv.qc.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "SAAQ"
+    },
+    {
+      "id": "icbc",
+      "publisher": "ICBC",
+      "referenceUrl": "https://www.icbc.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "ICBC"
+    },
+    {
+      "id": "manitoba",
+      "publisher": "Manitoba",
+      "referenceUrl": "https://www.manitoba.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Manitoba"
+    },
+    {
+      "id": "alberta",
+      "publisher": "Alberta",
+      "referenceUrl": "https://www.alberta.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Alberta"
+    },
+    {
+      "id": "novascotia",
+      "publisher": "Nova Scotia",
+      "referenceUrl": "https://www.novascotia.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Nova Scotia"
+    },
+    {
+      "id": "saskatchewan",
+      "publisher": "Saskatchewan",
+      "referenceUrl": "https://www.saskatchewan.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Saskatchewan"
+    },
+    {
+      "id": "toronto",
+      "publisher": "City of Toronto",
+      "referenceUrl": "https://www.toronto.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "City of Toronto"
+    },
+    {
+      "id": "halifax",
+      "publisher": "Halifax",
+      "referenceUrl": "https://www.halifax.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Halifax"
+    },
+    {
+      "id": "edmonton",
+      "publisher": "Edmonton",
+      "referenceUrl": "https://www.edmonton.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Edmonton"
+    },
+    {
+      "id": "calgary",
+      "publisher": "Calgary",
+      "referenceUrl": "https://www.calgary.ca/home.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Calgary"
+    },
+    {
+      "id": "hydroone",
+      "publisher": "Hydro One",
+      "referenceUrl": "https://www.hydroone.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Hydro One"
+    },
+    {
+      "id": "torontohydro",
+      "publisher": "Toronto Hydro",
+      "referenceUrl": "https://www.torontohydro.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Toronto Hydro"
+    },
+    {
+      "id": "hwy407",
+      "publisher": "407 ETR",
+      "referenceUrl": "https://www.407etr.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "407 ETR"
+    },
+    {
+      "id": "dhl",
+      "publisher": "DHL",
+      "referenceUrl": "https://www.dhl.com/ca-en/home.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "DHL"
+    },
+    {
+      "id": "canpar",
+      "publisher": "Canpar",
+      "referenceUrl": "https://www.canpar.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Canpar"
+    },
+    {
+      "id": "fido",
+      "publisher": "Fido",
+      "referenceUrl": "https://www.fido.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Fido"
+    },
+    {
+      "id": "virginplus",
+      "publisher": "Virgin Plus",
+      "referenceUrl": "https://www.virginplus.ca/index.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Virgin Plus"
+    },
+    {
+      "id": "publicmobile",
+      "publisher": "Public Mobile",
+      "referenceUrl": "https://publicmobile.ca/en",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Public Mobile"
+    },
+    {
+      "id": "costco",
+      "publisher": "Costco",
+      "referenceUrl": "https://www.costco.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Costco"
+    },
+    {
+      "id": "bestbuy",
+      "publisher": "Best Buy",
+      "referenceUrl": "https://www.bestbuy.ca/en-ca",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Best Buy"
+    },
+    {
+      "id": "bchydro",
+      "publisher": "BC Hydro",
+      "referenceUrl": "https://www.bchydro.com/index.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "BC Hydro"
+    },
+    {
+      "id": "westjet",
+      "publisher": "WestJet",
+      "referenceUrl": "https://www.westjet.com/en-ca",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "WestJet"
+    },
+    {
+      "id": "aircanada",
+      "publisher": "Air Canada",
+      "referenceUrl": "https://www.aircanada.com/home/ca/en/aco/flights",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Air Canada"
+    },
+    {
+      "id": "bcaa",
+      "publisher": "BCAA",
+      "referenceUrl": "https://www.bcaa.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "BCAA"
+    },
+    {
+      "id": "viarail",
+      "publisher": "VIA Rail",
+      "referenceUrl": "https://www.viarail.ca/en",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "VIA Rail"
+    },
+    {
+      "id": "translink",
+      "publisher": "TransLink",
+      "referenceUrl": "https://www.translink.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "TransLink"
+    },
+    {
+      "id": "realvnc-entry-0",
+      "publisher": "realvnc",
+      "referenceUrl": "https://www.realvnc.com/en/connect/download/viewer/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "realvnc"
+    },
+    {
+      "id": "realvnc-entry-1",
+      "publisher": "realvnc",
+      "referenceUrl": "https://www.realvnc.com/en/connect/download/vnc/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "realvnc"
+    },
+    {
+      "id": "realvnc-entry-2",
+      "publisher": "realvnc",
+      "referenceUrl": "https://www.realvnc.com/fr/connect/download/viewer/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "realvnc"
+    },
+    {
+      "id": "realvnc-entry-3",
+      "publisher": "realvnc",
+      "referenceUrl": "https://www.realvnc.com/fr/connect/download/vnc/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "realvnc"
+    },
+    {
+      "id": "realvnc-entry-4",
+      "publisher": "realvnc",
+      "referenceUrl": "https://www.realvnc.com/de/connect/download/viewer/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "realvnc"
+    },
+    {
+      "id": "realvnc-entry-5",
+      "publisher": "realvnc",
+      "referenceUrl": "https://www.realvnc.com/de/connect/download/vnc/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "realvnc"
+    },
+    {
+      "id": "realvnc-entry-6",
+      "publisher": "realvnc",
+      "referenceUrl": "https://www.realvnc.com/es/connect/download/viewer/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "realvnc"
+    },
+    {
+      "id": "realvnc-entry-7",
+      "publisher": "realvnc",
+      "referenceUrl": "https://www.realvnc.com/es/connect/download/vnc/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "realvnc"
+    },
+    {
+      "id": "remotepc-entry-8",
+      "publisher": "remotepc",
+      "referenceUrl": "https://www.remotepc.com/download.htm",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "remotepc"
+    },
+    {
+      "id": "tightvnc-entry-9",
+      "publisher": "tightvnc",
+      "referenceUrl": "https://www.tightvnc.com/download/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "tightvnc"
+    },
+    {
+      "id": "aeroadmin-entry-10",
+      "publisher": "aeroadmin",
+      "referenceUrl": "https://www.aeroadmin.com/en/downloads.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "aeroadmin"
+    },
+    {
+      "id": "islonline-entry-11",
+      "publisher": "islonline",
+      "referenceUrl": "https://www.islonline.com/downloads/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "islonline"
+    },
+    {
+      "id": "anydesk-entry-12",
+      "publisher": "anydesk",
+      "referenceUrl": "https://anydesk.com/en/downloads/linux",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "anydesk"
+    },
+    {
+      "id": "anydesk-entry-13",
+      "publisher": "anydesk",
+      "referenceUrl": "https://anydesk.com/en/downloads/mac-os",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "anydesk"
+    },
+    {
+      "id": "us-chase",
+      "publisher": "Chase",
+      "referenceUrl": "https://www.chase.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Chase"
+    },
+    {
+      "id": "us-wellsfargo",
+      "publisher": "Wells Fargo",
+      "referenceUrl": "https://www.wellsfargo.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Wells Fargo"
+    },
+    {
+      "id": "us-bankofamerica",
+      "publisher": "Bank of America",
+      "referenceUrl": "https://www.bankofamerica.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Bank of America"
+    },
+    {
+      "id": "us-irs",
+      "publisher": "IRS",
+      "referenceUrl": "https://www.irs.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "IRS"
+    },
+    {
+      "id": "us-ssa",
+      "publisher": "Social Security",
+      "referenceUrl": "https://www.ssa.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Social Security"
+    },
+    {
+      "id": "us-usa",
+      "publisher": "USAGov",
+      "referenceUrl": "https://www.usa.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "USAGov"
+    },
+    {
+      "id": "us-usps",
+      "publisher": "USPS",
+      "referenceUrl": "https://www.usps.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "USPS"
+    },
+    {
+      "id": "us-verizon",
+      "publisher": "Verizon",
+      "referenceUrl": "https://www.verizon.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "Verizon"
+    },
+    {
+      "id": "us-t-mobile",
+      "publisher": "T-Mobile",
+      "referenceUrl": "https://www.t-mobile.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "T-Mobile"
+    },
+    {
+      "id": "report-us",
+      "publisher": "FTC",
+      "referenceUrl": "https://reportfraud.ftc.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-28",
+      "attribution": "FTC"
     }
   ],
   "sensitive": [
@@ -1864,13 +3820,223 @@
       "language": "ja",
       "region": "CA",
       "neighbor": "/"
+    },
+    {
+      "id": "realvnc-entry-0",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.realvnc.com",
+      "pathRule": "/en/connect/download/viewer/",
+      "resumeEntryId": "realvnc-entry-0",
+      "sourceRefs": [
+        "realvnc-entry-0"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://www.realvnc.com/en/connect/download/viewer/",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "realvnc-entry-1",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.realvnc.com",
+      "pathRule": "/en/connect/download/vnc/",
+      "resumeEntryId": "realvnc-entry-1",
+      "sourceRefs": [
+        "realvnc-entry-1"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://www.realvnc.com/en/connect/download/vnc/",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "realvnc-entry-2",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.realvnc.com",
+      "pathRule": "/fr/connect/download/viewer/",
+      "resumeEntryId": "realvnc-entry-2",
+      "sourceRefs": [
+        "realvnc-entry-2"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://www.realvnc.com/fr/connect/download/viewer/",
+      "language": "fr",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "realvnc-entry-3",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.realvnc.com",
+      "pathRule": "/fr/connect/download/vnc/",
+      "resumeEntryId": "realvnc-entry-3",
+      "sourceRefs": [
+        "realvnc-entry-3"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://www.realvnc.com/fr/connect/download/vnc/",
+      "language": "fr",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "realvnc-entry-4",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.realvnc.com",
+      "pathRule": "/de/connect/download/viewer/",
+      "resumeEntryId": "realvnc-entry-4",
+      "sourceRefs": [
+        "realvnc-entry-4"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://www.realvnc.com/de/connect/download/viewer/",
+      "language": "de",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "realvnc-entry-5",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.realvnc.com",
+      "pathRule": "/de/connect/download/vnc/",
+      "resumeEntryId": "realvnc-entry-5",
+      "sourceRefs": [
+        "realvnc-entry-5"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://www.realvnc.com/de/connect/download/vnc/",
+      "language": "de",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "realvnc-entry-6",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.realvnc.com",
+      "pathRule": "/es/connect/download/viewer/",
+      "resumeEntryId": "realvnc-entry-6",
+      "sourceRefs": [
+        "realvnc-entry-6"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://www.realvnc.com/es/connect/download/viewer/",
+      "language": "es",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "realvnc-entry-7",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.realvnc.com",
+      "pathRule": "/es/connect/download/vnc/",
+      "resumeEntryId": "realvnc-entry-7",
+      "sourceRefs": [
+        "realvnc-entry-7"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://www.realvnc.com/es/connect/download/vnc/",
+      "language": "es",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "remotepc-entry-8",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.remotepc.com",
+      "pathRule": "/download.htm",
+      "resumeEntryId": "remotepc-entry-8",
+      "sourceRefs": [
+        "remotepc-entry-8"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://www.remotepc.com/download.htm",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "tightvnc-entry-9",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.tightvnc.com",
+      "pathRule": "/download/",
+      "resumeEntryId": "tightvnc-entry-9",
+      "sourceRefs": [
+        "tightvnc-entry-9"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://www.tightvnc.com/download/",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "aeroadmin-entry-10",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.aeroadmin.com",
+      "pathRule": "/en/downloads.html",
+      "resumeEntryId": "aeroadmin-entry-10",
+      "sourceRefs": [
+        "aeroadmin-entry-10"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://www.aeroadmin.com/en/downloads.html",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "islonline-entry-11",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.islonline.com",
+      "pathRule": "/downloads/",
+      "resumeEntryId": "islonline-entry-11",
+      "sourceRefs": [
+        "islonline-entry-11"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://www.islonline.com/downloads/",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "anydesk-entry-12",
+      "category": "REMOTE_SUPPORT",
+      "host": "anydesk.com",
+      "pathRule": "/en/downloads/linux",
+      "resumeEntryId": "anydesk-entry-12",
+      "sourceRefs": [
+        "anydesk-entry-12"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://anydesk.com/en/downloads/linux",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
+    },
+    {
+      "id": "anydesk-entry-13",
+      "category": "REMOTE_SUPPORT",
+      "host": "anydesk.com",
+      "pathRule": "/en/downloads/mac-os",
+      "resumeEntryId": "anydesk-entry-13",
+      "sourceRefs": [
+        "anydesk-entry-13"
+      ],
+      "reviewedAt": "2026-12-28",
+      "origin": "https://anydesk.com/en/downloads/mac-os",
+      "language": "en",
+      "region": "CA",
+      "neighbor": "/"
     }
   ],
   "threats": [],
   "report": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm",
   "release": {
     "packagedAt": "2026-12-28",
-    "rulesPublishedAt": "2026-12-27"
+    "rulesPublishedAt": "2026-12-28"
   },
   "government": {
     "members": [
@@ -1971,6 +4137,292 @@
       "sourceId": "microsoft",
       "regression": "structure-8",
       "reviewedAt": "2026-12-27",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80009,
+      "group": "bank",
+      "host": "www.coastcapitalsavings.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "coastcapitalsavings",
+      "regression": "structure-9",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80010,
+      "group": "bank",
+      "host": "servus.ca",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "servus",
+      "regression": "structure-10",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80011,
+      "group": "bank",
+      "host": "www.duca.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "duca",
+      "regression": "structure-11",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80012,
+      "group": "bank",
+      "host": "www.alternabank.ca",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "alternabank",
+      "regression": "structure-12",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80013,
+      "group": "bank",
+      "host": "www.laurentianbank.ca",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "laurentianbank",
+      "regression": "structure-13",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80014,
+      "group": "bank",
+      "host": "www.ctfs.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "ctfs",
+      "regression": "structure-14",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80015,
+      "group": "bank",
+      "host": "www.questrade.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "questrade",
+      "regression": "structure-15",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80016,
+      "group": "bank",
+      "host": "www.koho.ca",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "koho",
+      "regression": "structure-16",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80017,
+      "group": "gov",
+      "host": "www.revenuquebec.ca",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "revenuquebec",
+      "regression": "structure-17",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80018,
+      "group": "gov",
+      "host": "www.icbc.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "icbc",
+      "regression": "structure-18",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80019,
+      "group": "gov",
+      "host": "www.manitoba.ca",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "manitoba",
+      "regression": "structure-19",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80020,
+      "group": "gov",
+      "host": "www.alberta.ca",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "alberta",
+      "regression": "structure-20",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80021,
+      "group": "delivery",
+      "host": "www.dhl.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "dhl",
+      "regression": "structure-21",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80022,
+      "group": "delivery",
+      "host": "www.canpar.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "canpar",
+      "regression": "structure-22",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80023,
+      "group": "delivery",
+      "host": "www.fido.ca",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "fido",
+      "regression": "structure-23",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80024,
+      "group": "delivery",
+      "host": "www.virginplus.ca",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "virginplus",
+      "regression": "structure-24",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80025,
+      "group": "delivery",
+      "host": "publicmobile.ca",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "publicmobile",
+      "regression": "structure-25",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80026,
+      "group": "bank",
+      "host": "www.chase.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "us-chase",
+      "regression": "structure-26",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80027,
+      "group": "bank",
+      "host": "www.wellsfargo.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "us-wellsfargo",
+      "regression": "structure-27",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80028,
+      "group": "bank",
+      "host": "www.bankofamerica.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "us-bankofamerica",
+      "regression": "structure-28",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80029,
+      "group": "gov",
+      "host": "www.irs.gov",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "us-irs",
+      "regression": "structure-29",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80030,
+      "group": "gov",
+      "host": "www.ssa.gov",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "us-ssa",
+      "regression": "structure-30",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80031,
+      "group": "gov",
+      "host": "www.usa.gov",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "us-usa",
+      "regression": "structure-31",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80032,
+      "group": "delivery",
+      "host": "www.usps.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "us-usps",
+      "regression": "structure-32",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80033,
+      "group": "delivery",
+      "host": "www.verizon.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "us-verizon",
+      "regression": "structure-33",
+      "reviewedAt": "2026-12-28",
+      "owner": "SafeNOW maintainers"
+    },
+    {
+      "ruleId": 80034,
+      "group": "delivery",
+      "host": "www.t-mobile.com",
+      "scope": "main_frame",
+      "reason": "full-host-lure-and-access-domain",
+      "sourceId": "us-t-mobile",
+      "regression": "structure-34",
+      "reviewedAt": "2026-12-28",
       "owner": "SafeNOW maintainers"
     }
   ]

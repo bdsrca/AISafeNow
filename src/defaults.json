@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 3,
+  "groups": [
+    "bank",
+    "gov",
+    "account",
+    "delivery"
+  ],
+  "categories": [
+    "bank",
+    "gov",
+    "account",
+    "life"
+  ],
+  "disabledCategories": [],
+  "disabledScenes": [],
+  "useList": true,
+  "largeText": false,
+  "allOff": false,
+  "disabledBrandIds": [],
+  "personalLists": {
+    "block": [],
+    "trust": [],
+    "watch": []
+  },
+  "contacts": [],
+  "advanced": false,
+  "regions": [
+    "CA",
+    "US"
+  ],
+  "locale": "en"
+}

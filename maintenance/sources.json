@@ -1,0 +1,67 @@
+[
+  {
+    "id": "own",
+    "termsUrl": "https://github.com/bdsrca/AISafeNow/blob/main/docs/DATA.md",
+    "attribution": "SafeNOW",
+    "basis": "No reviewed list with documented ownership yet",
+    "checkedAt": "2026-12-28",
+    "commercial": false,
+    "redistribute": false,
+    "automatic": false,
+    "intervalHours": null,
+    "withdrawal": "Remove source from trust, issue reviewed higher version, reconcile on wake",
+    "approved": false
+  },
+  {
+    "id": "phishtank",
+    "termsUrl": "https://phishtank.org/terms.php",
+    "attribution": "PhishTank / Cisco Talos",
+    "basis": "Current Cisco terms referenced. No confirmed bulk mirroring, access interval or redistribution grant",
+    "checkedAt": "2026-12-28",
+    "commercial": false,
+    "redistribute": false,
+    "automatic": false,
+    "intervalHours": null,
+    "withdrawal": "Remove source from trust, issue reviewed higher version, reconcile on wake",
+    "approved": false
+  },
+  {
+    "id": "phishing-database",
+    "termsUrl": "https://github.com/Phishing-Database/Phishing.Database",
+    "attribution": "Phishing.Database",
+    "basis": "Upstream rights unresolved",
+    "checkedAt": "2026-12-28",
+    "commercial": false,
+    "redistribute": false,
+    "automatic": false,
+    "intervalHours": null,
+    "withdrawal": "Remove source from trust, issue reviewed higher version, reconcile on wake",
+    "approved": false
+  },
+  {
+    "id": "phishunt",
+    "termsUrl": "https://github.com/0xDanielLopez/phishunt-feed",
+    "attribution": "Phishunt",
+    "basis": "Upstream rights unresolved",
+    "checkedAt": "2026-12-28",
+    "commercial": false,
+    "redistribute": false,
+    "automatic": false,
+    "intervalHours": null,
+    "withdrawal": "Remove source from trust, issue reviewed higher version, reconcile on wake",
+    "approved": false
+  },
+  {
+    "id": "openphish",
+    "termsUrl": "https://openphish.com/terms.html",
+    "attribution": "OpenPhish",
+    "basis": "No documented right to bundle free feed",
+    "checkedAt": "2026-12-28",
+    "commercial": false,
+    "redistribute": false,
+    "automatic": false,
+    "intervalHours": null,
+    "withdrawal": "Remove source from trust, issue reviewed higher version, reconcile on wake",
+    "approved": false
+  }
+]
