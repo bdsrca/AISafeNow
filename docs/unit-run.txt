@@ -1,0 +1,22 @@
+
+> safenow@1.0.0 test
+> node --test tests/unit.js
+
+SILENT 124 failures []
+WARN 30 failures []
+PAUSE 21 failures []
+AMD EPYC 9V74 80-Core Processor p95 ms 0.2627960000000087
+✔ normal / deceptive / context (14.377604ms)
+✔ normalization and scope (0.881269ms)
+✔ migration, priority and privacy (3.239933ms)
+✔ offline intake (23.108815ms)
+✔ hot path (196.158811ms)
+✔ personal settings and duplicate handling (0.936672ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 330.580407

@@ -1,0 +1,182 @@
+import { test } from "node:test";
+import a from "node:assert/strict";
+import {
+  compile,
+  defaults,
+  host,
+  rules,
+  migrate,
+  validate,
+  entry,
+  suffix,
+} from "../src/core.js";
+import { generate } from "../generator.js";
+import data from "../src/data.json" with { type: "json" };
+import os from "node:os";
+const p = defaults(data, "en"),
+  decide = compile(data, p);
+test("normal / deceptive / context", () => {
+  const groups = { SILENT: [], WARN: [], PAUSE: [] };
+  for (const b of data.brands) {
+    const n = b.id,
+      d = b.hostRules[1].host;
+    groups.SILENT.push(
+      b.officialStarts[0].url,
+      ...[
+        "news.example.com/" + n + "-login",
+        "example.org/?q=" + d,
+        "example.com/#" + n,
+        "my" + n + "-news.com",
+        "secure" + n + "inc.org",
+        "blog." + d,
+        n + "-news.ca",
+        n + ".github.io",
+        "xn--bcher-kva.de/" + n,
+        "中文.ca/" + n,
+      ].map((h) => "https://" + h),
+    );
+    groups.WARN.push(
+      ...[
+        d + ".verify.example.org",
+        n + "-login.example.com",
+        n + ".verify.foo.github.io",
+      ].map((h) => "https://" + h),
+    );
+  }
+  for (const e of data.sensitive) {
+    groups.PAUSE.push(
+      entry(e),
+      entry(e) + "?code=SECRET",
+      entry(e) + "#SECRET",
+    );
+    groups.SILENT.push(entry(e) + "blog", "https://" + e.host + "/");
+    groups[e.category === "DEVICE_CODE" ? "WARN" : "SILENT"].push(
+      "https://" + e.host + ".example.org" + e.pathRule,
+    );
+  }
+  for (const [expected, urls] of Object.entries(groups)) {
+    const unique = [...new Set(urls)];
+    const errors = unique.filter((url) => decide(url).action !== expected);
+    console.log(expected, unique.length, "failures", errors);
+    a.deepEqual(errors, []);
+  }
+});
+test("normalization and scope", () => {
+  for (const h of [
+    "com",
+    "co.uk",
+    "github.io",
+    "https://a:b@example.com",
+    "javascript:alert(1)",
+    "*.example.org",
+    "ftp://foo.ca",
+    "a\nb.com",
+    "-a.com",
+    "127.0.0.1",
+    "file:///a.com",
+    "a..com",
+  ])
+    a.throws(() => host(h));
+  a.equal(host("HTTPS://BÜCHER.de./a?q=x"), "xn--bcher-kva.de");
+  a.equal(suffix("a.b.co.uk").domain, "b.co.uk");
+  a.equal(suffix("a.b.github.io").domain, "b.github.io");
+  const h = "example.org",
+    re = new RegExp(rules([h])[0].condition.regexFilter, "i");
+  for (const x of [h, h + ".", h + ":443", "a@" + h])
+    a.ok(re.test("https://" + x + "/"));
+  for (const x of ["not" + h, "sub." + h, h + ".ca", h + "@site.ca"])
+    a.ok(!re.test("http://" + x + "/"));
+});
+test("migration, priority and privacy", () => {
+  const q = migrate({ ...p, schemaVersion: 0 }, data, "zh");
+  a.deepEqual(p, q);
+  a.throws(() => migrate({ ...q, schemaVersion: 2 }, data, "en"));
+  q.personalLists.trust = ["anydesk.com"];
+  const u = entry(data.sensitive[0]) + "?secret";
+  a.equal(compile(data, q)(u).action, "PAUSE");
+  a.ok(!JSON.stringify(compile(data, q)(u)).includes("secret"));
+  q.personalLists.block = ["anydesk.com"];
+  a.equal(compile(data, q)(u).reason, "PERSONAL_BLOCK");
+  q.contacts = [{ name: "<script>", phone: "123456" }];
+  a.throws(() => validate(q, data));
+});
+test("offline intake", () => {
+  const day = "2026-12-27",
+    d = structuredClone(data);
+  a.deepEqual(generate(d, day), []);
+  d.sources.push({
+    ...d.sources[0],
+    id: "fixture",
+    rights: "redistribute",
+    licenseUrl: "https://example.com/",
+  });
+  d.threats.push({
+    id: "test",
+    ruleId: 1,
+    matchType: "host",
+    value: "test.example.com",
+    action: "BLOCK",
+    confidence: "approved-permanent",
+    sourceId: "fixture",
+    reviewedAt: day,
+    expiresAt: null,
+  });
+  a.equal(generate(d, day).length, 1);
+  for (const bad of [
+    { value: "td.com" },
+    { value: "co.uk" },
+    { value: "github.io" },
+    { value: "a.com/?x=1" },
+    { expiresAt: "2026-01-01" },
+    { sourceId: "td" },
+    { sourceId: "none" },
+    { extra: true },
+    { ruleId: 100000 },
+  ]) {
+    a.throws(() =>
+      generate({ ...d, threats: [{ ...d.threats[0], ...bad }] }, day),
+    );
+  }
+  a.throws(() =>
+    generate({ ...d, threats: Array(1001).fill(d.threats[0]) }, day),
+  );
+});
+test("hot path", () => {
+  const d = {
+    ...data,
+    brands: Array.from({ length: 2000 }, (_, i) => ({
+      id: String(i),
+      names: ["brand" + i],
+      hostRules: [{ host: "brand" + i + ".ca" }],
+    })),
+  };
+  const run = compile(d, defaults(d, "en")),
+    times = [];
+  for (let i = 0; i < 1200; i++) {
+    const start = performance.now();
+    run("https://news" + i + ".example.org/");
+    if (i >= 200) times.push(performance.now() - start);
+  }
+  const p95 = times.sort((a, b) => a - b)[949];
+  console.log(os.cpus()[0].model, "p95 ms", p95);
+  a.ok(p95 <= 10);
+});
+test("personal settings and duplicate handling", () => {
+  const q = defaults(data, "zh-CN");
+  q.personalLists.watch.push({ host: "demobank.example", name: "DemoBank" });
+  const run = compile(data, validate(q, data));
+  a.equal(run("https://demobank.example.verify.example.org").action, "WARN");
+  a.equal(
+    run("https://demo.example/path?next=https://td.com").action,
+    "SILENT",
+  );
+  a.equal(run("https://td.com.verify.unknownsuffix").action, "SILENT");
+  a.equal(run("https://nottd-login.example.com").action, "SILENT");
+  q.personalLists.block = ["demo.example", "demo.example"];
+  a.throws(() => validate(q, data));
+  q.personalLists.block = Array.from(
+    { length: 101 },
+    (_, i) => i + ".example.com",
+  );
+  a.throws(() => validate(q, data));
+});

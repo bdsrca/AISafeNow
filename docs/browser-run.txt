@@ -1,0 +1,17 @@
+
+> safenow@1.0.0 test:e2e
+> python3 tests/browser.py
+
+151.0.7922.34 launch to worker ms 788
+151.0.7922.34 launch to worker ms 421
+restart, DNR and exact hosts passed
+granted {'origins': [], 'permissions': ['storage', 'webNavigation', 'declarativeNetRequest']}
+warning ms 246
+warning ms 214
+30 second expiry and cross-tab isolation passed
+warning ms 246
+back destination warning.html
+warning ms 293
+warning ms 304
+warning ms 356
+Browser assertions passed

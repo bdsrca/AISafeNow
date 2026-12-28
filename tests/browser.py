@@ -1,0 +1,188 @@
+"""Run in a dedicated Xvfb display only. Sends Tab / Return to Chrome's permission prompt."""
+from playwright.sync_api import sync_playwright, Error, expect
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+import ssl,subprocess
+import ctypes as ct, tempfile, os, threading, time,zipfile
+assert os.environ.get('DISPLAY')==':94'
+x=ct.CDLL('libX11.so.6'); xt=ct.CDLL('libXtst.so.6')
+x.XOpenDisplay.restype=ct.c_void_p
+display=ct.c_void_p(x.XOpenDisplay(None));assert display
+def prompt(p,grant):
+ p.wait_for_timeout(750)
+ for key in ([23,36] if grant else [36]):
+  for down in [1,0]:xt.XTestFakeKeyEvent(display,key,down,0)
+  x.XFlush(display)
+ p.wait_for_timeout(400)
+hits=[]
+external=[]
+held=[]
+delay=False
+class Site(BaseHTTPRequestHandler):
+ def do_GET(self):
+  hits.append(self.headers['Host']+self.path)
+  self.send_response(200);self.end_headers();self.wfile.write(b'local')
+ def log_message(self,*args):pass
+server=ThreadingHTTPServer(('127.0.0.1',0),Site)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+def local(h):return 'http://'+h+':'+str(server.server_port)+'/local'
+remote='https://anydesk.com/en/downloads/windows'
+device='https://login.microsoftonline.com/common/oauth2/deviceauth'
+bait='https://www.td.com.verify.example.org/'
+def route(r):
+ u=r.request.url
+ if delay and u==remote:
+  held.append(r);return
+ if r.request.resource_type!='document':external.append(u)
+ if u=='https://example.org/start':r.fulfill(status=302,headers={'location':device})
+ else:r.fulfill(content_type='text/html',body='<iframe src="'+remote+'"></iframe>' if u.endswith('/frame') else 'fixture')
+def launch():
+ global c,w,base
+ start=time.perf_counter()
+ c=pw.chromium.launch_persistent_context(profile,ignore_https_errors=True,channel='chromium',headless=False,ignore_default_args=['--disable-extensions'],viewport={'width':1280,'height':720},args=['--no-proxy-server','--host-resolver-rules=MAP login.microsoftonline.com 127.0.0.1:'+str(tls.server_port)+', MAP * 127.0.0.1','--disable-extensions-except='+d,'--load-extension='+d])
+ c.set_default_timeout(4500)
+ c.route('https://**/*',route)
+ w=c.service_workers[0] if c.service_workers else c.wait_for_event('serviceworker')
+ print(c.browser.version,'launch to worker ms',round(1000*(time.perf_counter()-start)))
+ base=w.url.rsplit('/',1)[0]+'/'
+ c.pages[0].wait_for_timeout(400)
+def goto(p,u):
+ try:p.goto(u,wait_until='commit')
+ except Error as e:
+  if 'ERR_ABORTED' not in str(e):raise
+def pause(p,u):
+ start=time.perf_counter()
+ goto(p,u)
+ p.wait_for_url(base+'warning.html#*')
+ expect(p.locator('bdi')).to_be_visible()
+ print('warning ms',round((time.perf_counter()-start)*1000))
+def shot(p,name):
+ p.evaluate('document.fonts.ready')
+ p.screenshot(path='docs/'+name+'.png',full_page=True)
+def btn(p,label):return p.get_by_role('button',name=label,exact=True)
+def allow():return 'webNavigation' in w.evaluate('chrome.permissions.getAll()')['permissions']
+def add(p,k,values):
+ row=p.locator('details').nth(k)
+ if not row.evaluate('d=>d.open'):row.locator('summary').click()
+ for i,v in enumerate(values):row.locator('input').nth(i).fill(v)
+ row.locator('.box button').click()
+ expect(p.get_by_text('Saved on this device',exact=True)).to_be_visible()
+ p.wait_for_timeout(120)
+with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
+ subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-subj','/CN=localhost','-keyout',tmp+'/key','-out',tmp+'/cert'],check=True,stderr=subprocess.DEVNULL)
+ tls=ThreadingHTTPServer(('127.0.0.1',0),Site)
+ sc=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);sc.load_cert_chain(tmp+'/cert',tmp+'/key')
+ tls.socket=sc.wrap_socket(tls.socket,server_side=True)
+ threading.Thread(target=tls.serve_forever,daemon=True).start()
+ profile=tmp+'/profile';d=tmp+'/ext'
+ zipfile.ZipFile('SafeNOW-Chrome-v1.0.0.zip').extractall(d)
+ launch()
+ p=next(p for p in c.pages if p.url.endswith('welcome.html'))
+ assert not allow()
+ shot(p,'en-welcome')
+ btn(p,'简体中文').click();btn(p,'English').wait_for();shot(p,'zh-welcome');btn(p,'English').click();btn(p,'简体中文').wait_for()
+ p.close()
+ p=c.new_page();p.goto(base+'popup.html');expect(p.locator('main strong').last).to_contain_text('No automatic')
+ p.goto(base+'settings.html');p.on('dialog',lambda d:d.accept())
+ assert p.evaluate("chrome.runtime.sendMessage({type:'continue',url:'https://example.org/'})") is None
+ p.locator('.primary').first.click();prompt(p,False);assert not allow()
+ add(p,4,['demo.example'])
+ add(p,3,['demo.example'])
+ assert len(w.evaluate('chrome.declarativeNetRequest.getDynamicRules()'))==1
+ c.close();launch()
+ assert not any('welcome.html' in a.url for a in c.pages)
+ p=c.new_page();p.goto(base+'settings.html');p.on('dialog',lambda d:d.accept())
+ q=c.new_page()
+ try:q.goto(local('demo.example'));raise AssertionError('DNR missed')
+ except Error as e:assert 'ERR_BLOCKED_BY_CLIENT' in str(e),str(e)
+ q.wait_for_timeout(400)
+ assert not hits
+ for h in ['sub.demo.example','notdemo.example']:q.goto(local(h))
+ assert len([v for v in hits if v.endswith('/local')])==2
+ p.bring_to_front();p.locator('summary').nth(3).click();btn(p,'Remove').click();p.wait_for_timeout(250)
+ q.goto(local('demo.example'));assert any(h.startswith('demo.example:') for h in hits)
+ print('restart, DNR and exact hosts passed')
+ p.bring_to_front();p.locator('.primary').first.click();prompt(p,True);assert allow()
+ print('granted',w.evaluate('chrome.permissions.getAll()'))
+ add(p,4,['anydesk.com'])
+ # Stop the real service worker and let the navigation wake it.
+ cd=c.browser.new_browser_cdp_session()
+ target=next(t for t in cd.send('Target.getTargets')['targetInfos'] if t['url']==base+'worker.js')
+ cd.send('Target.closeTarget',{'targetId':target['targetId']})
+ p.wait_for_timeout(300)
+ assert all(t['targetId']!=target['targetId'] for t in cd.send('Target.getTargets')['targetInfos'])
+ pause(q,remote+'?code=PRIVATE')
+ w=c.service_workers[-1];shot(q,'en-remote')
+ assert 'PRIVATE' not in str(w.evaluate('Promise.all([chrome.storage.session.get(null),chrome.storage.local.get(null)])'))
+ btn(q,'I arranged this. Continue once').click()
+ q.wait_for_url(remote);q.wait_for_timeout(300);assert q.url==remote
+ q.reload(wait_until='commit');q.wait_for_url(base+'warning.html#*')
+ original=q.url
+ delay=True
+ btn(q,'I arranged this. Continue once').click(no_wait_after=True)
+ p.wait_for_timeout(250)
+ assert len(held)==1
+ delay=False
+ other=c.new_page()
+ pause(other,remote)
+ other.close()
+ p.wait_for_timeout(31000)
+ held.pop().fulfill(content_type='text/html',body='delayed fixture')
+ q.wait_for_function("old=>location.href!==old && location.href.includes('/warning.html#')",arg=original,timeout=6000)
+ expect(q.locator('bdi')).to_be_visible()
+ print('30 second expiry and cross-tab isolation passed')
+ w=c.service_workers[-1]
+ btn(q,'Leave this page').click();q.wait_for_url(base+'exit.html')
+ pause(q,bait);shot(q,'en-warning')
+ assert not q.get_by_text('Continue once',exact=False).count()
+ q.reload();expect(q.locator('bdi')).to_be_visible()
+ stolen=c.new_page();stolen.goto(q.url);expect(stolen.locator('h1')).to_contain_text('expired');stolen.close()
+ assert not q.locator('button').filter(has_text='Continue once').count()
+ q.locator('.primary').first.press('Enter');q.wait_for_url(base+'exit.html')
+ q.go_back(wait_until='commit');q.wait_for_timeout(500)
+ assert q.url.startswith(base+'warning.html') or q.url.startswith(base+'exit.html')
+ print('back destination',q.url.split('#')[0].rsplit('/',1)[-1])
+ for u in ['https://anydesk.com/blog','https://example.org/frame','https://login.microsoftonline.com/common/login']:
+  q.goto(u);q.wait_for_timeout(180);assert q.url==u
+ pause(q,'https://example.org/start')
+ expect(q.locator('h1')).to_contain_text('signing in')
+ add(p,5,['Alex','555-0100'])
+ btn(p,'Larger text').click();btn(p,'Standard text').wait_for()
+ c.set_offline(True)
+ q.goto(base+'help.html');btn(q,'Alex · Show phone number').click();expect(q.locator('.number')).to_contain_text('555-0100')
+ q.reload();q.locator('summary').first.click();shot(q,'en-help')
+ btn(p,'简体中文').click();btn(p,'English').wait_for()
+ q.reload();q.locator('summary').first.click();shot(q,'zh-help')
+ c.set_offline(False)
+ pause(q,remote);shot(q,'zh-remote')
+ btn(q,'是我自己安排的，继续一次').click();btn(q,'取消').click()
+ new=cd.send('Target.createTarget',{'url':'about:blank','newWindow':True})
+ p.wait_for_timeout(300)
+ r=c.pages[-1];assert r!=q
+ pause(r,bait);shot(r,'zh-warning')
+ r.evaluate("document.body.style.zoom='200%'")
+ assert r.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ r.evaluate("document.body.style.zoom='100%'")
+ expect(q.locator('bdi')).to_contain_text('anydesk.com')
+ for width in [360,640]:
+  r.set_viewport_size({'width':width,'height':720})
+  assert r.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ goto(q,remote);goto(q,'https://example.org/quiet');q.wait_for_timeout(400)
+ assert q.url.endswith('/quiet')
+ closing=c.new_page();goto(closing,remote);closing.close()
+ p.wait_for_timeout(250)
+ assert len(w.evaluate('chrome.storage.session.get(null)'))<=1
+ btn(p,'English').click();btn(p,'简体中文').wait_for()
+ btn(p,'Turn off and remove access').click();p.wait_for_timeout(400)
+ assert not allow() and not w.evaluate('chrome.storage.session.get(null)')
+ q.goto(remote);q.wait_for_timeout(300);assert q.url==remote
+ add(p,3,['demo.example'])
+ p.bring_to_front();p.locator('.primary').first.click()
+ if not allow():prompt(p,True)
+ assert allow()
+ p.locator('summary').nth(6).click();btn(p,'Clear my settings').click();p.wait_for_timeout(400)
+ assert not allow()
+ assert not w.evaluate('chrome.storage.local.get(null)')
+ assert not w.evaluate('chrome.declarativeNetRequest.getDynamicRules()')
+ c.close()
+ assert not external,external
+ print('Browser assertions passed')

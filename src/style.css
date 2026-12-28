@@ -1,0 +1,177 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #edf4f9;
+  color: #122f4c;
+  font:
+    18px/1.55 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.large {
+  font-size: 22px;
+}
+.popup {
+  width: 390px;
+}
+main {
+  max-width: 760px;
+  margin: 3vh auto;
+  background: white;
+  padding: clamp(16px, 4vw, 38px);
+  border-radius: 22px;
+  box-shadow: 0 8px 40px #15385512;
+}
+.popup main {
+  margin: 0;
+  padding: 18px;
+}
+header,
+nav,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+header strong {
+  margin-right: auto;
+  font-size: 1.24em;
+}
+img {
+  width: 42px;
+}
+h1,
+h2 {
+  font-size: 1.75em;
+  line-height: 1.5;
+  margin: 0.45em 0;
+}
+p {
+  margin: 0.65em 0;
+}
+button,
+a,
+input,
+summary,
+label {
+  font: inherit;
+  min-height: 48px;
+  min-width: 48px;
+  max-width: 100%;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 4px 0;
+  color: #103f68;
+  cursor: pointer;
+  font-weight: 650;
+}
+button,
+a {
+  display: block;
+  text-align: center;
+  background: #e7f1fa;
+  border: 1px solid #abc6dc;
+  text-decoration: none;
+}
+nav a {
+  flex: 1 1 140px;
+}
+button:hover,
+a:hover,
+summary:hover {
+  background: #d2e8f7;
+}
+.primary,
+nav a:first-child {
+  background: #114b79;
+  color: white;
+  width: 100%;
+  font-size: 1.12em;
+  padding: 14px;
+}
+.primary:hover,
+nav a:first-child:hover {
+  background: #062e50;
+}
+details {
+  border-top: 1px solid #bad1df;
+  margin-top: 12px;
+  padding-bottom: 4px;
+}
+summary {
+  padding-left: 4px;
+}
+label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+}
+input {
+  cursor: text;
+  border: 2px solid #617c91;
+  width: 100%;
+  background: white;
+}
+input[type="checkbox"] {
+  width: 48px;
+  cursor: pointer;
+  accent-color: #115883;
+}
+.risk,
+.error {
+  display: block;
+  background: #fff0cf;
+  color: #803900;
+  padding: 10px 16px;
+  border-radius: 10px;
+  margin-top: 18px;
+}
+.box,
+dialog {
+  background: #f0f6fa;
+  padding: 16px;
+  border-radius: 14px;
+  border: none;
+  margin-block: 16px;
+}
+dialog {
+  max-width: 90vw;
+  margin: auto;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #092540aa;
+}
+bdi,
+.number {
+  display: block;
+  font-size: 1.25em;
+}
+bdi strong {
+  background: #ffe2a1;
+}
+code {
+  user-select: all;
+}
+*:focus-visible {
+  outline: 4px solid #ab4700;
+  outline-offset: 2px;
+}
+h1:focus {
+  outline: none;
+}
+@media (max-width: 480px) {
+  main {
+    margin: 0;
+    border-radius: 0;
+  }
+  header button {
+    font-size: 1em;
+    padding: 9px;
+  }
+}

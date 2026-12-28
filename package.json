@@ -1,0 +1,23 @@
+{
+  "name": "safenow",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "package": "npm run build && python3 pack.py",
+    "test": "node --test tests/unit.js",
+    "test:e2e": "python3 tests/browser.py",
+    "typecheck": "tsc --allowJs --checkJs --noEmit --skipLibCheck --target es2022 --module nodenext --types chrome src/*.js",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@types/chrome": "0.3.10",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.5",
+    "tldts": "7.6.10",
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

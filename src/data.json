@@ -1,0 +1,557 @@
+{
+  "version": "1.0.0",
+  "brands": [
+    {
+      "id": "td",
+      "names": [
+        "TD"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.td.com",
+          "scope": "exact"
+        },
+        {
+          "host": "td.com",
+          "scope": "exact"
+        },
+        {
+          "host": "easyweb.td.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "td",
+          "url": "https://www.td.com/ca/en/personal-banking"
+        }
+      ],
+      "sourceRefs": [
+        "td"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "rbc",
+      "names": [
+        "RBC"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.rbcroyalbank.com",
+          "scope": "exact"
+        },
+        {
+          "host": "rbcroyalbank.com",
+          "scope": "exact"
+        },
+        {
+          "host": "secure.royalbank.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "rbc",
+          "url": "https://www.rbcroyalbank.com/personal.html"
+        }
+      ],
+      "sourceRefs": [
+        "rbc"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "bmo",
+      "names": [
+        "BMO"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.bmo.com",
+          "scope": "exact"
+        },
+        {
+          "host": "bmo.com",
+          "scope": "exact"
+        },
+        {
+          "host": "www1.bmo.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "bmo",
+          "url": "https://www.bmo.com/en-ca/main/personal/"
+        }
+      ],
+      "sourceRefs": [
+        "bmo"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "cibc",
+      "names": [
+        "CIBC"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.cibc.com",
+          "scope": "exact"
+        },
+        {
+          "host": "cibc.com",
+          "scope": "exact"
+        },
+        {
+          "host": "www.cibconline.cibc.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "cibc",
+          "url": "https://www.cibc.com/en/personal-banking.html"
+        }
+      ],
+      "sourceRefs": [
+        "cibc"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "scotiabank",
+      "names": [
+        "Scotiabank"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.scotiabank.com",
+          "scope": "exact"
+        },
+        {
+          "host": "scotiabank.com",
+          "scope": "exact"
+        },
+        {
+          "host": "secure.scotiabank.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "scotiabank",
+          "url": "https://www.scotiabank.com/ca/en/personal.html"
+        }
+      ],
+      "sourceRefs": [
+        "scotiabank"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "cra",
+      "names": [
+        "CRA"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.canada.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "canada.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "cra",
+          "url": "https://www.canada.ca/en/revenue-agency.html"
+        }
+      ],
+      "sourceRefs": [
+        "cra"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "ircc",
+      "names": [
+        "IRCC"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.canada.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "canada.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "ircc",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/account.html"
+        }
+      ],
+      "sourceRefs": [
+        "ircc"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "canadapost",
+      "names": [
+        "Canada Post",
+        "canadapost"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.canadapost-postescanada.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "canadapost-postescanada.ca",
+          "scope": "exact"
+        },
+        {
+          "host": "canadapost.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "canadapost",
+          "url": "https://www.canadapost-postescanada.ca/"
+        }
+      ],
+      "sourceRefs": [
+        "canadapost"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "microsoft",
+      "names": [
+        "Microsoft"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.microsoft.com",
+          "scope": "exact"
+        },
+        {
+          "host": "microsoft.com",
+          "scope": "exact"
+        },
+        {
+          "host": "login.microsoftonline.com",
+          "scope": "exact"
+        },
+        {
+          "host": "login.live.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "microsoft",
+          "url": "https://www.microsoft.com/"
+        }
+      ],
+      "sourceRefs": [
+        "microsoft"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "google",
+      "names": [
+        "Google"
+      ],
+      "region": "CA",
+      "hostRules": [
+        {
+          "host": "www.google.com",
+          "scope": "exact"
+        },
+        {
+          "host": "google.com",
+          "scope": "exact"
+        },
+        {
+          "host": "accounts.google.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "google",
+          "url": "https://www.google.com/"
+        }
+      ],
+      "sourceRefs": [
+        "google"
+      ],
+      "reviewedAt": "2026-12-27"
+    }
+  ],
+  "sources": [
+    {
+      "id": "td",
+      "publisher": "TD",
+      "referenceUrl": "https://www.td.com/ca/en/personal-banking",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "TD"
+    },
+    {
+      "id": "rbc",
+      "publisher": "RBC",
+      "referenceUrl": "https://www.rbcroyalbank.com/personal.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "RBC"
+    },
+    {
+      "id": "bmo",
+      "publisher": "BMO",
+      "referenceUrl": "https://www.bmo.com/en-ca/main/personal/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "BMO"
+    },
+    {
+      "id": "cibc",
+      "publisher": "CIBC",
+      "referenceUrl": "https://www.cibc.com/en/personal-banking.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "CIBC"
+    },
+    {
+      "id": "scotiabank",
+      "publisher": "Scotiabank",
+      "referenceUrl": "https://www.scotiabank.com/ca/en/personal.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Scotiabank"
+    },
+    {
+      "id": "cra",
+      "publisher": "CRA",
+      "referenceUrl": "https://www.canada.ca/en/revenue-agency.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "CRA"
+    },
+    {
+      "id": "ircc",
+      "publisher": "IRCC",
+      "referenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/account.html",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "IRCC"
+    },
+    {
+      "id": "canadapost",
+      "publisher": "Canada Post",
+      "referenceUrl": "https://www.canadapost-postescanada.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Canada Post"
+    },
+    {
+      "id": "microsoft",
+      "publisher": "Microsoft",
+      "referenceUrl": "https://www.microsoft.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Microsoft"
+    },
+    {
+      "id": "google",
+      "publisher": "Google",
+      "referenceUrl": "https://www.google.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Google"
+    },
+    {
+      "id": "anydesk-0",
+      "publisher": "AnyDesk",
+      "referenceUrl": "https://anydesk.com/en/downloads/windows",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "AnyDesk"
+    },
+    {
+      "id": "anydesk-1",
+      "publisher": "AnyDesk",
+      "referenceUrl": "https://anydesk.com/fr/downloads/windows",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "AnyDesk"
+    },
+    {
+      "id": "anydesk-2",
+      "publisher": "AnyDesk",
+      "referenceUrl": "https://anydesk.com/zhs/downloads/windows",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "AnyDesk"
+    },
+    {
+      "id": "teamviewer-3",
+      "publisher": "TeamViewer",
+      "referenceUrl": "https://www.teamviewer.com/en/download/windows/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "TeamViewer"
+    },
+    {
+      "id": "teamviewer-5",
+      "publisher": "TeamViewer",
+      "referenceUrl": "https://www.teamviewer.com/fr/download/windows/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "TeamViewer"
+    },
+    {
+      "id": "teamviewer-6",
+      "publisher": "TeamViewer",
+      "referenceUrl": "https://www.teamviewer.com/cn/download/windows/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "TeamViewer"
+    },
+    {
+      "id": "microsoft-9",
+      "publisher": "Microsoft",
+      "referenceUrl": "https://login.microsoftonline.com/common/oauth2/deviceauth",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Microsoft"
+    },
+    {
+      "id": "report",
+      "publisher": "Canadian Anti-Fraud Centre",
+      "referenceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-27",
+      "attribution": "Canadian Anti-Fraud Centre"
+    }
+  ],
+  "sensitive": [
+    {
+      "id": "anydesk-0",
+      "category": "REMOTE_SUPPORT",
+      "host": "anydesk.com",
+      "pathRule": "/en/downloads/windows",
+      "resumeEntryId": "anydesk-0",
+      "sourceRefs": [
+        "anydesk-0"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "anydesk-1",
+      "category": "REMOTE_SUPPORT",
+      "host": "anydesk.com",
+      "pathRule": "/fr/downloads/windows",
+      "resumeEntryId": "anydesk-1",
+      "sourceRefs": [
+        "anydesk-1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "anydesk-2",
+      "category": "REMOTE_SUPPORT",
+      "host": "anydesk.com",
+      "pathRule": "/zhs/downloads/windows",
+      "resumeEntryId": "anydesk-2",
+      "sourceRefs": [
+        "anydesk-2"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "teamviewer-3",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.teamviewer.com",
+      "pathRule": "/en/download/windows/",
+      "resumeEntryId": "teamviewer-3",
+      "sourceRefs": [
+        "teamviewer-3"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "teamviewer-5",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.teamviewer.com",
+      "pathRule": "/fr/download/windows/",
+      "resumeEntryId": "teamviewer-5",
+      "sourceRefs": [
+        "teamviewer-5"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "teamviewer-6",
+      "category": "REMOTE_SUPPORT",
+      "host": "www.teamviewer.com",
+      "pathRule": "/cn/download/windows/",
+      "resumeEntryId": "teamviewer-6",
+      "sourceRefs": [
+        "teamviewer-6"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "microsoft-9",
+      "category": "DEVICE_CODE",
+      "host": "login.microsoftonline.com",
+      "pathRule": "/common/oauth2/deviceauth",
+      "resumeEntryId": "microsoft-9",
+      "sourceRefs": [
+        "microsoft-9"
+      ],
+      "reviewedAt": "2026-12-27"
+    }
+  ],
+  "threats": [],
+  "report": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm"
+}
