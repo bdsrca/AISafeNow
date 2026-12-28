@@ -24,8 +24,12 @@ function recordCases(expected, urls, errors) {
   if (!out) return;
   const failures = [];
   urls.forEach((url, index) => {
-    if (errors.includes(url)) failures.push({ index, actual: decide(url).action,
-      blocked: filters.some((pattern) => pattern.test(url)) });
+    if (errors.includes(url))
+      failures.push({
+        index,
+        actual: decide(url).action,
+        blocked: filters.some((pattern) => pattern.test(url)),
+      });
   });
   caseReports.push({ expected, count: urls.length, failures });
   fs.writeFileSync(out + "/cases.json", JSON.stringify(caseReports, null, 2));
@@ -106,7 +110,7 @@ test("normalization and scope", () => {
 test("migration, priority and privacy", () => {
   const q = migrate({ ...p, schemaVersion: 0 }, data, "zh");
   a.deepEqual(p, q);
-  a.throws(() => migrate({ ...q, schemaVersion: 3 }, data, "en"));
+  a.throws(() => migrate({ ...q, schemaVersion: 99 }, data, "en"));
   q.personalLists.trust = ["anydesk.com"];
   const u = entry(data.sensitive[0]) + "?secret";
   a.equal(compile(data, q)(u).action, "PAUSE");
@@ -173,7 +177,11 @@ test("hot path", () => {
     run("https://news" + i + ".example.org/");
     if (i >= 200) times.push(performance.now() - start);
   }
-  if(process.env.SAFENOW_ARTIFACT_DIR)fs.writeFileSync(process.env.SAFENOW_ARTIFACT_DIR+"/timings.json",JSON.stringify(times))
+  if (process.env.SAFENOW_ARTIFACT_DIR)
+    fs.writeFileSync(
+      process.env.SAFENOW_ARTIFACT_DIR + "/timings.json",
+      JSON.stringify(times),
+    );
   const p95 = times.sort((a, b) => a - b)[949];
   console.log(os.cpus()[0].model, "p95 ms", p95);
   a.ok(p95 <= 10);
@@ -353,6 +361,10 @@ test("independent benign corpus", () => {
     urls.push("https://" + h + "/login");
   a.equal(new Set(urls).size, urls.length);
   corpus("SILENT", urls);
+  for (const rule of Object.values(packagedSets(data)).flat()) {
+    const check = new RegExp(rule.condition.regexFilter, "i");
+    a.ok(!urls.some((url) => check.test(url)));
+  }
 });
 test("directory and reviewed phrases", () => {
   const positive = [],
@@ -420,4 +432,287 @@ test("bounded static templates with ownership and negative controls", () => {
     d.structuralRules[i].host = ".*";
     a.throws(() => structural(d));
   }
+});
+
+import { countDay, plan, available } from "../src/region.js";
+import { packagedSets } from "../generator.js";
+import { verifyList, reconcileList } from "../src/threat.js";
+import { prepare } from "../maintenance/intake.js";
+import { generateKeyPairSync, sign } from "node:crypto";
+test("D13 counted local days and D14 unavailable regions", () => {
+  const when = (day) => new Date(2026, 8, day, 11);
+  let stat = countDay(undefined, false, when(1));
+  a.equal(stat, undefined);
+  for (const day of [2, 2, 2, 3, 12, 1, 11, 12])
+    stat = countDay(stat, true, when(day));
+  a.deepEqual(stat, { days: 3, lastCountedDay: "2026-09-12" });
+  a.equal(countDay(stat, false, when(13)), stat);
+  a.equal(countDay(undefined, true, when(15)).days, 1);
+  const ca = {
+    ...data,
+    brands: data.brands.filter((b) => b.region === "CA"),
+    structuralRules: data.structuralRules.filter(
+      (r) => !r.sourceId.startsWith("us-"),
+    ),
+  };
+  a.deepEqual(available(ca), ["CA"]);
+  a.deepEqual(plan(ca, { ...p, regions: ["US"] }, []), ["global_account"]);
+  a.deepEqual(available({ ...data, brands: [] }), []);
+  a.equal(defaults(data, "zh").locale, "en");
+  a.deepEqual(p.regions, ["CA", "US"]);
+  for (const [area, excluded] of [
+    ["CA", "US"],
+    ["US", "CA"],
+  ]) {
+    const check = compile(data, { ...p, regions: [area] });
+    for (const [region, domain] of [
+      ["CA", "www.td.com"],
+      ["US", "www.chase.com"],
+    ]) {
+      a.equal(
+        check("https://" + domain + ".verify.example.org/").action,
+        region === excluded ? "SILENT" : "WARN",
+      );
+    }
+    a.ok(
+      !plan(data, { ...p, regions: [area], advanced: true }, ["bank"]).some(
+        (x) => x.endsWith("bank") || x.includes(excluded),
+      ),
+    );
+  }
+  const withoutRemote = compile(data, {
+    ...p,
+    disabledScenes: ["REMOTE_SUPPORT"],
+  });
+  for (const item of data.sensitive)
+    a.equal(
+      withoutRemote(entry(item)).action,
+      item.category === "REMOTE_SUPPORT" ? "SILENT" : "PAUSE",
+    );
+});
+test("D05 D15 regional, partner, multilingual and advanced negatives", () => {
+  const set = packagedSets(data);
+  const patterns = Object.values(set)
+    .flat()
+    .map((r) => new RegExp(r.condition.regexFilter, "i"));
+  const normal = [];
+  for (const b of data.brands)
+    for (const prefix of [
+      "library",
+      "classes",
+      "nouvelles",
+      "school",
+      "noticias",
+      "合作",
+      "partner",
+      "signin.partner",
+    ]) {
+      normal.push(
+        "https://" +
+          prefix +
+          "." +
+          b.hostRules[0].host +
+          "/signin.verify-identity-726.org",
+      );
+    }
+  for (const [key, items] of Object.entries(set)) {
+    if (!key.startsWith("adv_")) continue;
+    const h = data.structuralRules.find(
+      (r) => r.ruleId === set[key.slice(4)][0].id,
+    ).host;
+    const sample = "https://" + h + ".signin.verify-account-123.org/";
+    a.ok(!filters.some((f) => f.test(sample)));
+    a.ok(new RegExp(items[0].condition.regexFilter).test(sample));
+    for (const end of [
+      "partner.ca",
+      "news.org",
+      "signin.school.edu",
+      "signin.verify-account-123.github.io",
+      "登录.example.org",
+      "signin.verify-identity-123.net.ca",
+    ])
+      normal.push("https://" + h + "." + end + "/");
+  }
+  a.ok(new Set(normal).size >= 500);
+  const failed = normal.filter((url) => patterns.some((re) => re.test(url)));
+  recordCases("NO_HARD_BLOCK", normal, failed);
+  a.deepEqual(failed, []);
+});
+test("D06 reviewed intake only", () => {
+  const source = {
+    id: "first",
+    approved: true,
+    commercial: true,
+    redistribute: true,
+    automatic: true,
+    basis: "test",
+    checkedAt: "2026-12-28",
+    withdrawal: "revoke",
+    attribution: "test",
+    termsUrl: "https://example.org/",
+    intervalHours: 24,
+  };
+  const row = {
+    host: "sample-qa-only.org",
+    source: "first",
+    reviewed: true,
+    exclusive: true,
+    strictExpiry: false,
+    reviewedAt: 10,
+    expires: 30,
+  };
+  const input = {
+    entries: [row],
+    version: 1,
+    keyId: "test",
+    sourceVersion: "one",
+    issued: 10,
+    expires: 30,
+    firstApproved: true,
+  };
+  const run = (i = {}, s = {}, old = []) =>
+    prepare({ ...source, ...s }, { ...input, ...i }, old, 20);
+  a.equal(run().count, 1);
+  a.throws(() => run({}, { redistribute: false }));
+  a.throws(() => run({ entries: [] }));
+  a.throws(() => run({ firstApproved: false }));
+  a.throws(() =>
+    run({ entries: [row, { ...row, host: "other-qa-only.org" }] }, {}, [
+      row.host,
+    ]),
+  );
+  for (const bad of [
+    { reviewed: false },
+    { exclusive: false },
+    { strictExpiry: true },
+    ...[
+      "google.com",
+      "bit.ly",
+      "github.io",
+      "tinyurl.com",
+      "td.com",
+      "co.uk",
+      "example.org/path",
+      "t.co",
+      "cdn.example.org",
+    ].map((host) => ({ host })),
+  ])
+    a.throws(() => run({ entries: [{ ...row, ...bad }] }));
+});
+test("D07–09 offline detached signatures, replay, expiry, crash recovery and withdrawal", async () => {
+  const pair = () => generateKeyPairSync("ec", { namedCurve: "prime256v1" });
+  const pub = (k) =>
+    k.publicKey.export({ type: "spki", format: "der" }).toString("base64");
+  const key = pair(),
+    second = pair();
+  const trust = {
+    keys: { one: pub(key), two: pub(second) },
+    sources: ["first"],
+  };
+  const make = (version, opts = {}, k = key) => {
+    const body = {
+      schema: 1,
+      channel: "safenow-ca",
+      version,
+      keyId: "one",
+      issued: 1,
+      expires: 100,
+      count: 1,
+      source: "first",
+      sourceVersion: "v",
+      entries: [{ host: "sample-qa-only.org", expires: 100 }],
+      revoke: false,
+      ...opts,
+    };
+    const raw = Buffer.from(JSON.stringify(body));
+    return {
+      keyId: body.keyId,
+      bytes: raw.toString("base64"),
+      signature: sign("sha256", raw, {
+        key: k.privateKey,
+        dsaEncoding: "ieee-p1363",
+      }).toString("base64"),
+    };
+  };
+  const original = make(2),
+    floor = await verifyList(original, trust, data, 10);
+  for (const invalid of [
+    make(1),
+    make(2, { issued: 2 }),
+    { ...original, signature: "" },
+    { ...original, keyId: "unknown" },
+    { ...original, bytes: original.bytes.slice(4) },
+    make(3, {}, second),
+    make(3, { expires: 5 }),
+    make(3, { channel: "other" }),
+  ])
+    await a.rejects(verifyList(invalid, trust, data, 10, floor));
+  const memory = {},
+    db = {
+      get: async () => memory,
+      set: async (x) => Object.assign(memory, x),
+      remove: async (keys) => {
+        for (const k of [keys].flat()) delete memory[k];
+      },
+    };
+  let active = rules(["personal.example"]),
+    fail = false;
+  const dnr = {
+    MAX_NUMBER_OF_DYNAMIC_RULES: 30000,
+    MAX_NUMBER_OF_REGEX_RULES: 1000,
+    getDynamicRules: async () => active,
+    updateDynamicRules: async ({ removeRuleIds, addRules }) => {
+      if (fail) throw Error();
+      active = active
+        .filter((x) => !removeRuleIds.includes(x.id))
+        .concat(addRules);
+    },
+  };
+  const run = (bundle, on = true, now = 10) =>
+    reconcileList(db, dnr, { ...trust, bundle }, data, on, now);
+  a.equal((await run(original)).status, "active");
+  a.equal(active.length, 2);
+  a.equal((await run(make(3), false, 12)).checked, 10);
+  a.equal((await run(make(3), true, 13)).checked, 13);
+  a.equal((await run(make(1))).status, "fallback");
+  a.equal((await run(make(4, { keyId: "two" }, second))).status, "active");
+  delete trust.keys.one;
+  await a.rejects(verifyList(original, trust, data, 10));
+  const withdrawal = make(
+    5,
+    { keyId: "two", entries: [], count: 0, revoke: true },
+    second,
+  );
+  fail = true;
+  a.equal((await run(withdrawal, false)).status, "failedList");
+  a.ok(memory.listPending);
+  fail = false;
+  await run(null, false);
+  a.equal(active.length, 1);
+  a.equal((await run(make(4, { keyId: "two" }, second))).count, 0);
+  const latest = make(6, { keyId: "two" }, second);
+  dnr.MAX_NUMBER_OF_REGEX_RULES = 100;
+  a.equal((await run(latest)).status, "failedList");
+  dnr.MAX_NUMBER_OF_REGEX_RULES = 1000;
+  a.equal((await run(latest)).count, 1);
+  a.equal((await run(latest, false, 101)).status, "expiredList");
+  a.equal(active.length, 1);
+  a.equal(
+    (
+      await reconcileList(
+        {
+          ...db,
+          set: async () => {
+            throw Error();
+          },
+        },
+        dnr,
+        { ...trust, bundle: latest },
+        data,
+        true,
+        20,
+      )
+    ).status,
+    "failedList",
+  );
 });

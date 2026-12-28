@@ -1,0 +1,28 @@
+name: Review risk data
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 6
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Check licensing before intake
+        run: |
+          npm ci --ignore-scripts
+          node maintenance/intake.js > eligibility.json
+          cat eligibility.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: source-review-${{ github.sha }}-${{ github.run_attempt }}
+          path: eligibility.json
+          retention-days: 7

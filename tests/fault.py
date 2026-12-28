@@ -14,7 +14,7 @@ with sync_playwright() as pw:
             if scenario == "missing group":
                 file = folder / "manifest.json"
                 manifest = json.loads(file.read_text())
-                manifest["declarative_net_request"]["rule_resources"].pop()
+                manifest["declarative_net_request"]["rule_resources"].pop(1)
                 file.write_text(json.dumps(manifest))
             for seed in ([True, False] if scenario == "worker initialization" else [False]):
                 context = pw.chromium.launch_persistent_context(
@@ -33,7 +33,7 @@ with sync_playwright() as pw:
                         worker.evaluate("chrome.storage.local.set({paused:['unknown-group']})")
                     else:
                         state = page.evaluate("chrome.runtime.sendMessage({type:'state'})")
-                        assert state["broken"] and len(state["live"]) == (2 if scenario=="missing group" else 3)
+                        assert state["broken"] and state["basic"] == (29 if scenario=="missing group" else 34)
                         expect(page.locator("h1")).to_contain_text("attention")
                         expect(page.locator(".primary")).to_have_text("See what’s wrong")
                         print("Fault message verified", scenario)

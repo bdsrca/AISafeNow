@@ -29,8 +29,8 @@ def verify(path,expected=None):
   m=json.loads(z.read('manifest.json'));manifest(m,v)
   rel=json.loads(z.read('release.json'))
   require(rel['version']==v and rel['generatedAt']==data['release']['packagedAt'] and rel['rulesPublishedAt']==data['release']['rulesPublishedAt'],'metadata')
-  require(len(data['brands'])>=25 and len({r['host'] for x in data['brands'] for r in x['hostRules']})>=60 and len(data['sensitive'])>=18 and len({x['host'] for x in data['sensitive']})>=5,'insufficient coverage')
-  allowed=set('manifest.json ui.js release.json NOTICE.txt style.css shield.svg family.png mark.svg _locales/en/messages.json _locales/zh_CN/messages.json'.split())
+  require(len(data['brands'])>=60 and len({r['host'] for x in data['brands'] for r in x['hostRules']})>=120 and len(data['sensitive'])>=32 and len({x['host'] for x in data['sensitive']})>=10,'insufficient coverage')
+  allowed=set('region-catalog.json _locales/es/messages.json _locales/fr/messages.json defaults.json manifest.json ui.js release.json NOTICE.txt style.css shield.svg family.png mark.svg _locales/en/messages.json _locales/zh_CN/messages.json'.split())
   allowed.add(m['background']['service_worker'])
   allowed.update(x+'.html' for x in 'welcome popup warning exit settings links help'.split())
   for size in (16,32,48,128):
@@ -38,12 +38,17 @@ def verify(path,expected=None):
    require(m['icons'][str(size)]==icon and Image.open(BytesIO(z.read(icon))).size==(size,size),'invalid icon')
    allowed.add(icon)
   groups=m['declarative_net_request']['rule_resources']
-  require(sorted(x['id'] for x in groups)==['account','bank','gov'],'group mismatch')
+  expected={}
+  for r in data['structuralRules']:
+   key=('global' if r['group']=='account' else 'US' if r['sourceId'].startswith('us-') else 'CA')+'_'+r['group']
+   expected.setdefault(key,set()).add(r['ruleId'])
+  for n,key in enumerate(list(expected)):expected['adv_'+key]={90001+n}
+  require(sorted(x['id'] for x in groups)==sorted(expected),'group mismatch')
   for group in groups:
    file='rules/'+group['id']+'.json'
-   require(group['enabled'] is True and group['path']==file,'disabled group')
+   require(group['enabled']==(not group['id'].startswith('adv_')) and group['path']==file,'disabled group')
    rows=json.loads(z.read(file));allowed.add(file)
-   require(rows and {r['id'] for r in rows}=={r['ruleId'] for r in data['structuralRules'] if r['group']==group['id']},'rule coverage')
+   require(rows and {r['id'] for r in rows}==expected[group['id']],'rule coverage')
    for r in rows:
     cond=r['condition']
     require(r['action']=={'type':'block'} and cond['resourceTypes']==['main_frame'] and cond['regexFilter'].startswith('^https?://'),'unsafe rule')
@@ -60,6 +65,9 @@ def verify(path,expected=None):
 def gallery(out):
  names=[l+'-'+s for l in ('en','zh') for s in 'welcome popup help warning remote device settings exit links popup-320 popup-390'.split()]
  names+=['large-welcome','large-remote','large-warning','large-device','empty','fault','contact-hidden','large-en-help','large-zh-help']
+ names+=['default-menu','paused-days','zh-large-groups']
+ names += [l+'-'+x for l in ['en','zh','fr','es'] for x in ['menu-home','menu-advanced','menu-family','narrow','large-menu']]
+ names += [l+'-'+x for l in ['fr','es'] for x in ['welcome','popup','links','exit','help','warning','remote','device']]
  for name in names:
   for ending in ('-first.png','.png'):
    require((out/(name+ending)).is_file(),'missing screenshot '+name+ending)

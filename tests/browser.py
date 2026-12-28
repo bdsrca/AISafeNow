@@ -75,16 +75,25 @@ def btn(p,label):return p.get_by_role('button',name=label,exact=True)
 
 def confirm(p):
  p.locator('dialog').get_by_role('button',name='Confirm',exact=True).click()
-def expand(p,i):
- row=p.locator('details').nth(i)
- if not row.evaluate('d=>d.open'):row.locator('summary').first.click()
+def home(p):
+ p.goto(base+"settings.html");p.locator(".access").wait_for()
+def menu(p,id):
+ home(p)
+ if id in ("block","family","trust"):p.locator('[data-route=advanced]').click()
+ if id=="clear":p.locator('[data-route=about]').click()
+ p.locator('[data-route="'+id+'"]').click()
+ expect(p.locator('.detail')).to_have_attribute("data-view",id)
+def localeTo(p,code):
+ settings=p.url.startswith(base+"settings")
+ if settings:menu(p,"about")
+ p.locator("select.language").select_option(code)
+ expect(p.locator("html")).to_have_attribute("lang","zh-CN" if code=="zh" else code)
+ if settings:home(p)
 def add(p,k,values):
  p.bring_to_front()
- if k<5:expand(p,1)
- k+=1
- row=p.locator('details').nth(k)
- if not row.evaluate('d=>d.open'):row.locator('summary').click()
- for i,v in enumerate(values):row.locator('input').nth(i).fill(v)
+ menu(p,{3:'block',4:'trust',5:'family'}[k])
+ row=p.locator('.detail')
+ for i,v in enumerate(values):row.locator('.box input').nth(i).fill(v)
  row.locator('.box button').click();confirm(p)
  expect(p.get_by_text('Saved on this device',exact=True)).to_be_visible()
  p.wait_for_timeout(120)
@@ -106,12 +115,12 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  shot(p,'en-welcome')
  btn(p,'Larger text').click();btn(p,'Standard text').wait_for();shot(p,'large-welcome')
  btn(p,'Standard text').click();btn(p,'Larger text').wait_for()
- btn(p,'简体中文').click();btn(p,'English').wait_for();shot(p,'zh-welcome');btn(p,'English').click();btn(p,'简体中文').wait_for()
+ localeTo(p,'zh');shot(p,'zh-welcome');localeTo(p,'en')
  p.close()
- p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status')).to_contain_text('Built-in rules on · 8');shot(p,'en-basic')
+ p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status')).to_contain_text('Built-in rules on · 34');shot(p,'en-basic')
  p.goto(base+'settings.html');p.on('dialog',lambda d:d.accept())
  assert p.evaluate("chrome.runtime.sendMessage({type:'continue',url:'https://example.org/'})") is None
- p.locator('.primary').first.click();prompt(p,False);assert not allow()
+ p.locator('.access').click();prompt(p,False);assert not allow()
  add(p,4,['demo.example'])
  add(p,3,['demo.example'])
  assert len(w.evaluate('chrome.declarativeNetRequest.getDynamicRules()'))==1
@@ -123,37 +132,38 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  except Error as e:assert 'ERR_BLOCKED_BY_CLIENT' in str(e),str(e)
  q.wait_for_timeout(400)
  assert not hits
- assert sorted(w.evaluate('chrome.declarativeNetRequest.getEnabledRulesets()'))==['account','bank','gov']
+ assert sorted(w.evaluate('chrome.declarativeNetRequest.getEnabledRulesets()'))==['CA_bank','CA_delivery','CA_gov','US_bank','US_delivery','US_gov','global_account']
  for row in json.load(open('src/data.json'))['structuralRules']:
-  group=row['group']
+  group=('global' if row['group']=='account' else 'US' if row['sourceId'].startswith('us-') else 'CA')+'_'+row['group']
   rule=next(x for x in json.load(open(d+'/rules/'+group+'.json')) if x['id']==row['ruleId'])
   assert w.evaluate('regex=>chrome.declarativeNetRequest.isRegexSupported({regex})',rule['condition']['regexFilter'])['isSupported']
   match=w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})',local(row['host']+'.verify.secure-726.org'))
   assert match['matchedRules']==[dict(ruleId=row['ruleId'],rulesetId=group)]
- print('All 8 production rules supported and matched in Chrome')
- for h in ['easyweb.td.com','www.canada.ca' ,'accounts.google.com']:
+ print('All 34 production rules supported and matched in Chrome')
+ hosts=[r['host'] for r in json.load(open('src/data.json'))['structuralRules']]
+ for h in hosts:
   u=local(h+'.verify.secure-726.org')
   try:q.goto(u);raise AssertionError('missing structural block')
   except Error as e:assert 'ERR_BLOCKED_BY_CLIENT' in str(e),str(e)
   q.wait_for_timeout(220)
  assert not hits
- print('three structural blocks, server requests',len(hits))
- for h in ['easyweb.td.com','easyweb.td.com.verify.company.org','other.easyweb.td.com.verify.secure-726.org']:
+ print('34 structural blocks, server requests',len(hits))
+ for h in [x+'.verify.company.org' for x in hosts]+['easyweb.td.com','other.easyweb.td.com.verify.secure-726.org']:
   q.goto(local(h)+'/easyweb.td.com.verify.secure-726.org')
- assert len([x for x in hits if '/local/' in x])==3
- expand(p,1);p.locator('.group').first.click();confirm(p)
- expect(p.locator('.group').first).to_have_text('Turn back on')
+ assert len([x for x in hits if '/local/' in x])==len(hosts)+2
+ menu(p,'groups');p.locator('.group').first.click();confirm(p)
+ expect(p.locator('.group').first).to_have_attribute('aria-checked','false')
  q.goto(local('easyweb.td.com.verify.secure-726.org')+'/paused')
  assert len(w.evaluate('chrome.declarativeNetRequest.getDynamicRules()'))==1
  p.locator('.group').first.click()
- expect(p.locator('.group').first).to_have_text('Pause')
+ expect(p.locator('.group').first).to_have_attribute('aria-checked','true')
  print('structural controls and neighbors passed')
  for h in ['sub.demo.example','notdemo.example']:q.goto(local(h))
  assert len([v for v in hits if v.endswith('/local')])==2
- p.bring_to_front();expand(p,1);expand(p,4);btn(p,'Remove').click();confirm(p);p.wait_for_timeout(250)
+ p.bring_to_front();menu(p,'block');btn(p,'Remove').click();confirm(p);p.wait_for_timeout(250)
  q.goto(local('demo.example'));assert any(h.startswith('demo.example:') for h in hits)
  print('restart, DNR and exact hosts passed')
- p.bring_to_front();p.locator('.primary').first.click();prompt(p,True);assert allow()
+ p.bring_to_front();home(p);p.locator('.access').click();prompt(p,True);assert allow()
  print('granted',w.evaluate('chrome.permissions.getAll()'))
  add(p,4,['anydesk.com'])
  # Stop the real service worker and let the navigation wake it.
@@ -204,15 +214,26 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  expect(q.locator('h1')).to_contain_text('signing in');shot(q,'en-device')
  for locale in ['en','zh']:
   if locale=='zh':
-   btn(p,'简体中文').click();btn(p,'English').wait_for()
+   localeTo(p,'zh')
    pause(q,remote);shot(q,'zh-remote');pause(q,bait);shot(q,'zh-warning')
    pause(q,device);shot(q,'zh-device')
   q.goto(base+'help.html');q.locator('summary').first.click();shot(q,locale+'-help')
   q.set_viewport_size(dict(width=360,height=600));q.goto(base+'popup.html')
   expect(q.locator('h1')).to_contain_text('已开启' if locale=='zh' else 'are on')
   shot(q,locale+'-popup');q.set_viewport_size(dict(width=1280,height=720))
- btn(p,'English').click();btn(p,'简体中文').wait_for()
  if FULL:
+  for loc in ('fr','es'):
+   localeTo(p,loc)
+   for target,label in [(remote,'remote'),(bait,'warning'),(device,'device')]:
+    pause(q,target);shot(q,loc+'-'+label)
+ localeTo(p,'en')
+ if FULL:
+  p.locator('.remoteSwitch').click();confirm(p)
+  expect(p.locator('.remoteSwitch')).to_have_attribute('aria-checked','false')
+  q.goto(remote);q.wait_for_timeout(400);assert q.url==remote
+  pause(q,device)
+  p.locator('.remoteSwitch').click()
+  expect(p.locator('.remoteSwitch')).to_have_attribute('aria-checked','true')
   tabs=[c.new_page() for _ in range(5)]
   sessions=[c.new_cdp_session(tab) for tab in tabs]
   start=time.perf_counter()
@@ -237,7 +258,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert '555-0100' not in str(w.evaluate('chrome.storage.session.get(null)'))
  btn(q,'Alex · Show phone number').click();expect(q.locator('.number')).to_contain_text('555-0100')
  q.reload();q.locator('summary').first.click();shot(q,'large-en-help')
- btn(p,'简体中文').click();btn(p,'English').wait_for()
+ localeTo(p,'zh')
  q.reload();q.locator('summary').first.click();shot(q,'large-zh-help')
  c.set_offline(False)
  pause(q,device);shot(q,"large-device")
@@ -259,15 +280,15 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  closing=c.new_page();goto(closing,remote);closing.close()
  p.wait_for_timeout(250)
  assert len(w.evaluate('chrome.storage.session.get(null)'))<=1
- btn(p,'English').click();btn(p,'简体中文').wait_for()
+ localeTo(p,'en')
  p.bring_to_front()
- btn(p,'Turn off reminders and remove access').click();confirm(p)
- btn(p,'Turn on reminders').wait_for()
+ p.locator('.access').click();confirm(p)
+ expect(p.locator('.access')).to_have_attribute('aria-checked','false')
  p.wait_for_function("async()=>!(await chrome.permissions.contains({permissions:['webNavigation']})) && !Object.keys(await chrome.storage.session.get(null)).length",timeout=5000)
  assert not allow() and not w.evaluate('chrome.storage.session.get(null)')
  q.goto(remote);q.wait_for_timeout(300);assert q.url==remote
  add(p,3,['demo.example'])
- p.bring_to_front();p.locator('.primary').first.click()
+ p.bring_to_front();home(p);p.locator('.access').click()
  if not allow():prompt(p,True)
  assert allow()
  if FULL:
@@ -279,16 +300,19 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   goto(q,remote);p.wait_for_timeout(500)
   assert not allow() and q.url==remote and not w.evaluate('chrome.storage.session.get(null)')
   print('revoked during navigation')
-  p.bring_to_front();p.reload();p.locator('.primary').first.click()
+  p.bring_to_front();p.reload();p.locator('.access').click()
   if not allow():prompt(p,True)
   assert allow()
- p.locator('summary').nth(7).click();btn(p,'Clear my settings').click();confirm(p);confirm(p);p.wait_for_timeout(400)
+ menu(p,'clear');p.locator('.danger').click();confirm(p);confirm(p);p.wait_for_timeout(400)
  assert not allow()
- assert w.evaluate('chrome.storage.local.get(null)')=={'installed':True}
+ assert set(w.evaluate('chrome.storage.local.get(null)'))<= {'installed','protection'}
  assert not w.evaluate('chrome.declarativeNetRequest.getDynamicRules()')
  q.goto(base+'popup.html')
- for group in ['bank','gov','account']:
-  assert p.evaluate("id=>chrome.runtime.sendMessage({type:'group',pause:true,id})",group)
+ menu(p,'groups')
+ p.locator('.group').first.wait_for()
+ for item in p.locator('.group').all():
+  item.click();confirm(p);expect(item).to_have_attribute('aria-checked','false')
+ home(p);shot(p,"paused-days")
  q.reload();expect(q.locator('h1')).to_contain_text('No automatic');shot(q,'empty')
  await_failure=p.evaluate("chrome.storage.local.set({prefs:{schemaVersion:999}})")
  q.reload();expect(q.locator('h1')).to_contain_text('attention');shot(q,'fault')

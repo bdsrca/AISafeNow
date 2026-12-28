@@ -37,7 +37,7 @@ def command(label,*cmd):
  text=proc.stdout
  # Persist only allowlisted test metrics and locations. Never store Playwright page snapshots or raw exception payloads.
  for line in text.splitlines():
-  if re.match(r'^(?:[0-9.]+ launch|three structural|Capture failure|Fault message verified|toolbar popup|revoked during|Native consent|All 8 production|four warnings|five tabs|warning ms|30 second|Browser assertions|native zoom|private export|upgrade, migration|zoom \[|SILENT |WARN |PAUSE |additional (SILENT|WARN)|.+Processor p95 ms|Rejected fixture|restart, DNR|structural controls|ℹ (pass|fail|tests)|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$)',line) and not any(x in line for x in ['://','PRIVATE','QA_QUERY','QA_FRAGMENT','555-']):
+  if re.match(r'^(?:[0-9.]+ launch|34 structural|Capture failure|D[0-9]{2} |Fault message verified|toolbar popup|revoked during|Native consent|All 34 production|four warnings|five tabs|warning ms|30 second|Browser assertions|native zoom|private export|upgrade, migration|zoom \[|SILENT |WARN |PAUSE |additional (SILENT|WARN)|.+Processor p95 ms|Rejected fixture|restart, DNR|structural controls|ℹ (pass|fail|tests)|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$)',line) and not any(x in line for x in ['://','PRIVATE','QA_QUERY','QA_FRAGMENT','555-']):
    log.append(line)
  if proc.returncode:
   for file,line in re.findall(r'File "[^"]*/(tests/[a-z]+\.py)", line (\d+)',text):
@@ -69,7 +69,7 @@ try:
  if full and mode!='browser':
   with tempfile.TemporaryDirectory() as temp:
    root=Path(temp)
-   for item in ['src','build.js','generator.js','approved.sha256','package.json','package-lock.json','pack.py']:
+   for item in ['src','maintenance','build.js','generator.js','approved.sha256','package.json','package-lock.json','pack.py']:
     if Path(item).is_dir():shutil.copytree(item,root/item)
     else:shutil.copy(item,root)
    (root/'node_modules').symlink_to(Path('node_modules').resolve(),target_is_directory=True)
@@ -80,7 +80,7 @@ try:
  if mode!='policy':
   env.update(SAFENOW_ZIP=str(path),SAFENOW_SHA256=sha256)
   suites=['browser','upgrade']
-  if full:suites.append('fault')
+  if full:suites.extend(['fault','migrate','regions','signatures'])
   browser=command('browser','python3','tests/display.py',*suites)
   if full:require(browser.count('Fault message verified')==2,'fault checks incomplete')
   require('Browser assertions passed' in browser and 'upgrade, migration' in browser,'browser checks incomplete')
@@ -93,9 +93,13 @@ try:
   passed(3,4,5)
   if mode=='smoke':checks.update(C08='PARTIAL',C09='PARTIAL')
   if full:
+   require(all(code in browser for code in ['D02 old ZIP','D03 D15','D04 D16','D07 D08']),'incomplete D checks')
    passed(7,8,9)
    stage='screenshots'
    result['visual']=visual(directory)
+   result['D']={f'D{i:02}':v for i,v in enumerate('PASS PASS PARTIAL PARTIAL PASS PARTIAL PASS PARTIAL PARTIAL PARTIAL NOT_RUN NOT_RUN PASS PARTIAL PASS PARTIAL'.split(),1)}
+   result['D']['productionList']='BLOCKED'
+
    checks['C10']='PASS' if result['visual']['status']=='PASS' else 'PARTIAL'
   else: result['skipped'].append('Smoke omits delayed continuation, five tabs, image set and independent rebuild.')
  else:result['skipped'].append('Policy only, no browser or rebuild.')

@@ -38,22 +38,22 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  c,w=launch()
  w=c.service_workers[-1];check_worker(w);assert w.url.startswith(prefix)
  assert not any(p.url.endswith('welcome.html') for p in c.pages)
- p=c.new_page();p.goto(prefix+'settings.html');p.locator('.status').wait_for();print(p.locator('.status').inner_text());p.wait_for_timeout(600);w=c.service_workers[-1]
+ p=c.new_page();p.goto(prefix+'settings.html');p.locator('.summary').wait_for();print(p.locator('.summary').inner_text());p.wait_for_timeout(600);w=c.service_workers[-1]
  migrated=w.evaluate("chrome.storage.local.get('prefs')")['prefs']
  print("check",w.evaluate("chrome.runtime.getManifest().version"),migrated.get("schemaVersion"),migrated.get("disabledBrandIds"),w.evaluate("chrome.declarativeNetRequest.getEnabledRulesets()"))
- assert migrated['schemaVersion']==2 and migrated['disabledBrandIds']==['td']
- for k in ['largeText','contacts','personalLists','locale']:assert migrated[k]==prefs[k]
+ assert migrated['schemaVersion']==3 and migrated['disabledBrandIds']==['td']
+ for k in ['largeText','contacts','personalLists']:assert migrated[k]==prefs[k]
  assert len(w.evaluate("chrome.declarativeNetRequest.getDynamicRules()"))==1
- assert len(w.evaluate("chrome.declarativeNetRequest.getEnabledRulesets()"))==3
+ assert len(w.evaluate("chrome.declarativeNetRequest.getEnabledRulesets()"))==7
  for row in json.load(open('src/data.json'))['structuralRules']:
   hits=w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})','https://'+row['host']+'.verify.secure-726.org/')
   assert hits['matchedRules'][0]['ruleId']==row['ruleId']
- print('upgrade, migration, personal block, 8 match checks passed')
+ print('upgrade, migration, personal block, 34 match checks passed')
  p=c.new_page();p.goto(prefix+'settings.html')
- p.locator('summary').nth(7).click()
+ p.locator('[data-route=about]').click()
  with p.expect_download() as download:p.get_by_text("Save a settings file",exact=True).click()
  f=download.value.path();export=json.loads(f.read_text())
- assert set(export)==set(migrated)-{'contacts'}
+ assert 'contacts' not in export and export['schemaVersion']==3 and export['locale']=='en'
  p.locator('input[type=file]').set_input_files(f)
  expect(p.locator('dialog')).to_contain_text('private.example')
  assert not p.locator('dialog input').is_checked()
@@ -68,11 +68,11 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  p.get_by_text('Larger text',exact=True).wait_for()
  for locale in ['en','zh']:
   if locale=='zh':
-   p.goto(prefix+'settings.html');p.get_by_text('简体中文',exact=True).click()
-   p.get_by_text('English',exact=True).wait_for()
+   p.goto(prefix+'settings.html');p.locator('[data-route=about]').click();p.locator('select.language').select_option('zh')
+   expect(p.locator('html')).to_have_attribute('lang','zh-CN')
   for screen in ['settings','links','exit','popup']:
    p.goto(prefix+screen+'.html');p.locator('h1').wait_for()
-   if screen=='settings':p.locator('summary').nth(1).click()
+   if screen=='settings':p.locator('[data-route=groups]').click();p.locator('.group').first.wait_for()
    if screen=='popup':p.set_viewport_size(dict(width=360,height=600))
    else:p.set_viewport_size(dict(width=1366,height=768))
    assert p.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth")

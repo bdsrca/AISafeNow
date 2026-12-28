@@ -32,7 +32,7 @@ def picture(p,name):
  p.evaluate('document.fonts.ready')
  try:
   assert p.evaluate("""()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth &&
-   [...document.querySelectorAll('button,a,summary,input')].every(x=>{
+   [...document.querySelectorAll('button,a,summary,input,select')].every(x=>{
     const b=x.getBoundingClientRect()
     return !b.width || (b.width>=48 && b.height>=48 && b.left>=-1 && b.right<=innerWidth+1)
    })"""),name
