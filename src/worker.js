@@ -241,7 +241,8 @@ runtime.onInstalled.addListener((info) => {
     });
 });
 const ready = serial(async () => {
-  await local.setAccessLevel({ accessLevel: "TRUSTED_CONTEXTS" });
+  // Older Chrome only exposes this method on session. We ship no content scripts.
+  await local.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" });
   await reconcileGroups(await pausedIds());
   const p = await loadPreferences(local, data, chrome.i18n.getUILanguage());
   decide = compile(data, p);
