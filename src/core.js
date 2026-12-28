@@ -55,10 +55,10 @@ export function rules(list) {
 }
 export function defaults(data, lang) {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,catalogVersion:data.version,allOff:false,
     locale: lang.startsWith("zh") ? "zh" : "en",
     largeText: false,
-    enabledBrands: data.brands.map((b) => b.id),
+    disabledBrandIds: [],
     personalLists: { block: [], trust: [], watch: [] },
     contacts: [],
   };
@@ -74,13 +74,13 @@ export function validate(p, data) {
   if (
     !keys(
       p,
-      "contacts,enabledBrands,largeText,locale,personalLists,schemaVersion",
+      "allOff,catalogVersion,contacts,disabledBrandIds,largeText,locale,personalLists,schemaVersion",
     ) ||
-    p.schemaVersion !== 1 ||
+    p.schemaVersion !== 2 || p.catalogVersion!==data.version || typeof p.allOff!=="boolean" ||
     !["en", "zh"].includes(p.locale) ||
     typeof p.largeText !== "boolean" ||
-    !list(p.enabledBrands, data.brands.length) ||
-    !p.enabledBrands.every((id) => data.brands.some((b) => b.id === id)) ||
+    !list(p.disabledBrandIds, data.brands.length) ||
+    !p.disabledBrandIds.every((id) => data.brands.some((b) => b.id === id)) ||
     !keys(l, "block,trust,watch") ||
     ![l.block, l.trust].every((a) => list(a, 100) && a.every(valid)) ||
     !list(l.watch, 100) ||
@@ -101,29 +101,61 @@ export function validate(p, data) {
     throw Error();
   return p;
 }
-export function migrate(p, data, lang) {
-  if (p === undefined) return defaults(data, lang);
-  return validate(
-    p.schemaVersion === 0
-      ? { ...defaults(data, lang), ...p, schemaVersion: 1 }
-      : p,
-    data,
-  );
+
+const original="td rbc bmo cibc scotiabank cra ircc canadapost microsoft google".split(" ")
+export function migrate(p,data,lang){
+ const fresh=defaults(data,lang)
+ if(p===undefined)return fresh
+ const ids=data.brands.map(b=>b.id)
+ let old,allOff,rest
+ if([0,1].includes(p.schemaVersion)){
+ const {enabledBrands=original,...legacy}=p
+ if(!Array.isArray(enabledBrands)||!enabledBrands.every(x=>typeof x==="string"))throw Error()
+ old=original.filter(id=>!enabledBrands.includes(id))
+ allOff=enabledBrands.length===0
+ rest={...fresh,...legacy}
+ }else if(p.schemaVersion===2){
+ old=p.disabledBrandIds;allOff=p.allOff;rest=p
+ if(!Array.isArray(old)||!old.every(x=>typeof x==="string"))throw Error()
+ }else throw Error()
+ // A merged brand stays off only if every predecessor was off.
+ const disabledBrandIds=ids.filter(id=>{
+ const previous=data.predecessors?.[id]||[id]
+ return allOff||previous.every(x=>old.includes(x))
+ })
+ return validate({...rest,schemaVersion:2,catalogVersion:data.version,disabledBrandIds,allOff},data)
+}
+export async function loadPreferences(store,data,lang){
+ const {prefs}=await store.get("prefs")
+ const next=migrate(prefs,data,lang)
+ if(prefs!==undefined&&JSON.stringify(prefs)!==JSON.stringify(next))await store.set({prefs:next})
+ return next
+}
+// Match only reviewed labels via Chrome's IDNA encoder. No arbitrary Unicode display.
+function tokensOf(h){return h.split(".").flatMap(x=>x.startsWith("xn--")?[x]:x.split("-"))}
+function label(s){return new URL("https://"+s+".invalid").hostname.split(".")[0]}
+const lures=new Set("login verify secure signin password connexion verification vérification valider 登录 登入 验证 驗證 登錄".split(" ").map(label))
+function aliases(names){
+ return names.flatMap(n=>{
+ const parts=n.toLowerCase().split(/[ .'-]+/).filter(Boolean)
+ if(!parts.length)return []
+ return [parts.map(label).join(" "),label(parts.join(""))]
+ })
 }
 export const entry = (e) => "https://" + e.host + e.pathRule;
 export function compile(data, p) {
   const brands = data.brands
-    .filter((b) => p.enabledBrands.includes(b.id))
+    .filter((b) => !p.disabledBrandIds.includes(b.id))
     .map((b) => ({
       id: b.id,
       hosts: b.hostRules.map((r) => r.host),
-      words: b.names.map((n) => n.toLowerCase().replaceAll(" ", "")),
+      words: aliases(b.aliases||b.names),
     }));
   for (const b of p.personalLists.watch)
     brands.push({
       id: "user:" + b.host,
       hosts: [b.host],
-      words: [b.name.toLowerCase().replaceAll(" ", "")],
+      words: aliases([b.name]),
     });
   const blocked = new Set(p.personalLists.block),
     trusted = new Set(p.personalLists.trust);
@@ -150,17 +182,18 @@ export function compile(data, p) {
     if (e) return { action: "PAUSE", reason: e.category, id: e.id, host: h };
     const s = suffix(h);
     if (trusted.has(h) || !(s.isIcann || s.isPrivate)) return silent;
-    const tokens = h.split(/[.-]/),
-      lure = tokens.some((w) =>
-        /^(login|verify|secure|signin|password|登录|验证)$/.test(w),
-      );
+    const tokens=tokensOf(h)
+ const lure=tokens.some(x=>lures.has(x))
+ const phrase=" "+tokens.join(" ")+" "
+ if(data.government&&brands.some(b=>data.government.members.includes(b.id))&&data.government.hosts.some(d=>h.startsWith(d+".")&&s.domain!==suffix(d).domain))
+ return {action:"WARN",reason:"DECEPTIVE_HOST",host:h,id:"government"}
     let weak = false;
     for (const b of brands) {
       if (b.hosts.includes(h)) continue;
       const bait = b.hosts.some(
         (d) => h.startsWith(d + ".") && s.domain !== suffix(d).domain,
       );
-      const match = b.words.some((w) => tokens.includes(w));
+      const match = b.words.some((w) => phrase.includes(" "+w+" "));
       if (
         bait ||
         (match && lure && !b.hosts.some((d) => s.domain === suffix(d).domain))

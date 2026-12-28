@@ -1,3 +1,4 @@
+import original from "./catalog100.json" with {type:"json"};
 import { test } from "node:test";
 import a from "node:assert/strict";
 import {
@@ -17,7 +18,7 @@ const p = defaults(data, "en"),
   decide = compile(data, p);
 test("normal / deceptive / context", () => {
   const groups = { SILENT: [], WARN: [], PAUSE: [] };
-  for (const b of data.brands) {
+  for (const b of original.brands) {
     const n = b.id,
       d = b.hostRules[1].host;
     groups.SILENT.push(
@@ -43,7 +44,7 @@ test("normal / deceptive / context", () => {
       ].map((h) => "https://" + h),
     );
   }
-  for (const e of data.sensitive) {
+  for (const e of original.sensitive) {
     groups.PAUSE.push(
       entry(e),
       entry(e) + "?code=SECRET",
@@ -90,7 +91,7 @@ test("normalization and scope", () => {
 test("migration, priority and privacy", () => {
   const q = migrate({ ...p, schemaVersion: 0 }, data, "zh");
   a.deepEqual(p, q);
-  a.throws(() => migrate({ ...q, schemaVersion: 2 }, data, "en"));
+  a.throws(() => migrate({ ...q, schemaVersion: 3 }, data, "en"));
   q.personalLists.trust = ["anydesk.com"];
   const u = entry(data.sensitive[0]) + "?secret";
   a.equal(compile(data, q)(u).action, "PAUSE");
@@ -180,3 +181,23 @@ test("personal settings and duplicate handling", () => {
   );
   a.throws(() => validate(q, data));
 });
+test("migration and failed writes",async()=>{
+ const {loadPreferences}=await import("../src/core.js")
+ const ids=original.brands.map(b=>b.id)
+ const before={schemaVersion:1,enabledBrands:ids,locale:"zh",largeText:true,contacts:[{name:"A",phone:"5550100"}],personalLists:{watch:[],block:["demo.example"],trust:[]}}
+ const next={...data,version:"next",brands:[...original.brands.slice(1),{id:"newbank",names:["NewBank"],hostRules:[{host:"newbank.ca"}]}]}
+ for(const enabledBrands of [ids,ids.slice(2),[],[...ids,"removed"]]){
+ const migrated=migrate({...before,enabledBrands},next,"en")
+ a.deepEqual(migrated,migrate(migrated,next,"en"))
+ a.equal(migrated.disabledBrandIds.includes("newbank"),!enabledBrands.length)
+ a.equal(migrated.disabledBrandIds.includes("rbc"),!enabledBrands.includes("rbc"))
+ a.equal(migrated.largeText,true);a.equal(migrated.locale,"zh")
+ a.deepEqual(migrated.contacts,before.contacts);a.deepEqual(migrated.personalLists,before.personalLists)
+ a.equal(compile(next,migrated)("https://newbank-login.example.org").action,enabledBrands.length?"WARN":"SILENT")
+ }
+ const merged=migrate({...before,enabledBrands:ids.slice(2)},{...next,predecessors:{newbank:["td","rbc"]}},"en")
+ a.ok(merged.disabledBrandIds.includes("newbank"))
+ const storage={get:async()=>({prefs:before}),set:async()=>{throw Error("disk")}}
+ await a.rejects(loadPreferences(storage,next,"en"),/disk/)
+ a.equal(before.schemaVersion,1)
+})
