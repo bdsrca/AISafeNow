@@ -48,13 +48,14 @@ function link(label, url, parent = main) {
   a.href = url;
   a.target = "_blank";
   a.rel = "noopener noreferrer";
+  return a;
 }
 function nav(...names) {
   const n = el("nav");
   for (const name of names) link(t[name], name + ".html", n);
 }
-function section(key, open = false) {
-  const d = el("details");
+function section(key, open = false, parent = main) {
+  const d = el("details", "", parent);
   d.open = open;
   el("summary", t[key], d);
   return d;
@@ -87,34 +88,123 @@ function controls(header) {
   );
   b.lang = p.locale === "en" ? "zh-CN" : "en";
 }
+
+let finished = false;
+function ask(message, extra = null) {
+  return new Promise((resolve) => {
+    const dialog = el("dialog");
+    dialog.setAttribute("aria-labelledby", "question");
+    el("p", message, dialog).id = "question";
+    if (extra) extra(dialog);
+    button(t.cancel, () => dialog.close(), dialog);
+    button(t.yesSave, () => dialog.close("yes"), dialog);
+    dialog.onclose = () => {
+      dialog.remove();
+      resolve(dialog.returnValue === "yes");
+    };
+    dialog.showModal();
+  });
+}
+const groups = [...new Set(data.structuralRules.map((x) => x.group))];
 function state(s, parent) {
-  para(s.on ? t.on : t.off, parent);
-  para(
-    (data.threats.length
-      ? data.sources[0].checkedAt + " · " + data.threats.length
-      : t.none) +
-      " · " +
-      t.count +
-      " " +
-      s.count,
-    parent,
-  );
-  if (!s.on && !s.count && !data.threats.length) el("strong", t.empty, parent);
-  if (s.broken || invalid) para(t.error, parent);
+  const box = el("div", "", parent, "status");
+  const count =
+    data.structuralRules.filter((x) => s.live.includes(x.group)).length +
+    (s.live.includes("curated") ? data.threats.length : 0);
+  if (s.broken || invalid) {
+    el("strong", t.fault, box, "error");
+    if (page === "settings") para(t.error, box);
+  }
+  el("strong", t.base + " · " + count, box);
+  el("span", t.count + " · " + s.count, box);
+  if (!s.on || (!s.broken && !invalid)) el("span", s.on ? t.on : t.off, box);
+  for (const id of groups)
+    if (!s.live.includes(id))
+      el("strong", t[id] + " · " + t.paused, box, "error");
+  if (!count && !s.count) para(t.empty, box);
 }
 function permission(parent, on) {
   para(t.privacy, parent);
   button(
     on ? t.disable : t.enable,
     async () => {
-      if (on) await chrome.permissions.remove(access);
-      else await chrome.permissions.request(access);
-      if (page === "welcome") location.replace("popup.html");
-      else await render();
+      if (on) {
+        if (!(await ask(t.disable + "?"))) return;
+        await chrome.permissions.remove(access);
+      } else await chrome.permissions.request(access);
+      finished = true;
+      await render();
     },
     parent,
     "primary",
   );
+}
+function transfer(parent) {
+  el("h2", t.transfer, parent);
+  para(t.transferInfo, parent);
+  button(
+    t.exportFile,
+    () => {
+      const prefs = structuredClone(p);
+      delete prefs.contacts;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(prefs)], { type: "application/json" }),
+      );
+      a.download = "SafeNOW-settings.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    },
+    parent,
+  );
+  const file = el("input", "", parent);
+  file.type = "file";
+  file.accept = ".json";
+  file.hidden = true;
+  button(t.importFile, () => file.click(), parent);
+  file.onchange = async () => {
+    try {
+      const f = file.files[0];
+      if (!f || f.size > 250000) throw Error();
+      const raw = JSON.parse(await f.text());
+      if (
+        raw.schemaVersion !== 2 ||
+        "contacts" in raw ||
+        !Array.isArray(raw.disabledBrandIds) ||
+        raw.disabledBrandIds.length > 1000
+      )
+        throw Error();
+      const next = migrate({ ...raw, contacts: p.contacts }, data, lang);
+      const lists = next.personalLists;
+      const selected = new Set();
+      const ok = await ask(t.importInfo, (d) => {
+        para(next.locale + " · " + (next.largeText ? t.large : t.small), d);
+        para(t.offNames + " · " + next.disabledBrandIds.join(", "), d);
+        for (const key of ["watch", "block", "trust"]) {
+          el("strong", t[key] + " · " + lists[key].length, d);
+          for (const item of lists[key]) {
+            if (key !== "trust")
+              para(item.host ? item.name + " · " + item.host : item, d);
+            else {
+              const l = el("label", item, d),
+                c = el("input", "", l);
+              c.type = "checkbox";
+              c.onchange = () =>
+                c.checked ? selected.add(item) : selected.delete(item);
+            }
+          }
+        }
+      });
+      if (ok) {
+        lists.trust = [...selected];
+        await change((n) => Object.assign(n, next));
+      }
+    } catch {
+      fail();
+    } finally {
+      file.value = "";
+    }
+  };
 }
 function family(parent = main, edit = false) {
   if (!p.contacts.length && !edit) {
@@ -137,7 +227,14 @@ function family(parent = main, edit = false) {
   if (edit) add("family", parent);
 }
 function remove(row, fn) {
-  button(t.remove, () => change(fn, true), row);
+  button(
+    t.remove,
+    async () => {
+      if (await ask(t.removeInfo + " " + row.firstChild.textContent))
+        return change(fn, true);
+    },
+    row,
+  );
 }
 function add(key, parent) {
   const family = key === "family";
@@ -160,7 +257,7 @@ function add(key, parent) {
   const input = field(family ? "phone" : "host");
   button(
     t.add,
-    () => {
+    async () => {
       const h = family ? input.value.trim() : host(input.value.trim());
       const item = name
         ? { name: name.value.trim(), [family ? "phone" : "host"]: h }
@@ -180,7 +277,7 @@ function add(key, parent) {
       fn(next);
       validate(next, data);
       if (
-        confirm(
+        await ask(
           [
             merge ? t.merge : t.confirm,
             t[key],
@@ -200,28 +297,65 @@ function settings(s) {
   const general = section("general", true);
   state(s, general);
   permission(general, s.on);
-  const brands = section("brands");
+  para(t.free, general);
+  para(t.default, general);
+  para(t.late, general);
+  const protection = section("protection");
+  el("h2", t.groups, protection);
+  for (const id of groups) {
+    const live = s.live.includes(id);
+    const row = el("div", "", protection, "row");
+    el(
+      "strong",
+      t[id] +
+        " · " +
+        (live
+          ? data.structuralRules.filter((x) => x.group === id).length
+          : t.paused),
+      row,
+    );
+    button(
+      live ? t.pauseGroup : t.resume,
+      async () => {
+        if (live && !(await ask(t[id] + " · " + t.pauseInfo))) return;
+        await send("group", { id, pause: live });
+        notice = "saved";
+        await render();
+      },
+      row,
+      "group",
+    );
+  }
+  const brands = section("brands", false, protection);
   para(t.scope, brands);
   for (const b of data.brands) {
     const row = el("label", "", brands),
       check = el("input", "", row);
     check.type = "checkbox";
-    check.checked = p.enabledBrands.includes(b.id);
+    check.checked = !p.disabledBrandIds.includes(b.id);
     el("span", b.names[0], row);
-    check.onchange = () =>
-      change(
-        (n) =>
-          (n.enabledBrands = check.checked
-            ? [...n.enabledBrands, b.id]
-            : n.enabledBrands.filter((id) => id !== b.id)),
-        true,
-      ).catch(() => {
+    check.onchange = async () => {
+      try {
+        if (!check.checked && !(await ask(t.offBrand + " " + b.names[0]))) {
+          check.checked = true;
+          return;
+        }
+        await change((n) => {
+          n.disabledBrandIds = data.brands
+            .map((x) => x.id)
+            .filter((id) =>
+              id === b.id ? !check.checked : p.disabledBrandIds.includes(id),
+            );
+          n.allOff = n.disabledBrandIds.length === data.brands.length;
+        }, true);
+      } catch {
         check.checked = !check.checked;
         fail();
-      });
+      }
+    };
   }
   for (const k of ["watch", "block", "trust"]) {
-    const d = section(k);
+    const d = section(k, false, protection);
     para(t.exact, d);
     const items = p.personalLists[k];
     items.forEach((v, i) => {
@@ -236,10 +370,11 @@ function settings(s) {
   family(section("family"), true);
   const privacy = section("data");
   para(t.local, privacy);
+  transfer(privacy);
   button(
     t.reset,
-    () => {
-      if (confirm(t.resetInfo))
+    async () => {
+      if (await ask(t.resetInfo))
         return change((n) => Object.assign(n, defaults(data, lang)));
     },
     privacy,
@@ -247,14 +382,19 @@ function settings(s) {
   button(
     t.clear,
     async () => {
-      if (confirm(t.clearInfo) && confirm(t.clear + "?")) {
+      if ((await ask(t.clearInfo)) && (await ask(t.clear + "?"))) {
         await send("clear");
         location.reload();
       }
     },
     privacy,
   );
-  const about = section("about");
+  const about = privacy;
+  el("h2", t.about, about);
+  para(
+    t.rulesDate + " · " + data.release.rulesPublishedAt + " · " + t.source,
+    about,
+  );
   para("SafeNOW " + data.version + " · " + t.free, about);
   para(t.trouble, about);
   nav("help", "links");
@@ -295,7 +435,13 @@ async function warning() {
   address.dir = "ltr";
   el("strong", domain, address);
   const brand = data.brands.find((b) => b.id === r.id);
-  if (brand) {
+  if (r.id === "government") {
+    link(t.government + " · www.canada.ca", data.government.start);
+    for (const id of data.government.members) {
+      const b = data.brands.find((x) => x.id === id);
+      link(b.names[0], b.officialStarts[0].url);
+    }
+  } else if (brand) {
     const start = brand.officialStarts[0].url;
     link(
       t.links + " · " + brand.names[0] + " · " + new URL(start).hostname,
@@ -306,25 +452,14 @@ async function warning() {
     if (b) para(t.watch + " · " + b.name + " · " + b.host);
     para(t.app);
   }
-  family();
+  family(section("contact"));
   nav("help");
   if (pause) {
     para(t.restart);
     const proceed = () => send("continue");
     button(t.continue, () => {
       if (!p.largeText) return proceed();
-      const dialog = el("dialog");
-      el("h2", t.sure, dialog);
-      button(t.cancel, () => dialog.remove(), dialog, "primary");
-      button(
-        t.yes,
-        () => {
-          dialog.remove();
-          return proceed();
-        },
-        dialog,
-      );
-      dialog.showModal();
+      return ask(t.sure).then((ok) => (ok ? proceed() : undefined));
     });
   }
   const d = section("diagnostic");
@@ -358,8 +493,7 @@ async function render() {
   }
   t = p.locale === "zh" ? zh : en;
   document.documentElement.lang = p.locale === "zh" ? "zh-CN" : "en";
-  document.body.className =
-    (p.largeText ? "large " : "") + (page === "popup" ? "popup" : "");
+  document.body.className = (p.largeText ? "large " : "") + page;
   main.replaceChildren();
   const header = el("header");
   const logo = el("img", "", header);
@@ -374,37 +508,69 @@ async function render() {
     notice = "";
   }
   if (undo)
-    button(t.undo, () => change((n) => Object.assign(n, undo)), main, "undo");
+    button(
+      t.undo,
+      async () => {
+        if (await ask(t.undo + "?"))
+          return change((n) => Object.assign(n, undo));
+      },
+      main,
+      "undo",
+    );
   if (["welcome", "popup", "settings"].includes(page)) {
     const s = await send("state");
+    if (!Array.isArray(s.live)) throw Error();
     if (page === "settings") settings(s);
     if (page === "welcome") {
+      const art = el("img", "", main, "art");
+      art.src = "shield.svg";
+      art.alt = "";
       para(t.intro);
-      permission(main, s.on);
-      if (!s.on) button(t.basic, () => location.replace("popup.html"));
-      if (!s.on && !s.count && !data.threats.length) para(t.empty);
-      nav("help", "links");
+      para(t.free);
+      state(s, main);
+      para(t.default);
+      if (!s.on && !finished && !s.broken && !invalid) {
+        permission(main, false);
+        button(t.basic, () => {
+          finished = true;
+          return render();
+        });
+      } else para(t.done);
+      nav("help", "links", "settings");
+      para(t.late);
     }
     if (page === "popup") {
       state(s, main);
-      nav("help", "links", "settings");
+      para(t.free);
+      if (s.broken || invalid)
+        link(t.repair, "settings.html").className = "primary";
+      else if (s.on) link(t.help, "help.html").className = "primary";
+      else permission(main, false);
+      nav(...(s.on && !s.broken ? [] : ["help"]), "links", "settings");
       const d = section("problem");
       para(t.trouble, d);
       link(t.settings, "settings.html", d);
     }
   }
   if (page === "exit") {
-    para(t.calm);
-    nav("help", "links");
+    para(t.after);
+    link(t.steps, "help.html").className = "primary";
+    nav("links");
   }
   if (page === "links") {
-    for (const b of data.brands)
-      link(b.names[0] + " · " + b.hostRules[0].host, b.officialStarts[0].url);
+    for (const group of ["bank", "gov", "account", "life"]) {
+      const d = section(group, group === "bank");
+      for (const b of data.brands.filter((b) => b.group === group)) {
+        const url = b.officialStarts[0].url;
+        link(b.names[0] + " · " + new URL(url).hostname, url, d);
+      }
+    }
     if (p.personalLists.watch.length) el("h2", t.watch);
     for (const b of p.personalLists.watch)
       link(b.name + " · " + b.host, "https://" + b.host + "/");
   }
   if (page === "help") {
+    el("strong", t.stop);
     para(t.notice);
     for (const i of [3, 4, 1, 2, 0, 5]) {
       const list = el("ol", "", section("h" + i));
@@ -436,6 +602,12 @@ async function render() {
 }
 render().catch(fail);
 
-chrome.permissions.onRemoved.addListener(() => {
-  if (page === "warning" || page === "popup") location.reload();
-});
+function refreshAccess() {
+  if (page === "warning") location.reload();
+  if (["welcome", "popup", "settings"].includes(page)) {
+    finished = true;
+    render().catch(fail);
+  }
+}
+chrome.permissions.onRemoved.addListener(refreshAccess);
+chrome.permissions.onAdded.addListener(refreshAccess);

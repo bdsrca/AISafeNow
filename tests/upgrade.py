@@ -1,0 +1,86 @@
+"""Real same-directory unpacked upgrade, isolated profile. No live sites."""
+import json,os,tempfile,zipfile,ctypes as ct
+from playwright.sync_api import sync_playwright,expect
+from pathlib import Path
+assert os.environ.get("DISPLAY")==":94"
+exe=os.getenv("CHROME_TEST")
+def launch():
+ c=pw.chromium.launch_persistent_context(tmp+"/profile",channel=None if exe else "chromium",executable_path=exe,headless=False,no_viewport=True,ignore_default_args=["--disable-extensions"],args=["--no-proxy-server","--host-resolver-rules=MAP * 127.0.0.1","--disable-extensions-except="+d,"--load-extension="+d])
+ c.set_default_timeout(9000)
+ w=c.service_workers[0] if c.service_workers else c.wait_for_event('serviceworker')
+ c.pages[0].wait_for_timeout(700)
+ return c,w
+def snap(name):
+ if exe:return
+ p.evaluate("document.fonts.ready")
+ for full in [False,True]:
+  p.screenshot(path="docs/"+name+("" if full else "-first")+".png",full_page=full)
+def zoom(p):
+ x=ct.CDLL('libX11.so.6');xt=ct.CDLL('libXtst.so.6')
+ x.XOpenDisplay.restype=ct.c_void_p
+ display=ct.c_void_p(x.XOpenDisplay(None))
+ p.bring_to_front()
+ for i in range(6):
+  for key,down in [(37,1),(21,1),(21,0),(37,0)]:xt.XTestFakeKeyEvent(display,key,down,0)
+  x.XFlush(display);p.wait_for_timeout(230)
+  if p.evaluate('devicePixelRatio')>=2:break
+ print('zoom',p.evaluate('[devicePixelRatio,innerWidth,innerHeight]'))
+ assert p.evaluate('devicePixelRatio===2 && document.documentElement.scrollWidth<=innerWidth')
+with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
+ d=tmp+'/extension'
+ zipfile.ZipFile('SafeNOW-Chrome-v1.0.0.zip').extractall(d)
+ c,w=launch()
+ prefix=w.url.rsplit('/',1)[0]+'/'
+ print(c.browser.version)
+ old=json.load(open('tests/catalog100.json'))
+ prefs=dict(schemaVersion=1,enabledBrands=[b['id'] for b in old['brands'] if b['id']!='td'],locale='en',largeText=True,contacts=[dict(name='A',phone='555-0100')],personalLists=dict(block=['demo.example'],watch=[],trust=['private.example']))
+ w.evaluate('prefs=>chrome.storage.local.set({prefs,installed:true})',prefs)
+ c.close()
+ zipfile.ZipFile('SafeNOW-Chrome-v1.0.1.zip').extractall(d)
+ c,w=launch()
+ w=c.service_workers[-1];assert w.url==prefix+"worker-1.0.1.js"
+ assert not any(p.url.endswith('welcome.html') for p in c.pages)
+ p=c.new_page();p.goto(prefix+'settings.html');p.locator('.status').wait_for();print(p.locator('.status').inner_text());p.wait_for_timeout(600);w=c.service_workers[-1]
+ migrated=w.evaluate("chrome.storage.local.get('prefs')")['prefs']
+ print("check",w.evaluate("chrome.runtime.getManifest().version"),migrated.get("schemaVersion"),migrated.get("disabledBrandIds"),w.evaluate("chrome.declarativeNetRequest.getEnabledRulesets()"))
+ assert migrated['schemaVersion']==2 and migrated['disabledBrandIds']==['td']
+ for k in ['largeText','contacts','personalLists','locale']:assert migrated[k]==prefs[k]
+ assert len(w.evaluate("chrome.declarativeNetRequest.getDynamicRules()"))==1
+ assert len(w.evaluate("chrome.declarativeNetRequest.getEnabledRulesets()"))==3
+ for row in json.load(open('src/data.json'))['structuralRules']:
+  hits=w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})','https://'+row['host']+'.verify.secure-726.org/')
+  assert hits['matchedRules'][0]['ruleId']==row['ruleId']
+ print('upgrade, migration, personal block, 8 match checks passed')
+ p=c.new_page();p.goto(prefix+'settings.html')
+ p.locator('summary').nth(7).click()
+ with p.expect_download() as download:p.get_by_text("Save a settings file",exact=True).click()
+ f=download.value.path();export=json.loads(f.read_text())
+ assert set(export)==set(migrated)-{'contacts'}
+ p.locator('input[type=file]').set_input_files(f)
+ expect(p.locator('dialog')).to_contain_text('private.example')
+ assert not p.locator('dialog input').is_checked()
+ p.keyboard.press('Escape');expect(p.locator('dialog')).to_have_count(0)
+ p.locator('input[type=file]').set_input_files(f)
+ p.locator('dialog').get_by_text('Confirm',exact=True).click()
+ expect(p.get_by_text('Saved on this device',exact=True)).to_be_visible()
+ updated=w.evaluate("chrome.storage.local.get('prefs')")['prefs']
+ assert updated['contacts']==prefs['contacts'] and updated['personalLists']['trust']==[]
+ print('private export, Escape and opt-in import passed')
+ p.get_by_text("Standard text",exact=True).click()
+ p.get_by_text('Larger text',exact=True).wait_for()
+ for locale in ['en','zh']:
+  if locale=='zh':
+   p.goto(prefix+'settings.html');p.get_by_text('简体中文',exact=True).click()
+   p.get_by_text('English',exact=True).wait_for()
+  for screen in ['settings','links','exit','popup']:
+   p.goto(prefix+screen+'.html');p.locator('h1').wait_for()
+   if screen=='settings':p.locator('summary').nth(1).click()
+   if screen=='popup':p.set_viewport_size(dict(width=360,height=600))
+   else:p.set_viewport_size(dict(width=1366,height=768))
+   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+   snap(locale+'-'+screen)
+ if not exe:
+  p=c.new_page();p.goto(prefix+'settings.html');p.locator('h1').wait_for();zoom(p)
+  p.keyboard.press('Tab')
+  print('native zoom layout passed')
+ c.close()

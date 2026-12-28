@@ -1,5 +1,12 @@
 import data from "./data.json" with { type: "json" };
-import { compile, entry, migrate, rules, validate } from "./core.js";
+import {
+  compile,
+  entry,
+  loadPreferences,
+  migrate,
+  rules,
+  validate,
+} from "./core.js";
 const {
   storage: { local, session },
   runtime,
@@ -14,8 +21,32 @@ const read = async () =>
   migrate((await local.get("prefs")).prefs, data, chrome.i18n.getUILanguage());
 let decide,
   broken = false;
+const personal = async () =>
+  (await dnr.getDynamicRules()).filter(
+    (r) => r.id >= 100000 && r.id < 1000200000,
+  );
+const groups = [...new Set(data.structuralRules.map((r) => r.group))];
+async function pausedIds() {
+  const { paused = [] } = await local.get("paused");
+  if (!Array.isArray(paused)) throw Error();
+  return paused;
+}
+async function reconcileGroups(paused) {
+  if (!Array.isArray(paused) || !paused.every((x) => groups.includes(x)))
+    throw Error();
+  const current = await dnr.getEnabledRulesets();
+  const enableRulesetIds = groups.filter(
+    (x) => !paused.includes(x) && !current.includes(x),
+  );
+  const disableRulesetIds = paused.filter((x) => current.includes(x));
+  if (enableRulesetIds.length || disableRulesetIds.length)
+    await dnr.updateEnabledRulesets({ enableRulesetIds, disableRulesetIds });
+  const live = await dnr.getEnabledRulesets();
+  if (groups.some((x) => live.includes(x) === paused.includes(x)))
+    throw Error();
+}
 async function syncRules(p) {
-  const before = await dnr.getDynamicRules(),
+  const before = await personal(),
     after = rules(p.personalLists.block);
   if (
     before.length === after.length &&
@@ -62,16 +93,26 @@ function serial(job) {
   queue = task.catch(() => {});
   return task;
 }
-const active = new Map();
+const jobs = new Map();
+function inTab(tab, fn) {
+  const previous = jobs.get(tab) || Promise.resolve();
+  const task = Promise.all([previous, ready])
+    .then(fn)
+    .catch(() => {})
+    .finally(() => {
+      if (jobs.get(tab) === task) jobs.delete(tab);
+    });
+  jobs.set(tab, task);
+}
+
 const drop = (tab) => session.remove(String(tab));
 async function context(tab) {
-  /** @type {{ref?:string,shown?:boolean,pass?:string,doc?:string,until:number,r?:any}} */
+  /** @type {{ref?:string,shown?:boolean,seen?:string,pass?:string,doc?:string,until:number,r?:any}} */
   const c = /** @type {any} */ ((await session.get(String(tab)))[tab]);
   if (c && Date.now() < c.until) return c;
   if (c) await drop(tab);
 }
 async function revoke() {
-  active.clear();
   generations.clear();
   await session.clear();
   await chrome.action.setBadgeText({ text: "" });
@@ -100,25 +141,30 @@ function navigate(d) {
     return;
   const tab = d.tabId,
     generation = generations.get(tab);
-  serial(async () => {
+  inTab(tab, async () => {
     if (!(await enabled())) return;
     const c = await context(tab);
     if (c?.ref && d.url === warning(c.ref)) return;
-    await drop(tab);
-    const last = active.get(tab);
-    if (last?.doc !== d.documentId) active.delete(tab);
     if (!decide) return;
-    const r = decide(d.url);
+    const r = decide(d.url),
+      key = r.reason + ":" + r.id;
+    if (
+      c?.seen &&
+      c.doc === d.documentId &&
+      c.seen === key &&
+      !d.transitionQualifiers?.includes("forward_back")
+    )
+      return;
+    if (c && !(c.seen && c.doc === d.documentId)) await drop(tab);
     if (!["WARN", "PAUSE"].includes(r.action)) return;
-    const key = r.reason + ":" + r.id;
-    if (last?.doc === d.documentId && last.keys.has(key)) return;
-    const keys = active.get(tab)?.keys || new Set();
     if (
       c?.pass === r.id &&
+      r.action === "PAUSE" &&
       d.url === entry(data.sensitive.find((e) => e.id === r.id))
     ) {
-      keys.add(key);
-      active.set(tab, { doc: d.documentId, keys });
+      await session.set({
+        [tab]: { doc: d.documentId, seen: key, until: Date.now() + 30000 },
+      });
       return;
     }
     // Allow immediate redirects and quick exits to win.
@@ -129,9 +175,13 @@ function navigate(d) {
       [tab]: { ref, doc: d.documentId, until: Date.now() + 600000, r },
     });
     try {
-      const f = await chrome.webNavigation.getFrame({ tabId: tab, frameId: 0 });
+      const [f, allowed] = await Promise.all([
+        chrome.webNavigation.getFrame({ tabId: tab, frameId: 0 }),
+        enabled(),
+      ]);
       if (
         generations.get(tab) !== generation ||
+        !allowed ||
         !f ||
         f.documentId !== d.documentId ||
         f.documentLifecycle !== "active" ||
@@ -142,8 +192,6 @@ function navigate(d) {
         return;
       }
       await tabs.update(tab, { url: warning(ref) });
-      keys.add(key);
-      active.set(tab, { doc: d.documentId, keys });
     } catch {
       await drop(tab);
     }
@@ -153,17 +201,23 @@ listen();
 permissions.onAdded.addListener(() => {
   listen();
 });
-permissions.onRemoved.addListener(() => serial(revoke));
-tabs.onRemoved.addListener((tab) =>
-  serial(() => {
+permissions.onRemoved.addListener(() => {
+  generations.clear();
+  serial(async () => {
+    await Promise.all([...jobs.values()]);
+    await revoke();
+  });
+});
+tabs.onRemoved.addListener((tab) => {
+  generations.set(tab, Symbol());
+  inTab(tab, () => {
     generations.delete(tab);
-    active.delete(tab);
     return drop(tab);
-  }),
-);
+  });
+});
 tabs.onUpdated.addListener((tab, change) => {
   if (change.status === "complete")
-    serial(async () => {
+    inTab(tab, async () => {
       const c = await context(tab);
       if (
         c?.shown &&
@@ -186,9 +240,10 @@ runtime.onInstalled.addListener((info) => {
       }
     });
 });
-serial(async () => {
+const ready = serial(async () => {
   await local.setAccessLevel({ accessLevel: "TRUSTED_CONTEXTS" });
-  const p = await read();
+  await reconcileGroups(await pausedIds());
+  const p = await loadPreferences(local, data, chrome.i18n.getUILanguage());
   decide = compile(data, p);
   await syncRules(p);
   if (await enabled()) {
@@ -206,11 +261,37 @@ async function handle(m, s) {
     m.type === "state" &&
     ["settings", "popup", "welcome"].some((n) => url === page(n))
   ) {
+    const live = await dnr.getEnabledRulesets(),
+      paused = await pausedIds();
     return {
       on: await enabled(),
-      count: (await dnr.getDynamicRules()).length,
-      broken,
+      count: (await personal()).length,
+      live,
+      broken:
+        broken ||
+        !decide ||
+        groups.some((x) => live.includes(x) === paused.includes(x)),
     };
+  }
+  if (
+    m.type === "group" &&
+    settings &&
+    groups.includes(m.id) &&
+    typeof m.pause === "boolean"
+  ) {
+    const old = await pausedIds();
+    const paused = groups.filter((x) =>
+      x === m.id ? m.pause : old.includes(x),
+    );
+    await local.set({ paused });
+    try {
+      await reconcileGroups(paused);
+    } catch {
+      await local.set({ paused: old });
+      await reconcileGroups(old);
+      throw Error();
+    }
+    return true;
   }
   if (m.type === "save" && (settings || url === page("welcome"))) {
     const old = await read();
@@ -231,7 +312,9 @@ async function handle(m, s) {
     await permissions.remove({ permissions: ["webNavigation"] });
     await revoke();
     await syncRules({ personalLists: { block: [] } });
+    await reconcileGroups([]);
     await local.clear();
+    await local.set({ installed: true });
     decide = compile(data, await read());
     broken = false;
     return true;

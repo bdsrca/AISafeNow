@@ -7,8 +7,9 @@ const read = (f) => fs.readFileSync(f, "utf8"),
 const data = json("src/data.json"),
   manifest = json("src/manifest.json"),
   day = data.release.packagedAt;
-for(const file of ["package.json","package-lock.json"])assert.equal(json(file).version,data.version)
-assert.equal(json("package-lock.json").packages[""].version,data.version)
+for (const file of ["package.json", "package-lock.json"])
+  assert.equal(json(file).version, data.version);
+assert.equal(json("package-lock.json").packages[""].version, data.version);
 const rules = generate(data, day);
 assert.equal(hash(read("src/data.json")), read("approved.sha256").trim());
 assert.equal(data.version, manifest.version);
@@ -27,6 +28,10 @@ function put(path, value) {
     typeof value === "string" ? value : JSON.stringify(value, null, 2),
   );
 }
+assert.equal(
+  manifest.background.service_worker,
+  "worker-" + data.version + ".js",
+);
 if (rules.length) {
   put("rules/curated.json", rules);
   manifest.declarative_net_request = {
@@ -35,10 +40,15 @@ if (rules.length) {
     ],
   };
 }
-manifest.declarative_net_request??={rule_resources:[]}
-for(const [id,items] of Object.entries(structural(data))){
- const path="rules/"+id+".json";put(path,items)
- manifest.declarative_net_request.rule_resources.push({id,enabled:true,path})
+manifest.declarative_net_request ??= { rule_resources: [] };
+for (const [id, items] of Object.entries(structural(data))) {
+  const path = "rules/" + id + ".json";
+  put(path, items);
+  manifest.declarative_net_request.rule_resources.push({
+    id,
+    enabled: true,
+    path,
+  });
 }
 put("manifest.json", manifest);
 for (const l of ["en", "zh_CN"])
@@ -60,10 +70,13 @@ for (const name of [
     name + ".html",
     '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SafeNOW</title><link rel="stylesheet" href="style.css"><main></main><script type="module" src="ui.js"></script></html>',
   );
-for (const f of [...Object.values(manifest.icons), "style.css"])
+for (const f of [...Object.values(manifest.icons), "style.css", "shield.svg"])
   fs.copyFileSync("src/" + f, dir + f);
 await build({
-  entryPoints: ["src/worker.js", "src/ui.js"],
+  entryPoints: {
+    [manifest.background.service_worker.slice(0, -3)]: "src/worker.js",
+    ui: "src/ui.js",
+  },
   outdir: dir,
   bundle: true,
   format: "esm",
@@ -79,7 +92,8 @@ put(
     data.sources.map((s) => s.attribution + " · " + s.referenceUrl).join("\n"),
 );
 put("release.json", {
-  schemaVersion: 2,rulesPublishedAt:data.release.rulesPublishedAt,
+  schemaVersion: 2,
+  rulesPublishedAt: data.release.rulesPublishedAt,
   version: data.version,
   generatedAt: day,
   sourceVersions: {
@@ -87,7 +101,10 @@ put("release.json", {
     tldts: json("node_modules/tldts/package.json").version,
   },
   counts: Object.fromEntries(
-    ["brands", "sensitive", "threats","structuralRules"].map((k) => [k, data[k].length]),
+    ["brands", "sensitive", "threats", "structuralRules"].map((k) => [
+      k,
+      data[k].length,
+    ]),
   ),
   hashes: {
     data: hash(read("src/data.json")),

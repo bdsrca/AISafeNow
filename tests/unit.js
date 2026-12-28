@@ -1,4 +1,4 @@
-import original from "./catalog100.json" with {type:"json"};
+import original from "./catalog100.json" with { type: "json" };
 import { test } from "node:test";
 import a from "node:assert/strict";
 import {
@@ -181,23 +181,226 @@ test("personal settings and duplicate handling", () => {
   );
   a.throws(() => validate(q, data));
 });
-test("migration and failed writes",async()=>{
- const {loadPreferences}=await import("../src/core.js")
- const ids=original.brands.map(b=>b.id)
- const before={schemaVersion:1,enabledBrands:ids,locale:"zh",largeText:true,contacts:[{name:"A",phone:"5550100"}],personalLists:{watch:[],block:["demo.example"],trust:[]}}
- const next={...data,version:"next",brands:[...original.brands.slice(1),{id:"newbank",names:["NewBank"],hostRules:[{host:"newbank.ca"}]}]}
- for(const enabledBrands of [ids,ids.slice(2),[],[...ids,"removed"]]){
- const migrated=migrate({...before,enabledBrands},next,"en")
- a.deepEqual(migrated,migrate(migrated,next,"en"))
- a.equal(migrated.disabledBrandIds.includes("newbank"),!enabledBrands.length)
- a.equal(migrated.disabledBrandIds.includes("rbc"),!enabledBrands.includes("rbc"))
- a.equal(migrated.largeText,true);a.equal(migrated.locale,"zh")
- a.deepEqual(migrated.contacts,before.contacts);a.deepEqual(migrated.personalLists,before.personalLists)
- a.equal(compile(next,migrated)("https://newbank-login.example.org").action,enabledBrands.length?"WARN":"SILENT")
- }
- const merged=migrate({...before,enabledBrands:ids.slice(2)},{...next,predecessors:{newbank:["td","rbc"]}},"en")
- a.ok(merged.disabledBrandIds.includes("newbank"))
- const storage={get:async()=>({prefs:before}),set:async()=>{throw Error("disk")}}
- await a.rejects(loadPreferences(storage,next,"en"),/disk/)
- a.equal(before.schemaVersion,1)
-})
+test("migration and failed writes", async () => {
+  const { loadPreferences } = await import("../src/core.js");
+  const ids = original.brands.map((b) => b.id);
+  const before = {
+    schemaVersion: 1,
+    enabledBrands: ids,
+    locale: "zh",
+    largeText: true,
+    contacts: [{ name: "A", phone: "5550100" }],
+    personalLists: { watch: [], block: ["demo.example"], trust: [] },
+  };
+  const next = {
+    ...data,
+    version: "next",
+    brands: [
+      ...original.brands.slice(1),
+      {
+        id: "newbank",
+        names: ["NewBank"],
+        hostRules: [{ host: "newbank.ca" }],
+      },
+    ],
+  };
+  for (const enabledBrands of [ids, ids.slice(2), [], [...ids, "removed"]]) {
+    const migrated = migrate({ ...before, enabledBrands }, next, "en");
+    a.deepEqual(migrated, migrate(migrated, next, "en"));
+    a.equal(
+      migrated.disabledBrandIds.includes("newbank"),
+      !enabledBrands.length,
+    );
+    a.equal(
+      migrated.disabledBrandIds.includes("rbc"),
+      !enabledBrands.includes("rbc"),
+    );
+    a.equal(migrated.largeText, true);
+    a.equal(migrated.locale, "zh");
+    a.deepEqual(migrated.contacts, before.contacts);
+    a.deepEqual(migrated.personalLists, before.personalLists);
+    a.equal(
+      compile(next, migrated)("https://newbank-login.example.org").action,
+      enabledBrands.length ? "WARN" : "SILENT",
+    );
+  }
+  const merged = migrate(
+    { ...before, enabledBrands: ids.slice(2) },
+    { ...next, predecessors: { newbank: ["td", "rbc"] } },
+    "en",
+  );
+  a.ok(merged.disabledBrandIds.includes("newbank"));
+  const storage = {
+    get: async () => ({ prefs: before }),
+    set: async () => {
+      throw Error("disk");
+    },
+  };
+  await a.rejects(loadPreferences(storage, next, "en"), /disk/);
+  a.equal(before.schemaVersion, 1);
+});
+
+import { structural } from "../generator.js";
+const filters = Object.values(structural(data))
+  .flat()
+  .map((x) => new RegExp(x.condition.regexFilter, "i"));
+function corpus(expected, urls) {
+  const errors = urls.filter(
+    (u) => decide(u).action !== expected || filters.some((re) => re.test(u)),
+  );
+  console.log("additional", expected, urls.length, "failures", errors);
+  a.deepEqual(errors, []);
+}
+test("independent benign corpus", () => {
+  const sites = [
+    "www.example.org",
+    "news.example.net",
+    "campus.ac.uk",
+    "bibliotheque.example.fr",
+    "my-school.edu.au",
+    "example.co.jp",
+    "example.com.br",
+    "example.ca",
+    "example.co.nz",
+    "media.github.io",
+    "news.pages.dev",
+    "school.blogspot.com",
+    "login.partner.example.org",
+    "help.example.com",
+    "international.example.net",
+    "tv.example.org",
+    "local.example.com",
+    "例子.中国",
+    "école.example.ca",
+    "museum.example.org",
+    "public.example.org",
+    "college.example.edu",
+    "sports.example.com",
+    "updates.example.ca",
+    "clinic.example.org",
+    "partners.example.ca",
+  ];
+  const topics = [
+    "td",
+    "cra",
+    "ircc",
+    "bell",
+    "rogers",
+    "interac",
+    "rbc",
+    "bmo",
+    "apple",
+    "google",
+    "gmail",
+    "github",
+    "canada-post",
+    "national-bank",
+    "connexion",
+    "登录",
+    "验证",
+    "Microsoft",
+    "poste",
+    "account",
+  ];
+  const urls = sites.flatMap((site) =>
+    topics.map(
+      (word) =>
+        "https://" +
+        word +
+        "-news." +
+        site +
+        "/help/" +
+        word +
+        "?next=easyweb.td.com.verify.secure-123.org#signin",
+    ),
+  );
+  for (const h of [
+    "easyweb.td.com",
+    "secure.royalbank.com",
+    "www1.bmo.com",
+    "www.cibconline.cibc.com",
+    "secure.scotiabank.com",
+    "accounts.google.com",
+    "login.live.com",
+    "login.microsoftonline.com",
+    "www.canada.ca",
+    "www.canadapost-postescanada.ca",
+    "bell-music.example.org",
+    "apple-orchards.example.org",
+    "td-classroom.example.org",
+    "canada-hockey-post.example.org",
+    "post-login.example.org",
+    "canada-verify.example.org",
+    "xn--bcher-kva.example.org",
+  ])
+    urls.push("https://" + h + "/login");
+  a.equal(new Set(urls).size, urls.length);
+  corpus("SILENT", urls);
+});
+test("directory and reviewed phrases", () => {
+  const positive = [],
+    normal = [];
+  for (const b of data.brands) {
+    const token = b.aliases[0].toLowerCase().replaceAll(" ", "-");
+    positive.push(
+      "https://" + token + ".verify.example.org",
+      "https://" + b.hostRules[0].host + ".check.example.org",
+    );
+    normal.push(
+      b.officialStarts[0].url,
+      ...[
+        "news.example.org/" + token,
+        "media.example.com/?q=" + token,
+        token + "-club.example.org",
+        token + ".pages.dev",
+        "my" + token + "-conference.example.org",
+      ].map((x) => "https://" + x),
+    );
+  }
+  for (const e of data.sensitive) {
+    a.equal(decide(entry(e)).action, "PAUSE");
+    a.equal(decide("https://" + e.host + e.neighbor).action, "SILENT");
+    a.equal(decide(entry(e) + "-news").action, "SILENT");
+  }
+  positive.push(
+    ...[
+      "canada-post.login",
+      "postes-canada.connexion",
+      "td.登录",
+      "td.验证",
+      "rbc.vérification",
+      "banque-nationale.connexion",
+    ].map((h) => "https://" + h + ".example.org"),
+  );
+  corpus("WARN", positive);
+  corpus("SILENT", normal);
+  for (const brands of [data.brands, [...data.brands].reverse()]) {
+    a.equal(
+      compile({ ...data, brands }, p)("https://canada.ca.example.org").id,
+      "government",
+    );
+  }
+});
+test("bounded static templates with ownership and negative controls", () => {
+  for (const [i, r] of data.structuralRules.entries()) {
+    const bait = r.host + ".verify.secure-726.org";
+    a.ok(
+      filters.some((f) => f.test("https://" + bait + "/")),
+      r.regression,
+    );
+    for (const host of [
+      r.host,
+      "prefix." + bait,
+      bait + ".ca",
+      r.host + ".login.company.com",
+      r.host + ".verify.secure-726.github.io",
+      r.host + ".verify.example.org",
+      "example.org/?q=" + bait,
+    ]) {
+      a.ok(!filters.some((f) => f.test("https://" + host + "/")), host);
+    }
+    const d = structuredClone(data);
+    d.structuralRules[i].host = ".*";
+    a.throws(() => structural(d));
+  }
+});

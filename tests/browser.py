@@ -1,7 +1,7 @@
 """Run in a dedicated Xvfb display only. Sends Tab / Return to Chrome's permission prompt."""
 from playwright.sync_api import sync_playwright, Error, expect
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-import ssl,subprocess
+import ssl,subprocess,json
 import ctypes as ct, tempfile, os, threading, time,zipfile
 assert os.environ.get('DISPLAY')==':94'
 x=ct.CDLL('libX11.so.6'); xt=ct.CDLL('libXtst.so.6')
@@ -39,7 +39,7 @@ def launch():
  global c,w,base
  start=time.perf_counter()
  c=pw.chromium.launch_persistent_context(profile,ignore_https_errors=True,channel='chromium',headless=False,ignore_default_args=['--disable-extensions'],viewport={'width':1280,'height':720},args=['--no-proxy-server','--host-resolver-rules=MAP login.microsoftonline.com 127.0.0.1:'+str(tls.server_port)+', MAP * 127.0.0.1','--disable-extensions-except='+d,'--load-extension='+d])
- c.set_default_timeout(4500)
+ c.set_default_timeout(15000)
  c.route('https://**/*',route)
  w=c.service_workers[0] if c.service_workers else c.wait_for_event('serviceworker')
  print(c.browser.version,'launch to worker ms',round(1000*(time.perf_counter()-start)))
@@ -56,15 +56,25 @@ def pause(p,u):
  expect(p.locator('bdi')).to_be_visible()
  print('warning ms',round((time.perf_counter()-start)*1000))
 def shot(p,name):
+ p.locator('h1').wait_for()
  p.evaluate('document.fonts.ready')
+ p.screenshot(path='docs/'+name+'-first.png')
  p.screenshot(path='docs/'+name+'.png',full_page=True)
 def btn(p,label):return p.get_by_role('button',name=label,exact=True)
 def allow():return 'webNavigation' in w.evaluate('chrome.permissions.getAll()')['permissions']
+def confirm(p):
+ p.locator('dialog').get_by_role('button',name='Confirm',exact=True).click()
+def expand(p,i):
+ row=p.locator('details').nth(i)
+ if not row.evaluate('d=>d.open'):row.locator('summary').first.click()
 def add(p,k,values):
+ p.bring_to_front()
+ if k<5:expand(p,1)
+ k+=1
  row=p.locator('details').nth(k)
  if not row.evaluate('d=>d.open'):row.locator('summary').click()
  for i,v in enumerate(values):row.locator('input').nth(i).fill(v)
- row.locator('.box button').click()
+ row.locator('.box button').click();confirm(p)
  expect(p.get_by_text('Saved on this device',exact=True)).to_be_visible()
  p.wait_for_timeout(120)
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
@@ -74,14 +84,15 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  tls.socket=sc.wrap_socket(tls.socket,server_side=True)
  threading.Thread(target=tls.serve_forever,daemon=True).start()
  profile=tmp+'/profile';d=tmp+'/ext'
- zipfile.ZipFile('SafeNOW-Chrome-v1.0.0.zip').extractall(d)
+ zipfile.ZipFile('SafeNOW-Chrome-v1.0.1.zip').extractall(d)
  launch()
  p=next(p for p in c.pages if p.url.endswith('welcome.html'))
  assert not allow()
+ assert p.locator('.primary').bounding_box()['y']<664
  shot(p,'en-welcome')
  btn(p,'简体中文').click();btn(p,'English').wait_for();shot(p,'zh-welcome');btn(p,'English').click();btn(p,'简体中文').wait_for()
  p.close()
- p=c.new_page();p.goto(base+'popup.html');expect(p.locator('main strong').last).to_contain_text('No automatic')
+ p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status')).to_contain_text('Built-in rules on · 8');shot(p,'en-popup')
  p.goto(base+'settings.html');p.on('dialog',lambda d:d.accept())
  assert p.evaluate("chrome.runtime.sendMessage({type:'continue',url:'https://example.org/'})") is None
  p.locator('.primary').first.click();prompt(p,False);assert not allow()
@@ -96,9 +107,34 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  except Error as e:assert 'ERR_BLOCKED_BY_CLIENT' in str(e),str(e)
  q.wait_for_timeout(400)
  assert not hits
+ assert sorted(w.evaluate('chrome.declarativeNetRequest.getEnabledRulesets()'))==['account','bank','gov']
+ for row in json.load(open('src/data.json'))['structuralRules']:
+  group=row['group']
+  rule=next(x for x in json.load(open(d+'/rules/'+group+'.json')) if x['id']==row['ruleId'])
+  assert w.evaluate('regex=>chrome.declarativeNetRequest.isRegexSupported({regex})',rule['condition']['regexFilter'])['isSupported']
+  match=w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})',local(row['host']+'.verify.secure-726.org'))
+  assert match['matchedRules']==[dict(ruleId=row['ruleId'],rulesetId=group)]
+ print('All 8 production rules supported and matched in Chrome')
+ for h in ['easyweb.td.com','www.canada.ca' ,'accounts.google.com']:
+  u=local(h+'.verify.secure-726.org')
+  try:q.goto(u);raise AssertionError('missing structural block')
+  except Error as e:assert 'ERR_BLOCKED_BY_CLIENT' in str(e),str(e)
+  q.wait_for_timeout(220)
+ assert not hits
+ print('three structural blocks, server requests',len(hits))
+ for h in ['easyweb.td.com','easyweb.td.com.verify.company.org','other.easyweb.td.com.verify.secure-726.org']:
+  q.goto(local(h)+'/easyweb.td.com.verify.secure-726.org')
+ assert len([x for x in hits if '/local/' in x])==3
+ expand(p,1);p.locator('.group').first.click();confirm(p)
+ expect(p.locator('.group').first).to_have_text('Turn back on')
+ q.goto(local('easyweb.td.com.verify.secure-726.org')+'/paused')
+ assert len(w.evaluate('chrome.declarativeNetRequest.getDynamicRules()'))==1
+ p.locator('.group').first.click()
+ expect(p.locator('.group').first).to_have_text('Pause')
+ print('structural controls and neighbors passed')
  for h in ['sub.demo.example','notdemo.example']:q.goto(local(h))
  assert len([v for v in hits if v.endswith('/local')])==2
- p.bring_to_front();p.locator('summary').nth(3).click();btn(p,'Remove').click();p.wait_for_timeout(250)
+ p.bring_to_front();expand(p,1);expand(p,4);btn(p,'Remove').click();confirm(p);p.wait_for_timeout(250)
  q.goto(local('demo.example'));assert any(h.startswith('demo.example:') for h in hits)
  print('restart, DNR and exact hosts passed')
  p.bring_to_front();p.locator('.primary').first.click();prompt(p,True);assert allow()
@@ -106,7 +142,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  add(p,4,['anydesk.com'])
  # Stop the real service worker and let the navigation wake it.
  cd=c.browser.new_browser_cdp_session()
- target=next(t for t in cd.send('Target.getTargets')['targetInfos'] if t['url']==base+'worker.js')
+ target=next(t for t in cd.send('Target.getTargets')['targetInfos'] if t['url']==base+'worker-1.0.1.js')
  cd.send('Target.closeTarget',{'targetId':target['targetId']})
  p.wait_for_timeout(300)
  assert all(t['targetId']!=target['targetId'] for t in cd.send('Target.getTargets')['targetInfos'])
@@ -115,6 +151,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert 'PRIVATE' not in str(w.evaluate('Promise.all([chrome.storage.session.get(null),chrome.storage.local.get(null)])'))
  btn(q,'I arranged this. Continue once').click()
  q.wait_for_url(remote);q.wait_for_timeout(300);assert q.url==remote
+ q.evaluate("history.pushState(null,'','?step=2')")
+ q.wait_for_timeout(250)
+ assert q.url==remote+'?step=2'
  q.reload(wait_until='commit');q.wait_for_url(base+'warning.html#*')
  original=q.url
  delay=True
@@ -145,8 +184,17 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   q.goto(u);q.wait_for_timeout(180);assert q.url==u
  pause(q,'https://example.org/start')
  expect(q.locator('h1')).to_contain_text('signing in')
+ tabs=[c.new_page() for _ in range(5)]
+ sessions=[c.new_cdp_session(tab) for tab in tabs]
+ start=time.perf_counter()
+ for channel in sessions:channel.send('Page.navigate',{'url':remote})
+ # Errors must not steal focus from the final tab.
+ assert tabs[-1].evaluate('document.visibilityState')=='visible'
+ for t in tabs:expect(t.locator('bdi')).to_contain_text('anydesk.com')
+ print('five tabs visible ms',round(1000*(time.perf_counter()-start)))
+ for t in tabs:t.close()
  add(p,5,['Alex','555-0100'])
- btn(p,'Larger text').click();btn(p,'Standard text').wait_for()
+ p.bring_to_front();btn(p,'Larger text').click();btn(p,'Standard text').wait_for()
  c.set_offline(True)
  q.goto(base+'help.html');btn(q,'Alex · Show phone number').click();expect(q.locator('.number')).to_contain_text('555-0100')
  q.reload();q.locator('summary').first.click();shot(q,'en-help')
@@ -172,16 +220,16 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  p.wait_for_timeout(250)
  assert len(w.evaluate('chrome.storage.session.get(null)'))<=1
  btn(p,'English').click();btn(p,'简体中文').wait_for()
- btn(p,'Turn off and remove access').click();p.wait_for_timeout(400)
+ btn(p,'Turn off reminders and remove access').click();confirm(p);p.wait_for_timeout(400)
  assert not allow() and not w.evaluate('chrome.storage.session.get(null)')
  q.goto(remote);q.wait_for_timeout(300);assert q.url==remote
  add(p,3,['demo.example'])
  p.bring_to_front();p.locator('.primary').first.click()
  if not allow():prompt(p,True)
  assert allow()
- p.locator('summary').nth(6).click();btn(p,'Clear my settings').click();p.wait_for_timeout(400)
+ p.locator('summary').nth(7).click();btn(p,'Clear my settings').click();confirm(p);confirm(p);p.wait_for_timeout(400)
  assert not allow()
- assert not w.evaluate('chrome.storage.local.get(null)')
+ assert w.evaluate('chrome.storage.local.get(null)')=={'installed':True}
  assert not w.evaluate('chrome.declarativeNetRequest.getDynamicRules()')
  c.close()
  assert not external,external

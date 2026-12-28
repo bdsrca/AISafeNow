@@ -16,7 +16,10 @@ function unique(items) {
   for (const x of items) check(/^[a-z][a-z0-9-]{0,50}$/.test(x.id));
 }
 export function generate(data, day) {
-  fields(data, "brands sensitive sources threats report version government structuralRules release");
+  fields(
+    data,
+    "brands sensitive sources threats report version government structuralRules release",
+  );
   const { sources, brands, sensitive, threats } = data;
   const valid = (h) =>
     host(h) === h && suffix(h).isIcann && !suffix(h).isPrivate;
@@ -65,7 +68,11 @@ export function generate(data, day) {
       check(
         b.region === "CA" &&
           b.names.length &&
-          ["bank","account","life","gov"].includes(b.group)&&b.aliases.length&&[...b.names,...b.aliases].every(n=>/^[\p{L}\d][\p{L}\d .'-]{1,49}$/u.test(n)) &&
+          ["bank", "account", "life", "gov"].includes(b.group) &&
+          b.aliases.length &&
+          [...b.names, ...b.aliases].every((n) =>
+            /^[\p{L}\d][\p{L}\d .'-]{1,49}$/u.test(n),
+          ) &&
           b.officialStarts.length,
       );
       for (const x of b.hostRules) {
@@ -96,7 +103,11 @@ export function generate(data, day) {
       check(
         ["REMOTE_SUPPORT", "DEVICE_CODE"].includes(b.category) &&
           b.resumeEntryId === b.id &&
-          valid(b.host) && safe(b.origin) && b.region==="CA" && /^[a-z]{2,3}$/.test(b.language)&& b.neighbor==="/" &&
+          valid(b.host) &&
+          safe(b.origin) &&
+          b.region === "CA" &&
+          /^[a-z]{2,3}$/.test(b.language) &&
+          b.neighbor === "/" &&
           safe(entry(b)) &&
           b.pathRule.length > 1 &&
           b.sourceRefs.some((id) => by(id).referenceUrl === entry(b)) &&
@@ -106,11 +117,20 @@ export function generate(data, day) {
       paths.add(entry(b));
     }
   }
-  fields(data.release,"packagedAt rulesPublishedAt")
- check(date(data.release.packagedAt)&&date(data.release.rulesPublishedAt)&&data.release.rulesPublishedAt<=data.release.packagedAt)
- check(by("government").referenceUrl===data.government.start&&data.government.members.every(id=>brands.some(b=>b.id===id&&b.group==="gov")))
- structural(data)
- const seen = new Set();
+  fields(data.release, "packagedAt rulesPublishedAt");
+  check(
+    date(data.release.packagedAt) &&
+      date(data.release.rulesPublishedAt) &&
+      data.release.rulesPublishedAt <= data.release.packagedAt,
+  );
+  check(
+    by("government").referenceUrl === data.government.start &&
+      data.government.members.every((id) =>
+        brands.some((b) => b.id === id && b.group === "gov"),
+      ),
+  );
+  structural(data);
+  const seen = new Set();
   return threats.map((t) => {
     fields(
       t,
@@ -139,19 +159,62 @@ export function generate(data, day) {
 
 // Require both a standalone lure AND a second access-related registrant.
 // No arbitrary path, suffix expression or vendor-supplied pattern.
-export function structural(data){
- const sets={bank:[],gov:[],account:[]},seen=new Set()
- for(const r of data.structuralRules){
- fields(r,"ruleId group host scope reason sourceId regression reviewedAt owner")
- const b=data.brands.find(x=>x.id===r.sourceId)
- check(r.sourceId==="government"?r.group==="gov"&&r.host==="www.canada.ca":b?.group===r.group&&b.hostRules.some(x=>x.host===r.host))
- check(Object.hasOwn(sets,r.group)&&r.scope==="main_frame"&&r.reason==="full-host-lure-and-access-domain"&&r.owner&&r.regression&&r.reviewedAt===data.release.rulesPublishedAt&&host(r.host)===r.host&&Number.isInteger(r.ruleId)&&r.ruleId>=80000&&r.ruleId<100000&&!seen.has(r.ruleId)&&!seen.has(r.host))
- seen.add(r.ruleId);seen.add(r.host)
- const regexFilter=String.raw`^https?://`+r.host.replaceAll(".","\\.")+String.raw`\.(login|verify|signin|secure)\.(auth|account|verify|signin|login|secure|portal|access|confirm)(-[a-z0-9]+|[0-9]+)?\.(com|net|org)\.?(:[0-9]+)?/`
- check(regexFilter.length<400)
- const excludedRequestDomains=[...new Set(data.brands.flatMap(b=>b.hostRules.map(x=>suffix(x.host).domain)))]
- sets[r.group].push({id:r.ruleId,priority:1,action:{type:"block"},condition:{regexFilter,excludedRequestDomains,resourceTypes:["main_frame"]}})
- }
- check(data.structuralRules.length<=100&&Object.values(sets).every(s=>s.length))
- return sets
+export function structural(data) {
+  const sets = { bank: [], gov: [], account: [] },
+    seen = new Set();
+  for (const r of data.structuralRules) {
+    fields(
+      r,
+      "ruleId group host scope reason sourceId regression reviewedAt owner",
+    );
+    const b = data.brands.find((x) => x.id === r.sourceId);
+    check(
+      r.sourceId === "government"
+        ? r.group === "gov" && r.host === "www.canada.ca"
+        : b?.group === r.group && b.hostRules.some((x) => x.host === r.host),
+    );
+    check(
+      Object.hasOwn(sets, r.group) &&
+        r.scope === "main_frame" &&
+        r.reason === "full-host-lure-and-access-domain" &&
+        r.owner &&
+        r.regression &&
+        r.reviewedAt === data.release.rulesPublishedAt &&
+        host(r.host) === r.host &&
+        Number.isInteger(r.ruleId) &&
+        r.ruleId >= 80000 &&
+        r.ruleId < 100000 &&
+        !seen.has(r.ruleId) &&
+        !seen.has(r.host),
+    );
+    seen.add(r.ruleId);
+    seen.add(r.host);
+    const regexFilter =
+      String.raw`^https?://` +
+      r.host.replaceAll(".", "\\.") +
+      String.raw`\.(login|verify)\.(secure|login)-[a-z0-9]+\.(com|net|org)\.?(:[0-9]+)?/`;
+    check(regexFilter.length < 400);
+    const excludedRequestDomains = [
+      ...new Set(
+        data.brands.flatMap((b) =>
+          b.hostRules.map((x) => suffix(x.host).domain),
+        ),
+      ),
+    ];
+    sets[r.group].push({
+      id: r.ruleId,
+      priority: 1,
+      action: { type: "block" },
+      condition: {
+        regexFilter,
+        excludedRequestDomains,
+        resourceTypes: ["main_frame"],
+      },
+    });
+  }
+  check(
+    data.structuralRules.length <= 100 &&
+      Object.values(sets).every((s) => s.length),
+  );
+  return sets;
 }
