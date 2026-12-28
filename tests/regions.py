@@ -111,3 +111,34 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
      picture(p,code+'-'+screen)
   print('D04 D16 four languages, history focus, large text and 1234-day fixture passed')
  c.close();server.shutdown();server.server_close()
+with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
+ folder=tmp+'/ext';unpack(folder);launch()
+ original=sorted(sets())
+ assert len(original)==7
+ w.evaluate("""()=>{const d=chrome.declarativeNetRequest,fn=d.updateEnabledRulesets;self.hit=false;d.updateEnabledRulesets=async args=>{self.hit=true;d.updateEnabledRulesets=fn;throw Error('simulated rejection')}}""")
+ p.locator('.region').select_option('US')
+ p.wait_for_timeout(1100)
+ assert w.evaluate('self.hit')
+ assert original==sorted(sets())
+ home()
+ expect(p.locator('.region')).to_have_value('CA,US')
+ print('D03 forced Chrome API rejection preserved all enabled rules and both regions')
+ for region in ['US','CA']:
+  select(region)
+  home()
+  expect(p.locator('.region')).to_have_value(region)
+  picture(p,region+'-selected')
+ c.close()
+with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
+ folder=tmp+'/ext';unpack(folder)
+ for path in [Path(folder)/'ui.js',Path(folder)/'worker-1.1.0.js']:
+  s=path.read_text()
+  assert s.count('region:"US"')==9
+  path.write_text(s.replace('region:"US"','region:"unavailable"'))
+ launch()
+ expect(p.locator('.region')).to_have_value('CA')
+ expect(p.locator('.region')).to_be_disabled()
+ assert p.locator('.region option').count()==1
+ picture(p,'CA-only-fixture')
+ print('D16 separate copy with US coverage unavailable showed Canada only and disabled region selector')
+ c.close()

@@ -65,7 +65,7 @@ def verify(path,expected=None):
 def gallery(out):
  names=[l+'-'+s for l in ('en','zh') for s in 'welcome popup help warning remote device settings exit links popup-320 popup-390'.split()]
  names+=['large-welcome','large-remote','large-warning','large-device','empty','fault','contact-hidden','large-en-help','large-zh-help']
- names+=['default-menu','paused-days','zh-large-groups']
+ names+=['default-menu','paused-days','zh-large-groups','US-selected','CA-selected','CA-only-fixture']
  names += [l+'-'+x for l in ['en','zh','fr','es'] for x in ['menu-home','menu-advanced','menu-family','narrow','large-menu']]
  names += [l+'-'+x for l in ['fr','es'] for x in ['welcome','popup','links','exit','help','warning','remote','device']]
  for name in names:

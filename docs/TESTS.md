@@ -22,7 +22,7 @@ The performance test uses 2,000 synthetic brands, 200 warmups and 1,000 decision
 |---|---|---|
 | D01 | PASS | Manifest, CSP, offline behavior, native refusal and pre-request blocking |
 | D02 | PASS | Pinned 1.0.2 in the same directory. Partial and full pauses, contact, exclusions, local blocks, legacy import and opt-in exceptions |
-| D03 | PARTIAL | CA, US and both verified. Failed writes tested separately. Forced Chrome region transaction failure pending |
+| D03 | PARTIAL | CA, US and both verified. Forced Chrome API rejection preserved both regions and enabled rules. Live regional list unavailable |
 | D04 | PARTIAL | Four languages, keyboard, large text, return focus, Chrome zoom. NVDA pending |
 | D05 | PASS | All 34 basic patterns and adjacent negatives exercised over loopback |
 | D06 | PARTIAL | Source and intake tests passed. Production list BLOCKED pending source rights and keys |
@@ -35,7 +35,7 @@ The performance test uses 2,000 synthetic brands, 200 warmups and 1,000 decision
 | D13 | PASS | First day, duplicates, clock rollback, gaps and suspended state. No browsing history recorded |
 | D14 | PARTIAL | Missing-region simulation, catalog and combined coverage checked. No production regional threat source |
 | D15 | PASS | Seven extra patterns, default off, cancellation, opt-in, restart, regional and group intersection, disable, normal controls |
-| D16 | PARTIAL | Four languages and 1,234-day synthetic display, narrow and large modes. Single-region-only release screenshot and manual signoff pending |
+| D16 | PARTIAL | Four languages and 1,234-day synthetic display, narrow and large modes. Canada-only fixture and real US and CA selections captured. Manual signoff pending |
 
 ## Release checks
 

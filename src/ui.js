@@ -509,11 +509,12 @@ function settings(s) {
       Object.fromEntries(
         options.map((ids) => [ids.join(","), regionName(ids)]),
       ),
-      p.regions.join(","),
+      regional(data, p).join(","),
       (value) => change((n) => (n.regions = value.split(","))),
       "region",
     );
-    select.disabled = options.length <= 1;
+    select.disabled =
+      options.length === 0 || (options.length === 1 && !!select.value);
     route(protection, "groups", s.live.length + " / 4");
     permission(protection, s.on, true);
     toggle(protection, t.remoteHelp, remote, async () => {
@@ -928,8 +929,8 @@ async function render() {
       for (const step of t["a" + i].split(" / ")) el("li", step, list);
     }
     family();
-    if (p.regions.includes("CA")) link(t.report, data.report);
-    if (p.regions.includes("US"))
+    if (regional(data, p).includes("CA")) link(t.report, data.report);
+    if (regional(data, p).includes("US"))
       link(t.usReport, "https://reportfraud.ftc.gov/");
     nav("links");
   }
