@@ -1,39 +1,52 @@
 SILENT 124 failures []
 WARN 30 failures []
 PAUSE 21 failures []
-AMD EPYC 9V74 80-Core Processor p95 ms 0.7141460000000279
+AMD EPYC 9V74 80-Core Processor p95 ms 0.6489520000000084
 additional SILENT 537 failures []
-additional WARN 70 failures []
-additional SILENT 192 failures []
-ℹ tests 10
-ℹ pass 10
+additional WARN 160 failures []
+additional SILENT 462 failures []
+ℹ tests 14
+ℹ pass 14
 ℹ fail 0
-151.0.7922.34 launch to worker ms 1771
+151.0.7922.34 launch to worker ms 747
 Native consent pending, page focus True
-151.0.7922.34 launch to worker ms 441
-All 8 production rules supported and matched in Chrome
-three structural blocks, server requests 0
+151.0.7922.34 launch to worker ms 454
+All 34 production rules supported and matched in Chrome
+34 structural blocks, server requests 0
 structural controls and neighbors passed
 restart, DNR and exact hosts passed
 Native consent pending, page focus True
-warning ms 280
-warning ms 304
+warning ms 302
+warning ms 303
 30 second expiry and cross-tab isolation passed
-warning ms 534
-warning ms 829
-warning ms 546
-warning ms 512
-warning ms 458
-four warnings before fifth response ms 703
-five tabs visible ms 1088
-warning ms 367
-warning ms 331
-warning ms 411
+warning ms 281
+warning ms 305
+warning ms 259
+warning ms 237
+warning ms 553
+warning ms 255
+warning ms 738
+warning ms 230
+warning ms 223
+warning ms 268
+warning ms 238
+warning ms 232
+four warnings before fifth response ms 961
+five tabs visible ms 1283
+warning ms 286
+warning ms 217
+warning ms 259
 revoked during navigation
 Browser assertions passed
 151.0.7922.34
-upgrade, migration, personal block, 8 match checks passed
+upgrade, migration, personal block, 34 match checks passed
 private export, Escape and opt-in import passed
 toolbar popup opened
 zoom [2, 525, 421]
 native zoom layout passed
+Fault message verified missing group
+Fault message verified worker initialization
+D02 old ZIP, all and partial pauses, legacy import passed
+D03 D15 regions and advanced real request checks passed
+D04 D16 four languages, history focus, large text and 1234-day fixture passed
+D07 D08 signed fixtures and independent dynamic rule IDs passed

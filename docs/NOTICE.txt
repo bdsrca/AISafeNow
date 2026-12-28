@@ -85,3 +85,63 @@ AnyDesk · https://anydesk.com/es/downloads/windows
 AnyDesk · https://anydesk.com/pt/downloads/windows
 AnyDesk · https://anydesk.com/it/downloads/windows
 AnyDesk · https://anydesk.com/ja/downloads/windows
+Coast Capital · https://www.coastcapitalsavings.com/
+Servus Credit Union · https://servus.ca/
+DUCA · https://www.duca.com/
+Alterna Bank · https://www.alternabank.ca/en/personal
+Laurentian Bank · https://www.laurentianbank.ca/en
+Canadian Tire Bank · https://www.ctfs.com/content/ctfs3/en/homepage.html
+Questrade · https://www.questrade.com/
+KOHO · https://www.koho.ca/
+DriveTest · https://drivetest.ca/
+Revenu Québec · https://www.revenuquebec.ca/fr/
+SAAQ · https://saaq.gouv.qc.ca/
+ICBC · https://www.icbc.com/
+Manitoba · https://www.manitoba.ca/
+Alberta · https://www.alberta.ca/
+Nova Scotia · https://www.novascotia.ca/
+Saskatchewan · https://www.saskatchewan.ca/
+City of Toronto · https://www.toronto.ca/
+Halifax · https://www.halifax.ca/
+Edmonton · https://www.edmonton.ca/
+Calgary · https://www.calgary.ca/home.html
+Hydro One · https://www.hydroone.com/
+Toronto Hydro · https://www.torontohydro.com/
+407 ETR · https://www.407etr.com/
+DHL · https://www.dhl.com/ca-en/home.html
+Canpar · https://www.canpar.com/
+Fido · https://www.fido.ca/
+Virgin Plus · https://www.virginplus.ca/index.html
+Public Mobile · https://publicmobile.ca/en
+Costco · https://www.costco.ca/
+Best Buy · https://www.bestbuy.ca/en-ca
+BC Hydro · https://www.bchydro.com/index.html
+WestJet · https://www.westjet.com/en-ca
+Air Canada · https://www.aircanada.com/home/ca/en/aco/flights
+BCAA · https://www.bcaa.com/
+VIA Rail · https://www.viarail.ca/en
+TransLink · https://www.translink.ca/
+realvnc · https://www.realvnc.com/en/connect/download/viewer/
+realvnc · https://www.realvnc.com/en/connect/download/vnc/
+realvnc · https://www.realvnc.com/fr/connect/download/viewer/
+realvnc · https://www.realvnc.com/fr/connect/download/vnc/
+realvnc · https://www.realvnc.com/de/connect/download/viewer/
+realvnc · https://www.realvnc.com/de/connect/download/vnc/
+realvnc · https://www.realvnc.com/es/connect/download/viewer/
+realvnc · https://www.realvnc.com/es/connect/download/vnc/
+remotepc · https://www.remotepc.com/download.htm
+tightvnc · https://www.tightvnc.com/download/
+aeroadmin · https://www.aeroadmin.com/en/downloads.html
+islonline · https://www.islonline.com/downloads/
+anydesk · https://anydesk.com/en/downloads/linux
+anydesk · https://anydesk.com/en/downloads/mac-os
+Chase · https://www.chase.com/
+Wells Fargo · https://www.wellsfargo.com/
+Bank of America · https://www.bankofamerica.com/
+IRS · https://www.irs.gov/
+Social Security · https://www.ssa.gov/
+USAGov · https://www.usa.gov/
+USPS · https://www.usps.com/
+Verizon · https://www.verizon.com/
+T-Mobile · https://www.t-mobile.com/
+FTC · https://reportfraud.ftc.gov/

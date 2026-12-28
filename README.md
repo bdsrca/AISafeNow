@@ -1,77 +1,44 @@
-# SafeNOW 1.1.0 · Canada
+# SafeNOW 1.1.0
 
-SafeNOW is a free browser extension for everyday scam prevention. **Always free. No account, ads, tracking or data sales.** Anyone can [read the code](src). Basic blocking works without giving SafeNOW access to the addresses you visit. English and 简体中文 are included.
+**Free scam protection for the United States and Canada.** No account, ads, tracking or data sales. Basic blocking needs no access to your browsing activity. The [code is public](src). An open-source license is still pending.
 
-Internal test package · `SafeNOW-Chrome-v1.1.0.zip` · [QA runs](https://github.com/bdsrca/AISafeNow/actions/workflows/qa.yml) · [Check the file](SHA256SUMS) · [Privacy](docs/PRIVACY.md) · [Test results](docs/TESTS.md)
+**New installs start in English with both countries selected.** Choose English, 简体中文, Français or Español on the welcome page or under **Settings → About and privacy → Language**. To focus on one country, change **Protection region**. SafeNOW never checks your location.
 
-This is a test build for regular desktop Chrome windows. It hasn’t been published in the Chrome Web Store. No tool can catch every scam. Keep Chrome Safe Browsing on.
+## Install or upgrade
 
-## What happens when I use it?
+1. Get the internal test package `SafeNOW-Chrome-v1.1.0.zip` from the maintainer or build it below. Check [SHA-256](SHA256SUMS) and extract the ZIP.
+2. Open `chrome://extensions`. Turn on **Developer mode**, choose **Load unpacked** and select the folder containing manifest.json. Keep the folder.
+3. For an upgrade, close old SafeNOW pages, replace the files in the **same folder**, and choose **Reload** in the same Chrome profile. Check your language, blocked sites and contacts. Uninstalling first can erase them.
 
-- **Right away**, Chrome blocks a few very specific kinds of fake sign-in addresses. Eight rules cover banking, government and account sign-in. These are address patterns, not a count of scams. Closing the welcome page keeps this protection on.
-- **If you turn on reminders**, Chrome lets SafeNOW see the addresses you open. It checks them on your computer. It doesn’t upload them or read page text, email or passwords. Chrome may call this “Read your browsing history.” You can turn it off at any time.
-- **If someone calls and asks you to install a remote control app**, SafeNOW can remind you to hang up and check with someone you trust. Choose **Leave this page**. If the call was unexpected, use a number you already know. Leaving a page can’t undo a download or payment.
-- **If something has already happened**, select **I may have been scammed**. The steps work offline. If someone controls your computer, disconnect it from the internet and call your bank from another device.
+## What is on?
 
-[See a reminder](docs/en-remote.png) · [查看中文提醒](docs/zh-remote.png)
+- **Basic blocking** starts immediately. Chrome blocks selected sign-in address patterns. The default includes 34 rules in four groups. This number counts patterns, not scams.
+- **Automatic reminders** are optional. Chrome may say “Read your browsing history.” With permission, SafeNOW checks addresses locally. It never uploads them or reads page text, email or passwords. Remote help alerts can be turned off separately.
+- **Advanced settings** contains extra blocking, personal blocks, trusted exceptions and family contacts. Extra blocking starts off and can affect legitimate sites.
+- **Automatic updates** accepts verified risk lists bundled with new versions. No production list is available yet. Unpacked copies require manual upgrades.
 
-## Install or update on Windows
+A page can start loading before a reminder appears. No warning guarantees safety. If someone asks to control your computer or move money, hang up and call back using a number you already know. Keep Chrome Safe Browsing on.
 
-1. Get the **1.1.0 ZIP** from the maintainer or build it below. Check its SHA-256 before installing. Right-click it and choose **Extract All**. Keep the folder. You don’t need to install developer tools or sign in.
-2. In Chrome, open `chrome://extensions`. Turn on **Developer mode** and choose **Load unpacked**. Select the folder containing manifest.json. A managed computer may prevent this. Follow your organization’s rules.
-3. Choose **Turn on reminders** or **Not now**. Pin SafeNOW from the puzzle icon to check your settings. On a fresh install you should see eight built-in rules, no personal blocks and reminders off until you agree.
-4. **Already using 1.0.0 or 1.0.1?** Keep the same folder and Chrome profile. Close old SafeNOW pages, replace the folder contents with the extracted 1.1.0 files and click **Reload** in Chrome’s extension manager. Check your lists, numbers and choices before removing any backup. This ZIP needs manual updates. [Moving to a new installation](docs/STORE.md) takes a few extra steps.
+## 中文
 
-## 中文使用说明
+永久免费，无需注册，不跟踪，不出售数据。源码公开，开源许可待定。新装默认英语，同时防护美国和加拿大。欢迎页直接选择「简体中文」，也可在 **Settings → About and privacy → Language** 切换。
 
-SafeNOW 是一款免费的浏览器防骗小插件。永久免费，代码公开可查，开源许可尚未选定。无需注册，没有广告，不追踪您。基础拦截不需要您授权查看浏览活动。即使关掉欢迎页，Chrome 也会按 8 条内置规则拦截部分仿冒网址。没有提醒也不代表网站一定安全。
+解压安装包，打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择含 manifest.json 的文件夹。升级时在原文件夹替换文件，再点「重新加载」。不要先卸载。
 
-请向维护者索取 1.1.0 内测包，核对 SHA-256 后解压。在 Chrome 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择含 manifest.json 的文件夹。旧版用户请在原文件夹替换文件，再点「重新加载」。先核对个人名单和家人号码，不要先卸载旧版。
+基础拦截无需授权查看浏览活动。开启自动提醒后，网址只在本机检查。家人联系在「高级设置」里。暂无独立风险名单，解压版需要手动更新。没有提醒也不代表安全。
 
-只有选择「开启自动提醒」并授权后，SafeNOW 才能看到您打开的网址。只在本机检查，不上传，不读取网页文字或密码。有人来电要求安装远程软件时，请先挂断，再用原来保存的号码确认。若已转账或给出密码，点「我可能被骗了」查看补救步骤。离开页面不能撤销已发生的操作。
+## Français · Español
 
-## Common questions
+Gratuit, sans compte ni suivi. Dans **About and privacy → Language**, choisissez **Français**. Le blocage de base ne demande aucun accès à votre navigation. Les rappels sont facultatifs.
 
-**A page won’t open.** Chrome shows its own block screen. Open Settings → What to check. Review your personal blocks. If needed, pause only the affected group and turn it back on after checking. This does not remove personal blocks. A trusted address only silences lookalike reminders. Turning off a brand does not disable blocking.
+Gratis, sin cuenta ni seguimiento. En **About and privacy → Language**, elige **Español**. El bloqueo básico no requiere acceso a tu navegación. Los avisos son opcionales.
 
-**Who can see my settings?** Anyone using this browser profile may be able to see them. You can save up to two numbers to dial yourself. Clear my settings deletes saved lists, contacts and temporary state, revokes reminder access and restores built-in blocking. To uninstall, choose Remove in Chrome’s extension manager.
+## Build and verify
 
-**What is covered?** The Canadian directory has 32 entries and 67 distinct comparison hosts, including aliases. Optional reminders check 22 specific pages for seven remote tools and Microsoft device sign-in. They appear after a page starts loading. Unlisted addresses, other languages, changed redirects, lookalike spellings and cached pages can be missed. SafeNOW cannot monitor calls, apps, incognito windows or files. There is no live blacklist. [Rules and sources](docs/DATA.md) · [Changes](CHANGELOG.md)
+Use a full Git checkout, Node 24 and Python 3.12. Run `npm ci && npm run package`. For [Linux browser prerequisites and QA](docs/QA.md), use `sh tests/local.sh` or, after setup, `npm run qa:full`. The Chrome Web Store build has not been published.
 
-## Rebuild and test
-
-Use Node 24, npm, Python 3.12 and the committed lockfile. The bundler uses checked JavaScript, local JSON and tldts. Network is needed to acquire tools on a clean development machine. Build and tests use local input once dependencies are installed.
-
-```sh
-npm ci
-npm run lint
-npm run typecheck
-npm test
-npm run build
-npm run package
-```
-
-On Linux with the [QA prerequisites](docs/QA.md), run **`sh tests/local.sh`** for a clean build and full browser tests. With dependencies installed, use `npm run qa:policy`, `npm run qa:smoke`, `npm run qa:full` or `npm run qa:release`. The last command requires a matching tag and formal release approvals. Run `npm run test:e2e` after packaging to test the existing ZIP. Screenshots and results go to a new folder in `artifacts/`.
-
-[What SafeNOW can do](CAPABILITIES.md) · [Report a problem safely](SECURITY.md) · [Contributing](CONTRIBUTING.md)
-
-See the [test report](docs/TESTS.md), [third-party notices](docs/NOTICE.txt) and [source registry](src/data.json). This build has not been submitted to the Chrome Web Store. The working name has not undergone trademark clearance.
-
-## Project
-
-[bdsrca/AISafeNow](https://github.com/bdsrca/AISafeNow) · [P0 acceptance results](docs/TESTS.md)
-
-## Contributing
-
-Contributions are welcome through GitHub pull requests:
-
-1. Open an issue to discuss a change or report a problem.
-2. Fork the repository and create a focused branch.
-3. Include or update tests and documentation when relevant.
-4. Open a pull request describing the change and how it was validated.
-
-Please avoid adding permissions, external services, or paid dependencies without explicit project approval.
+[Tests](docs/TESTS.md) · [Actions](https://github.com/bdsrca/AISafeNow/actions/workflows/qa.yml) · [Privacy](docs/PRIVACY.md) · [Capabilities](CAPABILITIES.md) · [Data](docs/DATA.md) · [List maintenance](docs/LISTS.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md)
 
 ## License
 
-We plan to keep SafeNOW free and open source. The code is public. The owner has yet to choose an open-source license. Please ask before reusing or redistributing the code. Third-party licenses remain in effect.
+We plan to keep SafeNOW free. The owner has yet to select an open-source license. Ask before redistributing the code or artwork. [Third-party notices](docs/NOTICE.txt) · [Contributing](CONTRIBUTING.md)
