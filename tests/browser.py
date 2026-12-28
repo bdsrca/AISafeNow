@@ -260,7 +260,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  p.wait_for_timeout(250)
  assert len(w.evaluate('chrome.storage.session.get(null)'))<=1
  btn(p,'English').click();btn(p,'简体中文').wait_for()
- btn(p,'Turn off reminders and remove access').click();confirm(p);p.wait_for_timeout(400)
+ p.bring_to_front()
+ btn(p,'Turn off reminders and remove access').click();confirm(p)
+ btn(p,'Turn on reminders').wait_for()
+ p.wait_for_function("async()=>!(await chrome.permissions.contains({permissions:['webNavigation']})) && !Object.keys(await chrome.storage.session.get(null)).length",timeout=5000)
  assert not allow() and not w.evaluate('chrome.storage.session.get(null)')
  q.goto(remote);q.wait_for_timeout(300);assert q.url==remote
  add(p,3,['demo.example'])
