@@ -1,3 +1,9 @@
+# SafeNOW 1.2.0 · Internal test build
+
+- Three optional reminders for postal fees, tax notices and transfer claims, available in all four languages. Added Zelle to the US directory.
+- Signed list entries include their geographic scope. Switching regions preserves personal rules. No approved production feed or signing key is installed.
+- No permission changes, independent downloads, new runtime dependencies or store release.
+
 # SafeNOW 1.1.0 · Internal test build
 
 - English on first use. Choose English, 简体中文, Français or Español. US and Canadian protection start together.

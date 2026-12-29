@@ -1,33 +1,36 @@
 
-> safenow@1.1.0 test
+> safenow@1.2.0 test
 > node --test --test-reporter=spec tests/unit.js
 
 SILENT 124 failures []
 WARN 30 failures []
 PAUSE 21 failures []
-AMD EPYC 9V74 80-Core Processor p95 ms 1.6123759999999265
+AMD EPYC 9V74 80-Core Processor p95 ms 1.0935399999999618
 additional SILENT 537 failures []
-additional WARN 160 failures []
-additional SILENT 462 failures []
-✔ normal / deceptive / context (22.576524ms)
-✔ normalization and scope (2.744303ms)
-✔ migration, priority and privacy (8.647772ms)
-✔ offline intake (167.184351ms)
-✔ hot path (801.983284ms)
-✔ personal settings and duplicate handling (6.209377ms)
-✔ migration and failed writes (8.226079ms)
-✔ independent benign corpus (88.874012ms)
-✔ directory and reviewed phrases (80.71307ms)
-✔ bounded static templates with ownership and negative controls (94.645353ms)
-✔ D13 counted local days and D14 unavailable regions (4.589329ms)
-✔ D05 D15 regional, partner, multilingual and advanced negatives (8.529294ms)
-✔ D06 reviewed intake only (8.270757ms)
-✔ D07–09 offline detached signatures, replay, expiry, crash recovery and withdrawal (64.456243ms)
-ℹ tests 14
+additional WARN 162 failures []
+additional SILENT 468 failures []
+✔ normal / deceptive / context (19.250492ms)
+✔ normalization and scope (1.620552ms)
+✔ migration, priority and privacy (5.593712ms)
+✔ offline intake (233.734263ms)
+✔ hot path (713.926482ms)
+✔ personal settings and duplicate handling (3.763903ms)
+✔ migration and failed writes (3.121573ms)
+✔ independent benign corpus (92.904848ms)
+✔ directory and reviewed phrases (80.151441ms)
+✔ bounded static templates with ownership and negative controls (133.632244ms)
+✔ D13 counted local days and D14 unavailable regions (9.569202ms)
+✔ D05 D15 regional, partner, multilingual and advanced negatives (14.263722ms)
+✔ D06 reviewed intake only (10.235692ms)
+✔ D07–09 offline detached signatures, replay, expiry, crash recovery and withdrawal (86.037824ms)
+✔ 1.2 PARCEL · 20 warnings and 100 normal URLs (16.781236ms)
+✔ 1.2 TAX · 20 warnings and 100 normal URLs (11.592548ms)
+✔ 1.2 TRANSFER · 20 warnings and 100 normal URLs (10.50079ms)
+ℹ tests 17
 ℹ suites 0
-ℹ pass 14
+ℹ pass 17
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1556.588888
+ℹ duration_ms 1670.511832

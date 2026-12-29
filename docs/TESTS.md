@@ -1,10 +1,10 @@
-# SafeNOW 1.1.0 · Verification report
+# SafeNOW 1.2.0 · Verification report
 
 Tested in Debian Linux on an AMD EPYC 9V74 80-Core Processor, Node 24.22.3, Python 3.12, Playwright 1.62.0 and headed Chrome for Testing 151.0.7922.34 on isolated Xvfb. No real sign-in or live malicious site was used. The browser loaded the extracted production archive with a disposable profile. Separate test fixtures supply web responses. Optional permission tests used Chrome's native Deny and Allow controls via X11 input. Chrome for Testing ran on Linux. Windows testing is outstanding.
 
 ## Commands and results
 
-The README lists setup and reproduction steps. npm ci, npm run lint, npm run typecheck, npm test (14 tests), packaging and the full browser suite via npm run qa:full passed. A clean npm ci rebuild matched [SHA256SUMS](../SHA256SUMS). unzip -t passed. See [unit output](unit-run.txt) and [browser output](browser-run.txt).
+The README lists setup and reproduction steps. npm ci, npm run lint, npm run typecheck, npm test (17 tests), packaging and the full browser suite via npm run qa:full passed. A clean npm ci rebuild matched [SHA256SUMS](../SHA256SUMS). unzip -t passed. See [unit output](unit-run.txt) and [browser output](browser-run.txt).
 
 | Fixed sample group | Correct | Misses | False alerts or wrong actions | Failed samples |
 |---|---:|---:|---:|---|
@@ -16,7 +16,7 @@ The 1.0.0 test labels were frozen before adding new coverage. These synthetic te
 
 The performance test uses 2,000 synthetic brands, 200 warmups and 1,000 decisions. See [local results](browser-run.txt) and the matching GitHub Actions report for timings. These figures include automation overhead. Test fixtures never count as live threat data.
 
-## 1.1 acceptance
+## Acceptance
 
 | ID | Result | Evidence or remaining work |
 |---|---|---|
@@ -36,10 +36,12 @@ The performance test uses 2,000 synthetic brands, 200 warmups and 1,000 decision
 | D14 | PARTIAL | Missing-region simulation, catalog and combined coverage checked. No production regional threat source |
 | D15 | PASS | Seven extra patterns, default off, cancellation, opt-in, restart, regional and group intersection, disable, normal controls |
 | D16 | PARTIAL | Four languages and 1,234-day synthetic display, narrow and desktop layouts. Canada-only fixture and real US and CA selections captured. Manual signoff pending |
+| D17 | PASS | Each of three scenarios has 20 positive and 100 benign test URLs. Browser checks use four locales, verify guidance and no continue button, and check session storage for the query marker. |
+| D18 | PASS | Same-folder upgrade from pinned 1.1.0. US region, Spanish, advanced blocking, paused bank group, personal lists and opt-outs preserved. |
 
 ## Release checks
 
-The following results describe a local 1.1.0 run. [Hosted checks](https://github.com/bdsrca/AISafeNow/actions) have independent results. The internal ZIP is not a public release.
+The following results describe a local 1.2.0 run. [Hosted checks](https://github.com/bdsrca/AISafeNow/actions) have independent results. The internal ZIP is not a public release.
 
 | ID | Result | Evidence |
 |---|---|---|
@@ -66,9 +68,9 @@ Rejected isolated fixtures for an extra permission, stale ZIP, disabled rule gro
 | B02 | PASS | Closed welcome and denied access. After restart 34 top-level positives produced Chrome errors and zero loopback hits. 36 near misses loaded. Production ZIP installed in a temporary profile. |
 | B03 | PASS | Chrome accepted 34 basic regular expressions and matched each exact rule ID. Seven underlying basic sets enabled across four categories. Pausing the bank group restored access while preserving a personal rule. |
 | B04 | PASS | Verified fresh counts, empty and invalid settings states, paused group, native denial, grant and removal. Separate browser fixtures removed a declared group and forced initialization failure through an unknown paused ID. Both showed a fault with a repair link. Chrome may refuse to load a damaged file entirely. |
-| B05 | PASS | Real unpacked 1.0.0 to 1.1.0 directory upgrade using seeded preferences. Retained language, contact, blocked and trusted addresses and TD opt-out. Unit tests covered all-off, merged, retired and new IDs and failed storage writes. |
+| B05 | PASS | Real unpacked 1.0.0 to 1.2.0 directory upgrade using seeded preferences. Retained language, contact, blocked and trusted addresses and TD opt-out. Unit tests covered all-off, merged, retired and new IDs and failed storage writes. |
 | B06 | PASS | Original 175 samples retained. Additional fixed set of 537 normal URLs across 26 site families and individual controls. Zero hard blocks or strong alerts on this set. |
-| B07 | PASS | 160 warnings and 462 normal cases in directory tests, including six normal and two positive cases per entry. All 36 sensitive paths and neighbors tested. Bilingual postal phrases, Chinese and French cues and shuffled government recommendations covered. |
+| B07 | PASS | 162 warnings and 468 normal cases in directory tests, including six normal and two positive cases per entry. All 36 sensitive paths and neighbors tested. Bilingual postal phrases, Chinese and French cues and shuffled government recommendations covered. |
 | B08 | PARTIAL | Five tabs, foreground visibility, slow response, back, refresh, history, two windows, forced worker termination, withdrawal and 31-second expiry. The final browser navigation race and long sleep across a same-document event remain risks. |
 | B09 | PARTIAL | Linux Chrome for Testing 121.0.6167.184 passed the [upgrade smoke run](minimum-run.txt). No Windows or stable consumer Chrome result is claimed. |
 | B10 | PARTIAL | Linux screenshots at 1280×720 and 1366×768, 360×600 popup document, native 200% Chrome zoom on Settings, CSS 200% warning, Tab, Enter and Escape. The real toolbar popup opened and Chrome reported a POPUP context. Full visual contrast audit, manual popup review, NVDA and three voluntary usability sessions remain. |
@@ -109,6 +111,16 @@ A pass describes the checks named here. Partial indicates a remaining manual or 
 Repeat install, upgrade, refusal, revocation, full zoom and keyboard navigation on Windows 11 stable Chrome. Repeat the Linux Chrome 121 smoke checks on Windows. Test NVDA or another screen reader in both languages, including focus after editing and long IDN hosts. Recheck public endpoints from Canada. Exercise worker suspension during history changes and the ten-minute warning expiry. Compare the installed store prompts to the privacy policy. No store publication has been performed.
 
 The product owner should invite at least three consenting adults unfamiliar with computers. Using fictional scenarios only, observe whether each can explain the reminder, leave, find the family number and distinguish self-arranged help. Record anonymous outcomes only. These sessions have not taken place.
+
+## New reminders in 1.2
+
+These are local fixtures. No real transfer, tax account or delivery is involved.
+
+| Scenario | English | 简体中文 | Français | Español |
+|---|---|---|---|---|
+| Delivery | [View](en-parcel.png) | [View](zh-parcel.png) | [View](fr-parcel.png) | [View](es-parcel.png) |
+| Tax | [View](en-tax.png) | [View](zh-tax.png) | [View](fr-tax.png) | [View](es-tax.png) |
+| Transfer | [View](en-transfer.png) | [View](zh-transfer.png) | [View](fr-transfer.png) | [View](es-transfer.png) |
 
 ## Screenshots
 

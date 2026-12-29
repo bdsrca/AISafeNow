@@ -1,41 +1,54 @@
 SILENT 124 failures []
 WARN 30 failures []
 PAUSE 21 failures []
-AMD EPYC 9V74 80-Core Processor p95 ms 1.1804100000000517
+AMD EPYC 9V74 80-Core Processor p95 ms 0.8372459999999364
 additional SILENT 537 failures []
-additional WARN 160 failures []
-additional SILENT 462 failures []
-ℹ tests 14
-ℹ pass 14
+additional WARN 162 failures []
+additional SILENT 468 failures []
+ℹ tests 17
+ℹ pass 17
 ℹ fail 0
-151.0.7922.34 launch to worker ms 1576
+151.0.7922.34 launch to worker ms 939
 Native consent pending, page focus True
-151.0.7922.34 launch to worker ms 1204
+151.0.7922.34 launch to worker ms 481
 All 34 production rules supported and matched in Chrome
 34 structural blocks, server requests 0
 structural controls and neighbors passed
 restart, DNR and exact hosts passed
 Native consent pending, page focus True
-warning ms 330
-warning ms 800
+warning ms 724
+warning ms 278
 30 second expiry and cross-tab isolation passed
-warning ms 399
-warning ms 506
-warning ms 356
-warning ms 481
-warning ms 303
-warning ms 269
-warning ms 236
-warning ms 269
-warning ms 416
-warning ms 335
-warning ms 482
-warning ms 490
-four warnings before fifth response ms 721
-five tabs visible ms 1104
-warning ms 366
+warning ms 311
+warning ms 298
+warning ms 283
+warning ms 244
+warning ms 323
+warning ms 309
+warning ms 284
 warning ms 376
+warning ms 525
+warning ms 337
+warning ms 343
 warning ms 345
+warning ms 233
+warning ms 245
+warning ms 319
+warning ms 381
+warning ms 406
+warning ms 336
+warning ms 266
+warning ms 364
+warning ms 263
+warning ms 335
+warning ms 283
+D17 localized parcel, tax and transfer reminders passed
+warning ms 273
+four warnings before fifth response ms 470
+five tabs visible ms 749
+warning ms 245
+warning ms 250
+warning ms 250
 revoked during navigation
 Browser assertions passed
 151.0.7922.34
@@ -47,6 +60,7 @@ native zoom layout passed
 Fault message verified missing group
 Fault message verified worker initialization
 D02 old ZIP, all and partial pauses, legacy import passed
+D18 1.1.0 upgrade preserved region, language, protection and privacy choices
 D03 D15 regions and advanced real request checks passed
 D04 D16 four languages, history focus, narrow layout and 1234-day fixture passed
 D03 forced Chrome API rejection preserved all enabled rules and both regions

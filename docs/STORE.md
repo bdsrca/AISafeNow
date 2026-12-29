@@ -1,4 +1,4 @@
-# SafeNOW 1.1.0 · Store submission draft
+# SafeNOW 1.2.0 · Store submission draft
 
 No store entry, payment or submission has been made. The production ZIP contains manifest.json at the root. Use the SHA-256 in the repository to check the download. It checks consistency with this repository and does not prove authorship.
 
@@ -34,13 +34,13 @@ Use the [privacy policy](PRIVACY.md) and [screenshots](TESTS.md#screenshots) for
 
 Chrome distributes reviewed store updates to the same extension ID on its own schedule. Rules come with a new extension version. There is no hourly feed, update server or GitHub polling. Unpacked installs need manual replacement. Changing the folder or installing a store copy can create a different ID.
 
-1. If you use 1.0.0, first update to the unpacked 1.1.0 version in the same folder. Click Reload and check your saved choices. Keep a private note of important settings. Uninstalling may erase them.
+1. If you use 1.0.0, first update to the unpacked 1.2.0 version in the same folder. Click Reload and check your saved choices. Keep a private note of important settings. Uninstalling may erase them.
 2. Under Settings → About and privacy, select Save a settings file. The file includes addresses, so keep it private. Note family numbers and any paused groups separately.
 3. Disable the old extension before enabling the new copy. Keep the old installation until you have verified the new one.
 4. Select Choose a settings file on the new copy. Review the lists. Check only the exceptions you still trust. Import replaces the personal lists and brand preferences. It leaves contacts and blocking groups as they are. Add family numbers manually and review group switches and optional permission.
 5. Verify that only one copy is active, check the block counts and test a local help card. Remove the old copy only after verification. Delete the transfer file when done.
 
-**中文迁移**　先在原文件夹升级到 1.1.0，重新加载并核对设置。进入「设置 → 关于与隐私」，保存设置文件。文件含网站名单，请妥善保管。先停用旧版，不要卸载。在新版选择设置文件，逐一确认信任例外。家人号码需手动填写，拦截组和提醒授权需重新核对。确认新版正常后再移除旧版，删除迁移文件。
+**中文迁移**　先在原文件夹升级到 1.2.0，重新加载并核对设置。进入「设置 → 关于与隐私」，保存设置文件。文件含网站名单，请妥善保管。先停用旧版，不要卸载。在新版选择设置文件，逐一确认信任例外。家人号码需手动填写，拦截组和提醒授权需重新核对。确认新版正常后再移除旧版，删除迁移文件。
 
 ## Owner acceptance and rollback
 

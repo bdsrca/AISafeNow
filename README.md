@@ -6,6 +6,8 @@
 Your choice applies to all seven SafeNOW pages, including open tabs. Chrome controls the language of its permission prompts, file picker and extension manager. External sites choose their own language.
 Use Chrome zoom to make SafeNOW pages bigger or smaller. Old text size settings are ignored.
 
+**New in 1.2** · With automatic reminders on, SafeNOW can flag suspicious delivery fees, tax notices and money transfers. It checks the address on your device and shows a safer way to check the request. [See examples in four languages](docs/TESTS.md#new-reminders-in-12).
+
 ## Install or upgrade
 
 1. Get the internal test package `SafeNOW-Chrome-v1.2.0.zip` from the maintainer or build it below. Check [SHA-256](SHA256SUMS) and extract the ZIP.
@@ -27,13 +29,13 @@ A page can start loading before a reminder appears. No warning guarantees safety
 
 解压安装包，打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择含 manifest.json 的文件夹。升级时在原文件夹替换文件，再点「重新加载」。不要先卸载。
 
-基础拦截无需授权查看浏览活动。开启自动提醒后，网址只在本机检查。家人联系在「高级设置」里。暂无独立风险名单，解压版需要手动更新。没有提醒也不代表安全。
+基础拦截无需授权查看浏览活动。开启自动提醒后，网址只在本机检查。新增包裹补费、退税欠税和转账冒充提醒。家人联系在「高级设置」里。暂无独立风险名单，解压版需要手动更新。没有提醒也不代表安全。
 
 ## Français · Español
 
-Gratuit, sans compte ni suivi. Dans **About and privacy → Language**, choisissez **Français**. Le blocage de base ne demande aucun accès à votre navigation. Les rappels sont facultatifs.
+Gratuit, sans compte ni suivi. Dans **About and privacy → Language**, choisissez **Français**. Le blocage de base ne demande aucun accès à votre navigation. Les rappels facultatifs couvrent aussi les faux frais de livraison, avis fiscaux et virements.
 
-Gratis, sin cuenta ni seguimiento. En **About and privacy → Language**, elige **Español**. El bloqueo básico no requiere acceso a tu navegación. Los avisos son opcionales.
+Gratis, sin cuenta ni seguimiento. En **About and privacy → Language**, elige **Español**. El bloqueo básico no requiere acceso a tu navegación. Los avisos opcionales también cubren mensajes falsos sobre envíos, impuestos y transferencias.
 
 ## Build and verify
 

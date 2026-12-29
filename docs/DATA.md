@@ -1,18 +1,22 @@
-# Regional data · 1.1.0
+# Regional data · 1.2.0
 
 Checked 2026-12-28 using public HTTPS destinations, redirects, available page titles and organization markers. No login or installer was needed. These are public address facts, not site endorsements. Verification-only sources do not supply blocklist data. We excluded unconfirmed addresses, challenge pages and unverified redirects. Check again from each market before public distribution.
 
 | Mode | Directory including global accounts | Basic rules | Optional extra rules |
 |---|---:|---:|---:|
 | Canada | 68 | 25 | 4 |
-| United States | 16 | 11 | 4 |
-| Both, default | 77 | 34 | 7 |
+| United States | 17 | 11 | 4 |
+| Both, default | 78 | 34 | 7 |
 
-Seven account brands and two basic patterns participate in both areas. The combined directory has 151 unique comparison hosts. The original 32 Canadian entries and 67 comparison hosts remain. The extension also checks 36 HTTPS paths across 12 remote assistance products and one device authorization flow when permission is granted. These paths are shared across regions.
+Seven account brands and two basic patterns participate in both areas. The combined directory has 155 unique comparison hosts. The original 32 Canadian entries and 67 comparison hosts remain. The extension also checks 36 HTTPS paths across 12 remote assistance products and one device authorization flow when permission is granted. These paths are shared across regions.
 
 Basic patterns require a complete reviewed host as a prefix, an independent login or verify label, and a separate numbered or coded access domain. Each of the seven optional rules uses a different combination on a representative host from one regional group. It requires a signin label and a verify-account or verify-identity registrant with 3–8 digits. All apply to top-level HTTP(S) requests only. Official domains are excluded. Host names, country suffixes and path words alone never trigger these structural blocks.
 
 [Source records](../src/data.json) · [List rights and withdrawal](LISTS.md) · [Regression evidence](TESTS.md)
+
+## Optional scam reminders
+
+For the selected countries, the extension checks for postal fees or redelivery (Canada Post and USPS), tax refunds or debts (CRA and IRS), and transfer claims (Interac and Zelle). A matching brand token in a nonofficial host must be next to a reviewed action, or the first path segment must be an exact action. Cues cover English, French, Spanish and simplified Chinese regardless of the interface language. Private suffixes are excluded from this new check. The separate lookalike rules still run. These warnings do not add hard blocks. Other formats, shortened links and fraud on genuine sites can be missed.
 
 ## Directory audit
 
@@ -95,6 +99,9 @@ Basic patterns require a complete reviewed host as a prefix, an independent logi
 | us-usps | US | [USPS](https://www.usps.com/) | 2026-12-28 |
 | us-verizon | US | [Verizon](https://www.verizon.com/) | 2026-12-28 |
 | us-t-mobile | US | [T-Mobile](https://www.t-mobile.com/) | 2026-12-28 |
+| us-zelle | US | [Zelle](https://www.zelle.com/) | 2026-12-29 |
+
+Zelle was added on 2026-12-29 after confirming that www.zellepay.com redirects to www.zelle.com. These domains are used for comparison and the directory. No payment is initiated.
 
 ## Sensitive paths
 

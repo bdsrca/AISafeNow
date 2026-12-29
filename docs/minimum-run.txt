@@ -1,6 +1,6 @@
 121.0.6167.184
 Protected on 1 day
 Basic blocking is on · Canada + United States
-check 1.1.0 3 ['td'] ['CA_bank', 'CA_gov', 'global_account', 'CA_delivery', 'US_bank', 'US_gov', 'US_delivery']
+check 1.2.0 3 ['td'] ['CA_bank', 'CA_gov', 'global_account', 'CA_delivery', 'US_bank', 'US_gov', 'US_delivery']
 upgrade, migration, personal block, 34 match checks passed
 private export, Escape and opt-in import passed
