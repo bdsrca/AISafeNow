@@ -72,7 +72,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    expect(p.locator('html')).to_have_attribute('lang','zh-CN')
   for screen in ['settings','links','exit','popup']:
    p.goto(prefix+screen+'.html');p.locator('h1').wait_for()
-   if screen=='settings':p.locator('[data-route=groups]').click();p.locator('.group').first.wait_for()
+   if screen=='settings':p.locator('[data-route=advanced]').click();p.locator('[data-route=groups]').click();p.locator('.group').first.wait_for()
    if screen=='popup':p.set_viewport_size(dict(width=360,height=600))
    else:p.set_viewport_size(dict(width=1366,height=768))
    assert p.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth")

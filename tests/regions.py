@@ -22,6 +22,7 @@ def launch():
 def home():
  p.goto(base+'settings.html');p.locator('.access').wait_for()
 def go(id):
+ if id=="groups":go("advanced")
  p.locator('[data-route='+id+']').click()
  expect(p.locator('.detail')).to_have_attribute('data-view',id)
 def sets():return w.evaluate("chrome.declarativeNetRequest.getEnabledRulesets()")
@@ -44,8 +45,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert p.locator('.region option').count()==3
  expect(p.locator('.days em')).to_have_text('1')
  assert len(sets())==7
- p.locator('.remoteSwitch').click();p.keyboard.press('Escape')
+ go('advanced');p.locator('.remoteSwitch').click();p.keyboard.press('Escape')
  expect(p.locator('.remoteSwitch')).to_have_attribute('aria-checked','false')
+ home()
  # A configured profile starts online updates off. Never opt into live traffic in this test.
  if p.locator('.auto').get_attribute('aria-checked')=='true':
   p.locator('.auto').click();confirm()

@@ -1,3 +1,4 @@
+import { level, warnings, waitUntil } from "./levels.js";
 import { groups, plan, regional, setId, countDay } from "./region.js";
 import trust from "./trust.json" with { type: "json" };
 import { download, due } from "./updates.js";
@@ -192,7 +193,7 @@ function inTab(tab, fn) {
 
 const drop = (tab) => session.remove(String(tab));
 async function context(tab) {
-  /** @type {{ref?:string,shown?:boolean,seen?:string,pass?:string,doc?:string,until:number,r?:any}} */
+  /** @type {{ref?:string,shown?:boolean,counted?:boolean,readyAt?:number,advanced?:boolean,seen?:string,pass?:string,doc?:string,until:number,r?:any}} */
   const c = /** @type {any} */ ((await session.get(String(tab)))[tab]);
   if (c && Date.now() < c.until) return c;
   if (c) await drop(tab);
@@ -394,7 +395,7 @@ async function snapshot() {
       decide &&
       data.sensitive.some((e) => !prefs.disabledScenes.includes(e.category)))
   );
-  const { protection } = await local.get("protection");
+  const { protection, warningTotal } = await local.get(["protection", "warningTotal"]);
   const record = countDay(
     protection,
     active && !fault && list.status !== "failedList",
@@ -409,6 +410,10 @@ async function snapshot() {
     advanced: liveSets.filter((id) => id.startsWith("adv_")).length,
     active,
     days: record?.days || 0,
+    warningTotal: warnings(warningTotal),
+    level: level(on, prefs.advanced),
+    rulesTotal: fault || list.count == null ? null :
+      basic.length + liveSets.filter(id => id.startsWith("adv_")).length + actual.length + list.count,
     list: {
       ...list,
       configured,
@@ -491,7 +496,7 @@ async function handle(m, s) {
     await syncRules({ personalLists: { block: [] } });
     await reconcileGroups([], defaults(data, lang));
     cancelDownload();
-    await local.remove(["paused", "prefs", "protection", "onlineLists", "listError"]);
+    await local.remove(["paused", "prefs", "protection", "warningTotal", "onlineLists", "listError"]);
     await listState(defaults(data, lang));
     await local.set({ installed: true });
     decide = compile(data, await read());
@@ -510,11 +515,21 @@ async function handle(m, s) {
   )
     throw Error();
   if (m.type === "show") {
-    await session.set({ [tab]: { ...c, shown: true } });
-    return { ...c.r, until: c.until };
+    const advanced = c.advanced ?? (await read()).advanced;
+    const readyAt = c.readyAt ?? waitUntil(c.r.action, advanced, Date.now());
+    await session.set({ [tab]: { ...c, shown: true, readyAt, advanced } });
+    return { ...c.r, until: c.until, readyAt, advanced };
+  }
+  if (m.type === "displayed" && c.shown) {
+    if (!c.counted) {
+      const {warningTotal} = await local.get("warningTotal");
+      await session.set({[tab]: {...c,counted:true}});
+      await local.set({warningTotal:Math.min(Number.MAX_SAFE_INTEGER, warnings(warningTotal)+1)});
+    }
+    return true;
   }
   const e = data.sensitive.find((e) => e.id === c.r.id);
-  if (m.type !== "continue" || !e || c.r.action !== "PAUSE") throw Error();
+  if (m.type !== "continue" || !e || !c.shown || c.readyAt == null || Date.now() < c.readyAt || c.r.action !== "PAUSE") throw Error();
   await session.set({ [tab]: { pass: e.id, until: Date.now() + 30000 } });
   try {
     await tabs.update(tab, { url: entry(e) });

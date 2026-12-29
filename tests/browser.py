@@ -79,7 +79,7 @@ def home(p):
  p.goto(base+"settings.html");p.locator(".access").wait_for()
 def menu(p,id):
  home(p)
- if id in ("block","family","trust"):p.locator('[data-route=advanced]').click()
+ if id in ("block","family","trust","groups"):p.locator('[data-route=advanced]').click()
  if id=="clear":p.locator('[data-route=about]').click()
  p.locator('[data-route="'+id+'"]').click()
  expect(p.locator('.detail')).to_have_attribute("data-view",id)
@@ -116,8 +116,8 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  expect(p.locator('header button')).to_have_count(0)
  localeTo(p,'zh');shot(p,'zh-welcome');localeTo(p,'en')
  p.close()
- p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status div.metric span')).to_have_text(['Built-in rules','34'])
- expect(p.locator('.status strong')).to_have_text('Protection')
+ p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status div.metric span')).to_have_text(['Active rules','34','Warnings shown','0'])
+ expect(p.locator('.status strong')).to_have_text('Protection level')
  expect(p.locator('.status a span')).to_have_text(['Blocklist','Not available yet'])
  expect(p.locator('details')).to_have_count(0)
  with open('src/data.json') as source: packaged=json.load(source)['release']['packagedAt']
@@ -126,7 +126,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  shot(p,'en-basic')
  p.goto(base+'settings.html');p.on('dialog',lambda d:d.accept())
  assert p.evaluate("chrome.runtime.sendMessage({type:'continue',url:'https://example.org/'})") is None
- p.locator('.access').click();prompt(p,False);assert not allow()
+ p.locator('.access').click();p.locator('[data-level=Recommended]').click();prompt(p,False);assert not allow()
  add(p,4,['demo.example'])
  add(p,3,['demo.example'])
  assert len(w.evaluate('chrome.declarativeNetRequest.getDynamicRules()'))==1
@@ -169,8 +169,23 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  p.bring_to_front();menu(p,'block');btn(p,'Remove').click();confirm(p);p.wait_for_timeout(250)
  q.goto(local('demo.example'));assert any(h.startswith('demo.example:') for h in hits)
  print('restart, DNR and exact hosts passed')
- p.bring_to_front();home(p);p.locator('.access').click();prompt(p,True);assert allow()
+ p.bring_to_front();home(p);p.locator('.access').click();p.locator('[data-level=Recommended]').click();prompt(p,True);assert allow()
  print('granted',w.evaluate('chrome.permissions.getAll()'))
+ expect(p.locator('.access')).to_have_attribute('data-current','levelRecommended')
+ p.locator('.access').click();shot(p,'level-picker')
+ p.locator('[data-level=Advanced]').click()
+ expect(p.locator('.access')).to_have_attribute('data-current','levelAdvanced')
+ q.bring_to_front();pause(q,remote)
+ btnContinue=btn(q,'I arranged this. Continue once')
+ expect(btnContinue).to_be_disabled()
+ assert not q.evaluate("chrome.runtime.sendMessage({type:'continue'})")
+ q.wait_for_function("()=>chrome.storage.local.get('warningTotal').then(x=>x.warningTotal===1)")
+ q.reload();expect(btnContinue).to_be_visible()
+ expect(btnContinue).to_be_enabled(timeout=8000)
+ assert w.evaluate("chrome.storage.local.get('warningTotal').then(x=>x.warningTotal)") == 1
+ q.goto(base+'exit.html')
+ p.bring_to_front();p.locator('.access').click();p.locator('[data-level=Recommended]').click()
+ expect(p.locator('.access')).to_have_attribute('data-current','levelRecommended')
  add(p,4,['anydesk.com'])
  # Stop the real service worker and let the navigation wake it.
  cd=c.browser.new_browser_cdp_session()
@@ -245,7 +260,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   print('D17 localized parcel, tax and transfer reminders passed')
  localeTo(p,'en')
  if FULL:
-  p.locator('.remoteSwitch').click();confirm(p)
+  menu(p,'advanced');p.locator('.remoteSwitch').click();confirm(p)
   expect(p.locator('.remoteSwitch')).to_have_attribute('aria-checked','false')
   q.goto(remote);q.wait_for_timeout(400);assert q.url==remote
   pause(q,device)
@@ -299,13 +314,13 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert len(w.evaluate('chrome.storage.session.get(null)'))<=1
  localeTo(p,'en')
  p.bring_to_front()
- p.locator('.access').click();confirm(p)
- expect(p.locator('.access')).to_have_attribute('aria-checked','false')
+ p.locator('.access').click();p.locator('[data-level=Basic]').click();confirm(p)
+ expect(p.locator('.access')).to_have_attribute('data-current','levelBasic')
  p.wait_for_function("async()=>!(await chrome.permissions.contains({permissions:['webNavigation']})) && !Object.keys(await chrome.storage.session.get(null)).length",timeout=5000)
  assert not allow() and not w.evaluate('chrome.storage.session.get(null)')
  q.goto(remote);q.wait_for_timeout(300);assert q.url==remote
  add(p,3,['demo.example'])
- p.bring_to_front();home(p);p.locator('.access').click()
+ p.bring_to_front();home(p);p.locator('.access').click();p.locator('[data-level=Recommended]').click()
  if not allow():prompt(p,True)
  assert allow()
  if FULL:
@@ -317,7 +332,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   goto(q,remote);p.wait_for_timeout(500)
   assert not allow() and q.url==remote and not w.evaluate('chrome.storage.session.get(null)')
   print('revoked during navigation')
-  p.bring_to_front();p.reload();p.locator('.access').click()
+  p.bring_to_front();p.reload();p.locator('.access').click();p.locator('[data-level=Recommended]').click()
   if not allow():prompt(p,True)
   assert allow()
  menu(p,'clear');p.locator('.danger').click();confirm(p);confirm(p);p.wait_for_timeout(400)
