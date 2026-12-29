@@ -1,4 +1,8 @@
 {
+  "UNSAFE_INSTALL": "Antes de instalar",
+  "UNSAFE_INSTALL_HELP": "La dirección parece imitar una descarga o verificación. No ejecutes comandos ni instales nada desde esta página.",
+  "VERIFY_ADDRESS": "Revisa la dirección web",
+  "VERIFY_ADDRESS_HELP": "El nombre parece conocido, pero el sitio podría ser una imitación. No introduzcas contraseñas ni códigos.",
   "description": "Protección gratuita en EE. UU. y Canadá. El bloqueo básico no requiere acceso a tu navegación.",
   "language": "Idioma",
   "region": "Región protegida",

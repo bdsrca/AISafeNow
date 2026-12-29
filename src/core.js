@@ -1,3 +1,4 @@
+import { localRisk } from "./screen.js";
 import { scope, regional } from "./region.js";
 import factory from "./defaults.json" with { type: "json" };
 import { parse } from "tldts";
@@ -285,7 +286,7 @@ function scenarioFor(b, phrase, url) {
     return scenario.reason;
 }
 export const entry = (e) => "https://" + e.host + e.pathRule;
-export function compile(data, p) {
+export function compile(data, p, paused = []) {
   const areas = regional(data, p);
   const brands = data.brands
     .filter(
@@ -304,6 +305,11 @@ export function compile(data, p) {
       hosts: [b.host],
       words: aliases([b.name]),
     });
+  const activeIds = new Set(brands.map(b => b.id));
+  const enabled = new Set(data.brands.filter(b => activeIds.has(b.id) &&
+    !paused.includes(b.group)).map(b => b.id));
+  const official = new Set(data.brands.flatMap(b =>
+    b.hostRules.map(r => suffix(r.host).domain)));
   const blocked = new Set(p.personalLists.block),
     trusted = new Set(p.personalLists.trust);
   return (raw) => {
@@ -329,6 +335,8 @@ export function compile(data, p) {
       return { action: "PAUSE", reason: e.category, id: e.id, host: h };
     const s = suffix(h);
     if (trusted.has(h) || !(s.isIcann || s.isPrivate)) return silent;
+    // A country-specific Google hostname is not a deceptive google.com prefix.
+    if (h === "google.com.hk" || h === "www.google.com.hk") return silent;
     // A hosting suffix is not a brand signal. Require an adjacent access cue.
     const tokens = tokensOf(h.slice(0, -s.publicSuffix.length - 1));
     const cues = tokens.filter((x) => lures.has(x));
@@ -357,6 +365,10 @@ export function compile(data, p) {
         host: h,
         id: "government",
       };
+    if (!s.isPrivate && !official.has(s.domain)) {
+      const risk = localRisk(s.domain, s.publicSuffix, h, enabled, paused);
+      if (risk) return {action:"WARN", ...risk, host:h};
+    }
     let weak = false;
     for (const b of brands) {
       if (b.hosts.includes(h)) continue;

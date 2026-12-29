@@ -1,4 +1,8 @@
 {
+  "UNSAFE_INSTALL": "Check before you install",
+  "UNSAFE_INSTALL_HELP": "This address looks like a software download or a verification trick. Don’t run commands or install anything from this page.",
+  "VERIFY_ADDRESS": "Check the website address",
+  "VERIFY_ADDRESS_HELP": "The name looks familiar, but the address may be an imitation. Don’t enter a password or a code.",
   "description": "Free scam protection for the US and Canada. Basic blocking needs no browsing access.",
   "language": "Language",
   "region": "Protection region",

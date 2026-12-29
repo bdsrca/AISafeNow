@@ -26,13 +26,15 @@ SafeNOW only works in regular Chrome windows on your computer. It can’t read y
 
 ## Blocklist updates
 
-The built-in rules work offline. If your build includes a trusted public key, you can opt in to [signed updates](docs/BANKS.md) for suspected bank, money transfer and delivery scams. GitHub sees your IP address when SafeNOW checks for updates. We never send the addresses you visit.
+The built-in rules work offline. If your build includes a trusted public key, you can opt in to [signed updates](docs/BANKS.md) for suspected bank, delivery, payment and account scams. GitHub sees your IP address when SafeNOW checks for updates. We never send the addresses you visit.
+
+In 1.3, reminders can also flag a lookalike sign-in address or a suspicious AI installer link. They use the address alone. SafeNOW can’t see a fake CAPTCHA on a page or check what you run on your computer. [How we limit false alarms](docs/SCREENING.md).
 
 ## Try SafeNOW
 
 We’re still testing SafeNOW, so it’s not on the Chrome Web Store yet. You’ll need desktop Chrome 121 or newer.
 
-1. Unzip `SafeNOW-Chrome-v1.2.2.zip`.
+1. Unzip `SafeNOW-Chrome-v1.3.0.zip`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder containing `manifest.json`.
 

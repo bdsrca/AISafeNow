@@ -1,4 +1,8 @@
 {
+  "UNSAFE_INSTALL": "Avant d’installer quoi que ce soit",
+  "UNSAFE_INSTALL_HELP": "Cette adresse évoque un faux téléchargement ou une fausse vérification. N’exécutez aucune commande et n’installez rien.",
+  "VERIFY_ADDRESS": "Vérifiez l’adresse du site",
+  "VERIFY_ADDRESS_HELP": "Le nom semble familier, mais ce site pourrait être une imitation. Ne saisissez ni mot de passe ni code.",
   "description": "Protection gratuite au Canada et aux États-Unis. Le blocage de base ne nécessite aucun accès à la navigation.",
   "language": "Langue",
   "region": "Région couverte",

@@ -86,7 +86,8 @@ const listState = async (prefs, incoming = null) =>
     Date.now(),
     regional(data, prefs),
     incoming,
-    (await pausedIds()).includes("bank"),
+    false,
+    await pausedIds(),
   );
 async function save(p, paused = undefined) {
   validate(p, data);
@@ -109,7 +110,7 @@ async function save(p, paused = undefined) {
       (await listState(p)).status === "failedList"
     )
       throw Error();
-    decide = compile(data, p);
+    decide = compile(data, p, paused ?? before);
     broken = false;
   } catch {
     broken = true;
@@ -117,7 +118,7 @@ async function save(p, paused = undefined) {
     await reconcileGroups(before, old);
     await syncRules(old);
     await listState(old);
-    decide = compile(data, old);
+    decide = compile(data, old, before);
     broken = false;
     throw Error();
   }
@@ -335,7 +336,7 @@ const ready = serial(async () => {
   if (prefs || next.length)
     await local.set({ prefs: overrides(p, data, lang), paused: next });
   await reconcileGroups(next, p);
-  decide = compile(data, p);
+  decide = compile(data, p, next);
   await syncRules(p);
   if (await enabled()) {
     listen();

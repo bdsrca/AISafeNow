@@ -235,7 +235,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   for loc in ('en','zh','fr','es'):
    localeTo(p,loc)
    copy=json.loads(open('src/'+loc+'.json').read())
-   for target,reason in [('usps-redelivery.example.org','PARCEL'),('cra.example.org/refund','TAX'),('zelle-accept-transfer.example.org','TRANSFER')]:
+   for target,reason in [('usps-redelivery.example.org','PARCEL'),('cra.example.org/refund','TAX'),('zelle-accept-transfer.example.org','TRANSFER'),('chatgpt-installer.net','UNSAFE_INSTALL'),('micros0ft-login.com','VERIFY_ADDRESS')]:
     pause(q,'https://'+target+'?QA_QUERY#QA_FRAGMENT')
     expect(q.locator('h1')).to_have_text(copy[reason])
     expect(q.locator('body')).to_contain_text(copy[reason+'_HELP'])

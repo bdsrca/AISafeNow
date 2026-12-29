@@ -1,3 +1,5 @@
+import { deliveryRegion, expandedChannel } from "./auto-policy.js";
+import { extendedTarget } from "./screen.js";
 import { autoKey, withinScope, financeChannel } from "./auto-policy.js";
 import { bankRegion } from "./bank-policy.js";
 import { host, rule, suffix } from "./core.js";
@@ -92,14 +94,15 @@ export async function verifyList(
   ).join("");
   const text = new TextDecoder("utf-8", { fatal: true }).decode(raw),
     m = JSON.parse(text);
-  const combined = m.channel === financeChannel;
+  const expanded = m.channel === expandedChannel;
+  const combined = expanded || m.channel === financeChannel;
   exact(
     m,
     "schema channel version keyId issued expires count source sourceVersion entries revoke" + (combined ? " notices" : ""),
   );
   check(
     text === JSON.stringify(m) &&
-      (combined ? m.schema === 2 && keyId === autoKey :
+      (combined ? m.schema === (expanded ? 3 : 2) && keyId === autoKey :
         m.schema === 1 && m.channel === "safenow-na-v2" && m.source !== "safenow-finance") &&
       keyId === m.keyId &&
       Number.isSafeInteger(m.version) &&
@@ -142,7 +145,8 @@ export async function verifyList(
   });
   return {
     rules,
-    bank: m.entries.map((e) => combined && !!bankRegion(e.host)),
+    groups: m.entries.map((e) => bankRegion(e.host) ? "bank" :
+      deliveryRegion(e.host) ? "delivery" : expanded ? extendedTarget(e.host)?.group : null),
     regions: m.entries.map((e) => e.region),
     digest,
     version: m.version,
@@ -194,6 +198,7 @@ export async function reconcileList(
   regions = ["CA", "US"],
   incoming = null,
   bankPaused = false,
+  paused = [],
 ) {
   try {
     const {
@@ -239,7 +244,8 @@ export async function reconcileList(
       // Check the entire signed batch before filtering. Stable IDs survive region changes.
       const selected = chosen.rules.filter(
         (_, i) =>
-          !(bankPaused && chosen.bank[i]) &&
+          !(bankPaused && chosen.groups[i] === "bank") &&
+          !paused.includes(chosen.groups[i]) &&
           (chosen.regions[i] === "global" || regions.includes(chosen.regions[i])),
       );
       await apply(dnr, selected);
