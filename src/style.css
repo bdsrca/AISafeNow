@@ -393,6 +393,7 @@ footer {
 }
 .popup .status a {
   display: block;
+  overflow-wrap: anywhere;
   text-align: left;
   width: 100%;
   border-top: 1px solid #bbb;
@@ -415,12 +416,14 @@ footer {
   text-align: left;
   margin: 4px 0 10px;
 }
-.popup details {
-  text-align: left;
-  margin: 0;
+.popup .status small {
+  display: block;
 }
+
 .popup footer {
-  margin: 4px 0;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  margin: 8px 0 0;
 }
 .warning {
   text-align: center;

@@ -870,11 +870,13 @@ async function render() {
       badge.alt = "";
       badge.src = broken || !active ? "mark.svg" : "shield.svg";
       title(
-        broken ? t.fault : s.on ? t.on : !active && !s.count ? t.empty : t.off,
+        broken ? t.fault : s.on ? t.on : !active && !s.count && !s.list.count ? t.empty : t.off,
       );
       const box = el("div", "", main, "status");
-      el("strong", t.base + " · " + active, box);
-      el("span", basic, box);
+      el("strong", t.protectionLabel, box);
+      el("span", t.ruleLabel + " · " + active, box);
+      if (s.degraded) para(t.degraded, box);
+      if (!broken && s.live.length < groups.length) para(basic, box);
       if (s.live.length < groups.length)
         para(
           groups
@@ -885,15 +887,23 @@ async function render() {
             t.paused,
           box,
         );
-      link(t.count + " · " + s.count, "settings.html#block", box);
+      const { status, count } = s.list;
+      const summary =
+        status === "unavailable"
+          ? t.noBlocklist
+          : status === "active"
+            ? count || t.noSites
+            : status === "fallback"
+              ? t.fallback + " · " + count
+              : t[status];
+      const row = link(t.blocklist + " · " + summary, "settings.html", box);
+      if (!p.useList) el("small", t.listPaused, row);
+      else if (status === "active" && count) el("small", t.auto, row);
       if (broken) link(t.repair, "settings.html").className = "primary";
       else if (s.on) link(t.help, "help.html").className = "primary";
       else link(t.enable, "settings.html").className = "primary";
       if (!s.on || broken) link(t.help, "help.html");
-      const d = section("problem");
-      para(t.trouble, d);
-      link(t.settings, "settings.html", d);
-      el("footer", t.localOnly + " · SafeNOW " + version);
+      el("footer", "SafeNOW " + version + " · " + data.release.packagedAt);
     }
   }
   if (page === "exit") {
