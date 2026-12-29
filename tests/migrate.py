@@ -64,7 +64,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   assert 'largeText' not in saved
   assert all(saved[k]==seed[k] for k in ['locale','personalLists','contacts','disabledBrandIds'])
   assert not w.evaluate("chrome.permissions.contains({permissions:['webNavigation']})")
-  go('groups')
+  go('advanced');go('groups')
   if fullPause:
    expect(page.locator('.group[aria-checked=false]')).to_have_count(4)
    c.close();continue
@@ -99,7 +99,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  expect(page.locator('html')).to_have_attribute('lang','es')
  expect(page.locator('.region')).to_have_value('US')
  saved=prefs()['prefs']
- assert saved['catalogVersion']=='1.3.0' and all(saved[k]==v for k,v in seed.items() if k!='catalogVersion')
+ assert saved['catalogVersion']=='1.4.0' and all(saved[k]==v for k,v in seed.items() if k!='catalogVersion')
  assert prefs()['paused']==['bank']
  assert set(live())=={'US_gov','US_delivery','global_account','adv_US_gov','adv_US_delivery','adv_global_account'}
  assert not w.evaluate("chrome.permissions.contains({permissions:['webNavigation']})")

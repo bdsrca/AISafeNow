@@ -107,7 +107,7 @@ function ask(message, extra = null) {
   });
 }
 const groups = [...new Set(data.structuralRules.map((x) => x.group))];
-function permission(parent, on, compact = false) {
+function permission(parent, on) {
   const act = async () => {
     if (on) {
       if (!(await ask(t.disable + "?"))) return;
@@ -123,17 +123,49 @@ function permission(parent, on, compact = false) {
     finished = true;
     await render();
   };
-  if (compact) {
-    const b = toggle(parent, t.reminders, on, act, on ? "" : t.accessShort);
-    b.classList.add("access");
-    b.setAttribute(
-      "aria-label",
-      t.reminders + " · " + (on ? t.disable : t.enable),
-    );
-  } else {
-    el("p", t.privacy, parent, "permission");
-    button(on ? t.disable : t.enable, act, parent, "primary");
+  el("p", t.privacy, parent, "permission");
+  button(on ? t.disable : t.recommend, act, parent, "primary");
+}
+function chooseLevel(s) {
+  const dialog = el("dialog", "", main, "levelDialog");
+  dialog.setAttribute("aria-label", t.chooseLevel);
+  el("h2", t.chooseLevel, dialog);
+  for (const id of ["Basic","Recommended","Advanced"]) {
+    const key = "level" + id;
+    const selected = s.level === key && (id !== "Basic" || !p.advanced);
+    const b = button("", async () => {
+      dialog.close();
+      if (selected) return;
+      const extra = id === "Advanced";
+      if (extra && !s.live.length) {
+        para(t.noGroup);
+        return;
+      }
+      if (id === "Basic") {
+        if (!(await ask(t.disable + "?"))) return;
+        if (s.on) await chrome.permissions.remove(access);
+      } else if (!s.on) {
+        document.body.dataset.consent = "pending";
+        try {
+          if (!(await chrome.permissions.request(access))) return;
+        } finally {
+          document.body.dataset.consent = "finished";
+          await render();
+        }
+      }
+      if (p.advanced !== extra) await change(n => (n.advanced = extra));
+      else await render();
+    }, dialog, "levelOption");
+    b.dataset.level = id;
+    b.setAttribute("aria-pressed", String(selected));
+    b.removeAttribute("aria-label");
+    el("strong", (selected ? "✓ " : "") + t[key], b);
+    el("span", t["desc"+id], b);
   }
+  para(t.privacy, dialog);
+  button(t.cancel, () => dialog.close(), dialog, "levelCancel");
+  dialog.onclose = () => dialog.remove();
+  dialog.showModal();
 }
 function transfer(parent) {
   el("h2", t.transfer, parent);
@@ -399,7 +431,7 @@ function days(parent, s) {
   line.append(parts[1] || "");
 }
 const parents = {
-  groups: "home",
+  groups: "advanced",
   advanced: "home",
   block: "advanced",
   trust: "advanced",
@@ -492,6 +524,12 @@ function settings(s) {
     )
       para(t[s.list.status], top);
     const protection = panel(detail, t.protection);
+    const levels = button("", () => chooseLevel(s), protection, "access menuItem");
+    levels.setAttribute("aria-label", t.level + " · " + t[s.level]);
+    levels.dataset.current = s.level;
+    el("span", t.level, levels);
+    el("span", t[s.level], levels, "val");
+    el("span", "›", levels, "chevron");
     const availableRegions = available(data);
     const options = availableRegions.map((id) => [id]);
     if (availableRegions.length === 2) options.unshift(availableRegions);
@@ -507,18 +545,6 @@ function settings(s) {
     );
     select.disabled =
       options.length === 0 || (options.length === 1 && !!select.value);
-    route(protection, "groups", s.live.length + " / 4");
-    permission(protection, s.on, true);
-    toggle(protection, t.remoteHelp, remote, async () => {
-      if (!s.on) {
-        if (!(await ask(t.both + " " + t.privacy))) return;
-        if (!(await chrome.permissions.request(access))) return;
-      }
-      if (remote && !(await ask(t.turnOff))) return;
-      await change(
-        (n) => (n.disabledScenes = remote ? ["REMOTE_SUPPORT"] : []),
-      );
-    }).classList.add("remoteSwitch");
     const updates = panel(detail, t.updates);
     if (s.list.configured) {
       toggle(updates, t.auto, s.list.online, async () => {
@@ -577,6 +603,17 @@ function settings(s) {
       },
       t.strictInfo,
     ).classList.add("strict");
+    route(card, "groups", s.live.length + " / 4");
+    toggle(card, t.remoteHelp, remote, async () => {
+      if (!s.on) {
+        if (!(await ask(t.both + " " + t.privacy))) return;
+        if (!(await chrome.permissions.request(access))) return;
+      }
+      if (remote && !(await ask(t.turnOff))) return;
+      await change(
+        (n) => (n.disabledScenes = remote ? ["REMOTE_SUPPORT"] : []),
+      );
+    }).classList.add("remoteSwitch");
     for (const id of ["block", "trust", "family"])
       route(
         card,
@@ -630,6 +667,7 @@ function settings(s) {
       t.privacy,
       t.local,
       t.dayNote,
+      t.countNote,
       t.limits,
       t.late,
       t.update,
@@ -719,10 +757,36 @@ async function warning(attempt) {
     if (b) para(t.watch + " · " + b.name + " · " + b.host);
     para(t.app);
   }
-  if (p.contacts.length) family(section("shortContact"));
+  if (r.advanced) para(t.callFirst).className = "callFirst";
+  if (p.contacts.length) family(section("shortContact", !!r.advanced));
   else link(t.addFamily, "settings.html#family").className = "contact";
 
-  if (pause) button(t.continue, () => send("continue"));
+  if (pause) {
+    const proceed = button(t.continue, () => send("continue"));
+    function update() {
+      if (!proceed.isConnected) return;
+      const left = Math.ceil((r.readyAt - Date.now()) / 1000);
+      proceed.disabled = left > 0;
+      proceed.textContent = t.continue + (left > 0 ? " · " + left + " s" : "");
+      if (left > 0) setTimeout(update, 250);
+    }
+    update();
+  }
+  // Only count a rendered, visible warning. The worker deduplicates reloads.
+  function visible() {
+    if (attempt !== renderId) {
+      document.removeEventListener("visibilitychange", visible);
+      return;
+    }
+    if (document.visibilityState !== "visible") return;
+    document.removeEventListener("visibilitychange", visible);
+    requestAnimationFrame(() => {
+      if (attempt === renderId && document.visibilityState === "visible" && leave.isConnected)
+        send("displayed").catch(() => {});
+    });
+  }
+  document.addEventListener("visibilitychange", visible);
+  visible();
   if (pause) para(t.restart);
   nav("help");
   const d = section("diagnostic");
@@ -880,10 +944,16 @@ async function render() {
         broken ? t.fault : s.on ? t.on : !active && !s.count && !s.list.count ? t.empty : t.off,
       );
       const box = el("div", "", main, "status");
-      el("strong", t.protectionLabel, box);
+      if (!broken) days(main, s);
+      main.append(box);
+      el("strong", t.level, box);
+      el("span", t[s.level], box, "levelValue");
       const rules = el("div", "", box, "metric");
-      el("span", t.ruleLabel, rules);
-      el("span", String(active), rules, "value");
+      el("span", t.rulesTotal, rules);
+      el("span", broken ? "—" : String(s.rulesTotal ?? "—"), rules, "value");
+      const totals = el("div", "", box, "metric totals");
+      el("span", t.warningTotal, totals);
+      el("span", String(s.warningTotal), totals, "value");
       if (s.degraded) para(t.degraded, box);
       if (!broken && s.live.length < groups.length) para(basic, box);
       if (s.live.length < groups.length)
@@ -985,7 +1055,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (
     area === "local" &&
     !saving &&
-    (changes.prefs || changes.paused || changes.listChecked || changes.listError) &&
+    (changes.prefs || changes.paused || changes.warningTotal || changes.listChecked || changes.listError) &&
     (["settings", "popup", "welcome"].includes(page) ||
       (changes.prefs && (next?.locale ?? "en") !== p?.locale))
   ) {

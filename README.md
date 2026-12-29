@@ -30,11 +30,17 @@ The built-in rules work offline. If your build includes a trusted public key, yo
 
 In 1.3, reminders can also flag a lookalike sign-in address or a suspicious AI installer link. They use the address alone. SafeNOW can’t see a fake CAPTCHA on a page or check what you run on your computer. [How we limit false alarms](docs/SCREENING.md).
 
+## Choose your protection
+
+Open Settings and choose **Basic**, **Recommended** or **Advanced**. Basic uses blocking rules without reading the addresses you open. Recommended adds local reminders with your permission. Advanced adds stricter rules and a five-second wait before continuing from a remote access or device sign-in warning. List updates have a separate switch.
+
+The popup counts days with confirmed protection, active rules and warnings shown. It can’t tell how many scams were stopped. The [offline model experiment](docs/MODEL.md) raised too many false alarms and is excluded from the extension.
+
 ## Try SafeNOW
 
 We’re still testing SafeNOW, so it’s not on the Chrome Web Store yet. You’ll need desktop Chrome 121 or newer.
 
-1. Unzip `SafeNOW-Chrome-v1.3.0.zip`.
+1. Unzip `SafeNOW-Chrome-v1.4.0.zip`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder containing `manifest.json`.
 

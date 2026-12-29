@@ -1,3 +1,7 @@
+# 1.4.0
+
+Choose a protection level in Settings. Advanced adds a five-second delay to sensitive continuation buttons and highlights family help. The popup now shows active rules, days protected and warnings shown. No new permissions. The offline classifier failed its false-positive target and stays outside the extension.
+
 # 1.3.0
 
 The optional signed list now includes account and software impersonation. Local reminders can recognize selected altered spellings with a sign-in or installation prompt. Fixed a false warning on google.com.hk. No new permissions or settings. See [screening](docs/SCREENING.md).
