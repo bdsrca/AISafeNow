@@ -1,3 +1,4 @@
+import { autoKey, withinScope } from "./auto-policy.js";
 import { host, rule, suffix } from "./core.js";
 const offset = 1100000000;
 export const capacity = 850;
@@ -121,6 +122,7 @@ export async function verifyList(
       m.entries.length === m.count &&
       m.revoke === (m.count === 0),
   );
+  if (keyId === autoKey) check(withinScope(m));
   check(m.count <= capacity, "failedList");
   let prev = "";
   const rules = m.entries.map((e, i) => {

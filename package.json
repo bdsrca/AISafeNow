@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node build.js",
     "package": "npm run build && python3 pack.py",
-    "test": "node --test --test-reporter=spec tests/unit.js",
+    "test": "node --test --test-reporter=spec tests/unit.js tests/auto.js tests/dragline.js",
     "test:e2e": "python3 tests/qa.py browser",
     "typecheck": "tsc --allowJs --checkJs --noEmit --skipLibCheck --target es2022 --module nodenext --types chrome src/*.js",
     "lint": "eslint src",
