@@ -19,7 +19,7 @@ Use Chrome zoom to make SafeNOW pages bigger or smaller. Old text size settings 
 - **Basic blocking** starts immediately. Chrome blocks selected sign-in address patterns. The default includes 34 rules in four groups. This number counts patterns, not scams.
 - **Automatic reminders** are optional. Chrome may say “Read your browsing history.” With permission, SafeNOW checks addresses locally. It never uploads them or reads page text, email or passwords. Remote help alerts can be turned off separately.
 - **Advanced settings** contains extra blocking, personal blocks, trusted exceptions and family contacts. Extra blocking starts off and can affect legitimate sites.
-- **Automatic updates** accepts verified risk lists bundled with new versions. No production list is available yet. Unpacked copies require manual upgrades.
+- **Automatic updates** accepts verified risk lists bundled with new versions. The [daily source check](docs/SOURCE-REVIEW.md) runs on GitHub. No production list is available yet. Unpacked copies require manual upgrades.
 
 A page can start loading before a reminder appears. No warning guarantees safety. If someone asks to control your computer or move money, hang up and call back using a number you already know. Keep Chrome Safe Browsing on.
 

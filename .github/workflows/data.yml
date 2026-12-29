@@ -1,11 +1,16 @@
 name: Review risk data
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '27 7 * * *'
+concurrency:
+  group: safenow-source-review
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   review:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.repository == 'bdsrca/AISafeNow' && github.event.repository.visibility == 'public'
     timeout-minutes: 6
     runs-on: ubuntu-24.04
     steps:
@@ -16,13 +21,11 @@ jobs:
         with:
           node-version: '24.22.3'
           package-manager-cache: false
-      - name: Check licensing before intake
+      - name: Test screening offline
         run: |
-          npm ci --ignore-scripts
-          node maintenance/intake.js > eligibility.json
-          cat eligibility.json >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: source-review-${{ github.sha }}-${{ github.run_attempt }}
-          path: eligibility.json
-          retention-days: 7
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --test tests/dragline.js
+      - name: Review a fixed CC0 source without publishing
+        run: |
+          set -eo pipefail
+          node maintenance/dragline.js | tee -a "$GITHUB_STEP_SUMMARY"
