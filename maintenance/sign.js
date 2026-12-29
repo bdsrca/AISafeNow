@@ -1,3 +1,4 @@
+import { previousList } from "./history.js";
 import { createPrivateKey, sign } from "node:crypto";
 import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { verifyList } from "../src/threat.js";
@@ -20,7 +21,7 @@ try {
       { flag: "wx", mode: 0o600 },
     );
   } else {
-    assert(mode === "attach" && statSync(keyFile).size === 64);
+    assert(["attach", "publish"].includes(mode) && statSync(keyFile).size === 64);
     const m = JSON.parse(raw.toString());
     assert(licensed(sources.find((x) => x.id === m.source)));
     const bundle = {
@@ -29,13 +30,9 @@ try {
       signature: readFileSync(keyFile).toString("base64"),
     };
     await verifyList(bundle, trust, data);
-    if (trust.bundle)
-      assert(
-        m.version >
-          JSON.parse(Buffer.from(trust.bundle.bytes, "base64").toString())
-            .version,
-      );
-    writeFileSync(output, JSON.stringify({ ...trust, bundle }, null, 2), {
+    assert(m.version > (await previousList()).version);
+    const artifact = mode === "publish" ? bundle : { ...trust, bundle };
+    writeFileSync(output, JSON.stringify(artifact, null, 2), {
       flag: "wx",
     });
   }

@@ -1,6 +1,6 @@
-# Risk list maintenance · 1.2
+# Risk list maintenance · 1.2.1
 
-**Review only.** [Dragline](https://github.com/spider-rs/dragline) explicitly dedicates its data to CC0. Approval covers obtaining and screening data only. There are zero approved production hosts, no production signing key and no independent extension downloads. The extension continues to use the built-in rules. No candidate or research link is requested by the extension.
+**Not activated.** [Dragline](https://github.com/spider-rs/dragline) explicitly dedicates its data to CC0. Approval covers obtaining and screening data only. There are zero approved production hosts, no production signing key and no independent downloads in the unconfigured build. The extension continues to use the built-in rules. No candidate or research link is requested by the extension.
 
 ## Daily review
 
@@ -28,14 +28,23 @@ Keep source data outside Git. Use an isolated offline workstation. The reviewed 
 2. Prepare a reviewed local file with source, version, sourceVersion, keyId, issued, expires and entries. Times are UTC epoch milliseconds. Each row needs host, source, reviewed, reviewedAt, exclusive, strictExpiry, expires and region. Region must be `global`, `CA` or `US`. Use the same expiry for all entries and the batch. The signed channel is `safenow-na-v2`. Earlier test bundles are rejected. The browser verifies all rows before applying the selected regions and global entries. Changing regions also filters the last verified batch when automatic updates are paused. Set reviewed and exclusive true, strictExpiry false. A first batch needs firstApproved. Unexpected zero or growth above 20% stops processing. Reassess unusual changes independently. Record approvals, additions, removals and corrections in the private review log.
 3. Run `node maintenance/intake.js /offline/review.json /offline/threat-data.json /offline/snapshot.json`. The bounded adapter strips metadata, sorts hosts and emits compact UTF-8. Review the aggregate changes. Do not commit the input.
 4. On the signing machine run `node maintenance/sign.js sign /offline/threat-data.json /offline/key.pem /offline/data.sig`. The detached signature covers the exact file bytes using ECDSA P-256 with SHA-256 and 64-byte IEEE P1363 encoding. Never put private material into CI or test profiles.
-5. Run `node maintenance/sign.js attach /offline/threat-data.json /offline/data.sig /offline/trust.json`. Review and replace src/trust.json only after approval. The package embeds base64 bytes and signature for offline Web Crypto verification with no fetch. Rebuild, review ZIP, test, and issue a higher extension version. A replacement of both code and trusted keys requires platform and repository safeguards.
+5. For independent updates run `node maintenance/sign.js publish /offline/threat-data.json /offline/data.sig /offline/v1.json`. This verifies the signature against the pinned public key, checks that the version increases, and emits just the signed envelope. Transfer only that file. Review and merge it at `feeds/v1.json` on main. The public file contains the reviewed domains in recoverable form. Never include private review notes. Keep the previous public file in the checkout during intake and signing so growth and rollback checks use the last publication. The daily review uses the same history, including expired entries for comparison only.
+6. For a bundled snapshot use the existing `attach` mode instead of `publish`, review the resulting trust.json and package a new extension version. A first public key or a key change always needs a new extension build. The remote file cannot provision trust. After the first deployment, routine data refreshes do not require distributing a new ZIP.
+
+## Online delivery
+
+The only permitted fetch target is [the public envelope](https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v1.json). It is intentionally absent until publication. Use a public repository with CORS enabled and no redirects. No API tokens, private URLs, paid fallback, background alarms or external scripts are used. The worker limits each response to 351,000 decoded bytes and cancels after 10 seconds. It does not submit user information. GitHub receives ordinary request metadata. See [privacy](PRIVACY.md).
+
+Only after an approved source and a public key are packaged does Settings offer online updates. Enable once and confirm the disclosure. A previous bundled-list setting never grants online consent. Chrome startup, installation, consenting or opening extension screens can initiate a check, at most once per 24 hours per profile. Navigating between sites is not a trigger. There is no exact schedule. After a failed check the last verified unexpired data remains in use, subject to worker wake and revalidation. Last update means when a different signed version was applied. ZIP software upgrades remain manual.
+
+To activate, keep the signing key offline, add the public SPKI and approved source to the package, stage a reviewed signed file and test its public availability with a clean test profile before wide distribution. Run `npm run qa:smoke` before release and confirm a new list, a withdrawal and a paused profile. The browser test uses temporary keys and loopback HTTPS only. It cannot verify live GitHub availability.
 
 ## Recovery
 
-A higher signed version with revoke and withdrawalApproved set true and an empty entries array withdraws the whole list. Use a higher corrected version for individual removals. Pausing automatic application preserves the last valid set but allows complete withdrawal and expiry cleanup. The worker verifies on wake, installation, upgrade and status checks. Without alarms, expired rules can persist until Chrome runs the worker. The first expired entry disables the batch conservatively.
+A higher signed version with revoke and withdrawalApproved set true and an empty entries array withdraws the whole list. Use a higher corrected version for individual removals. Pausing preserves the last valid set and stops requests. Expiry and bundled withdrawals are still checked locally. Remote withdrawals wait until online checks resume. The worker verifies on wake, installation, upgrade and status checks. Without alarms, expired rules can persist until Chrome runs the worker. The first expired entry disables the batch conservatively.
 
 Public dynamic IDs start at 1100000000. Personal IDs are below 1000200000. The 850-rule maximum reserves room for personal rules within the regular-expression limit. The worker records pending data, applies one change set, reads the rules back and records the active digest and version. Storage or application errors must be investigated before trusting list status. Preserve the last verified version and do not erase rollback metadata to fix a failed update. No production list has been exercised.
 
 ## 中文维护摘要
 
-Dragline 已通过候选来源审核。每天自动筛选，名单未发布。先核实独占恶意用途、时效和适用地区，再由维护者离线签名。私钥不得进入仓库、云端工作区或 CI。浏览器休眠时到期清理可能延后。
+Dragline 已通过候选来源审核。每天自动筛选，名单未发布。先核实独占恶意用途、时效和适用地区，再由维护者离线签名。私钥不得进入仓库、云端工作区或 CI。正式启用需随扩展发布公钥并提交已审核的 feeds/v1.json。用户单独同意后每 24 小时最多检查一次，无定时唤醒。浏览器休眠时到期清理可能延后。

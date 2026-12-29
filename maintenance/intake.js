@@ -1,3 +1,4 @@
+import { previousList } from "./history.js";
 import { eligible, hash } from "./dragline.js";
 import { safeTarget, capacity } from "../src/threat.js";
 import data from "../src/data.json" with { type: "json" };
@@ -43,7 +44,7 @@ export function prepare(
       Number.isSafeInteger(issued) &&
       issued <= now &&
       Number.isSafeInteger(expires) &&
-      expires > now,
+      expires > now && expires - issued <= 7 * 86400000,
   );
   assert(
     [keyId, sourceVersion].every(
@@ -150,10 +151,7 @@ if (
     if (file) {
       const candidate = read(file);
       const source = sources.find((x) => x.id === candidate.source);
-      const trust = read("src/trust.json");
-      const previous = trust.bundle
-        ? JSON.parse(Buffer.from(trust.bundle.bytes, "base64").toString())
-        : { entries: [], version: 0 };
+      const previous = await previousList();
       const old = previous.entries.map((e) => e.host);
       const clean = prepare(
         source,

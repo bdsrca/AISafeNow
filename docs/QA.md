@@ -23,3 +23,7 @@ Preflight found a public repository. Standard hosted Linux compute is normally f
 Inspect the affected test and sanitized evidence on failure. Fix the underlying issue before retrying. Historical metrics remain in separate directories. Review first-viewport images at native resolution and check translations, contrast, focus order and safe exit with assistive technology. A maintainer may separately approve and commit reviewed *-first.png files under tests/approved. Never copy new baselines during a test. The comparator rejects size changes or more than 1% changed pixels per image and saves baseline, actual, diff and ratios. Missing required screenshots and layout assertion failures block the build even without baselines.
 
 Before distribution, review [manual checks](TESTS.md), confirm rights, verify the MIT notice and review all four languages, replace main links with the corresponding release tag, check for placeholder destinations and verify the same-ID store upgrade privately. Keep release approval separate from merge approval.
+
+## Signed update coverage
+
+Both smoke and full checks run tests/online.py in a disposable profile. The harness rebuilds only a test copy of the worker with an ephemeral public key. It maps the fixed HTTPS origin to a loopback server, permits its test certificate in that process and checks the real Chrome CORS and storage paths. No production site is contacted. Network policy checks permit a single worker fetch and restrict connect-src to the exact feed path. The test does not authorize publication or certify a live feed.
