@@ -1,25 +1,34 @@
 # SafeNOW
 
-SafeNOW is a free, open-source Chrome extension that helps people in the US and Canada spot scams.
+It’s easy to spot a fake delivery text when you’re not expecting a package. It’s a lot harder when you’ve been waiting all week for one.
 
-Got a text asking you to pay a delivery fee? If you open a suspicious link in Chrome, SafeNOW can warn you and show you how to check the tracking number on the postal service’s website.
+SafeNOW is a free, open-source Chrome extension for people in Canada and the US. It can help if you’ve already clicked the link and you’re about to enter your card details.
 
-- **Basic blocking** stops some fake sign-in pages without access to your browsing activity.
-- **Optional reminders** check web addresses on your device for signs of delivery, tax, money transfer and remote access scams.
+## What happens when you open a link?
 
-SafeNOW never uploads the addresses you visit. No account, ads or tracking.
+Out of the box, Chrome uses SafeNOW’s built-in rules to block some fake sign-in pages. If a rule matches, you may just see a Chrome error page.
 
-English by default · 简体中文 · Français · Español
+For a heads-up about things like a suspicious delivery fee, turn on **optional reminders**. Say a link takes you to a site that looks like Canada Post. If SafeNOW spots something odd in the web address, it can suggest checking your tracking number directly on the Canada Post website.
+
+Reminders also cover some tax and money transfer scams. If someone on the phone asks you to give them remote access to your computer, SafeNOW can prompt you to pause when you open certain remote support sites.
+
+Chrome may ask for permission to “read your browsing history” when you turn on reminders. SafeNOW uses that permission to check web addresses on your computer. It never uploads them. There’s no account to set up, and we don’t run ads or track you.
+
+SafeNOW only works in regular Chrome windows on your computer. It can’t read your texts or see what’s on the page, and it won’t catch every scam.
 
 ## Try SafeNOW
 
-SafeNOW is in testing and hasn’t been published to the Chrome Web Store.
+We’re still testing SafeNOW, so it’s not on the Chrome Web Store yet. You’ll need desktop Chrome 121 or newer.
 
-1. Unzip `SafeNOW-Chrome-v1.2.0.zip`. To build it from source, run `npm ci && npm run package` with Node 24 and Python 3.12.
-2. Open `chrome://extensions`, turn on **Developer mode**, then select **Load unpacked**.
-3. Choose the folder containing `manifest.json`.
+1. Unzip `SafeNOW-Chrome-v1.2.0.zip`.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the folder containing `manifest.json`.
 
-To update, replace the files in the same folder and select **Reload**. Uninstalling first can erase your settings.
+If you’re building from source, run `npm ci && npm run package` with Node 24 and Python 3.12. You can load the `dist` folder directly in step 3.
+
+To update, replace the files in the same folder and click **Reload** on the extensions page. Keep the extension installed so you don’t lose your settings.
+
+SafeNOW starts in English. You can switch to 简体中文, Français or Español in Settings.
 
 [See the warnings](docs/TESTS.md#new-reminders-in-12) · [Privacy](docs/PRIVACY.md) · [What’s covered](CAPABILITIES.md) · [Testing](docs/QA.md) · [MIT License](LICENSE) · [Third-party notices](docs/NOTICE.txt)
 
