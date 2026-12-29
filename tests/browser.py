@@ -181,6 +181,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   p.locator('.selfTest').click()
   expect(p.locator('.checkRow[data-status=demoPass]')).to_have_count(9)
  assert w.evaluate("chrome.storage.local.get(['warningTotal','prefs','listAttempt'])")==before
+ assert p.locator('.selfResults').evaluate("el=>getComputedStyle(el).position==='static' && el.getBoundingClientRect().top>=document.querySelector('.selfTest').getBoundingClientRect().bottom")
  shot(p,'self-test')
  home(p)
  p.locator('.access').click();shot(p,'level-picker')

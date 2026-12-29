@@ -888,7 +888,7 @@ header select {
 .settings .detail[data-view="family"] .card {
   padding: 16px;
 }
-.settings [role="status"]:not(.summary) {
+.settings [role="status"]:not(.summary):not(.selfResults) {
   position: fixed;
   bottom: 12px;
   right: 12px;
