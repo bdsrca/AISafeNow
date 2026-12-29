@@ -155,5 +155,13 @@
   "correction": "Informar sin datos personales",
   "newGroup": "Envíos y telefonía queda en pausa si todos los grupos anteriores estaban en pausa.",
   "turnOff": "¿Desactivar esta comprobación?",
-  "reminders": "Avisos automáticos"
+  "reminders": "Avisos automáticos",
+  "label_canadapost": "Correo de Canadá (Canada Post)",
+  "label_cra": "Agencia Tributaria de Canadá (CRA)",
+  "label_ircc": "Inmigración, Refugiados y Ciudadanía de Canadá (IRCC)",
+  "label_msca": "Mi cuenta de Service Canada",
+  "label_toronto": "Ciudad de Toronto",
+  "label_us-irs": "Servicio de Impuestos Internos (IRS)",
+  "label_us-ssa": "Seguro Social de EE. UU. (SSA)",
+  "label_us-usa": "Gobierno de EE. UU. (USAGov)"
 }

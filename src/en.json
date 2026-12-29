@@ -155,5 +155,13 @@
   "correction": "Report a mistake without sharing your address, number or code",
   "newGroup": "Delivery and phone services is a new group. If all three earlier groups were paused, this group starts paused too.",
   "turnOff": "Turn off this check? Other checks stay as they are.",
-  "reminders": "Automatic reminders"
+  "reminders": "Automatic reminders",
+  "label_canadapost": "Canada Post",
+  "label_cra": "CRA",
+  "label_ircc": "IRCC",
+  "label_msca": "My Service Canada Account",
+  "label_toronto": "City of Toronto",
+  "label_us-irs": "IRS",
+  "label_us-ssa": "Social Security",
+  "label_us-usa": "USAGov"
 }

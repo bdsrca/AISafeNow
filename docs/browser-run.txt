@@ -52,3 +52,4 @@ D04 D16 four languages, history focus, large text and 1234-day fixture passed
 D07 D08 signed fixtures and independent dynamic rule IDs passed
 D03 forced Chrome API rejection preserved all enabled rules and both regions
 D16 separate copy with US coverage unavailable showed Canada only and disabled region selector
+D04 live language switch on all seven extension pages passed

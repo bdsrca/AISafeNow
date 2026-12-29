@@ -155,5 +155,13 @@
   "correction": "反馈误报，请勿提交真实网址、电话或验证码",
   "newGroup": "新增快递与通信组。旧版三个组都暂停时，新组也会暂停。",
   "turnOff": "关闭这项检查吗？其他防护不变。",
-  "reminders": "自动提醒"
+  "reminders": "自动提醒",
+  "label_canadapost": "加拿大邮政",
+  "label_cra": "加拿大税务局 (CRA)",
+  "label_ircc": "加拿大移民局 (IRCC)",
+  "label_msca": "我的加拿大服务账户 (MSCA)",
+  "label_toronto": "多伦多市政府",
+  "label_us-irs": "美国国税局 (IRS)",
+  "label_us-ssa": "美国社会保障局 (SSA)",
+  "label_us-usa": "美国政府 (USAGov)"
 }

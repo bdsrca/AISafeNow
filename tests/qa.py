@@ -93,7 +93,7 @@ try:
   passed(3,4,5)
   if mode=='smoke':checks.update(C08='PARTIAL',C09='PARTIAL')
   if full:
-   require(all(code in browser for code in ['D02 old ZIP','D03 D15','D04 D16','D07 D08']),'incomplete D checks')
+   require(all(code in browser for code in ['D02 old ZIP','D03 D15','D04 D16','D04 live language switch','D07 D08']),'incomplete D checks')
    passed(7,8,9)
    stage='screenshots'
    result['visual']=visual(directory)

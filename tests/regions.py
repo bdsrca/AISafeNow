@@ -142,3 +142,28 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  picture(p,'CA-only-fixture')
  print('D16 separate copy with US coverage unavailable showed Canada only and disabled region selector')
  c.close()
+with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
+ folder=tmp+'/ext';unpack(folder);launch()
+ go('about')
+ tabs={}
+ for screen in ['welcome','popup','warning','links','help','exit']:
+  tab=c.new_page()
+  tab.goto(base+screen+'.html')
+  tab.locator('h1').wait_for()
+  tabs[screen]=tab
+ p.bring_to_front()
+ for code in ['zh','fr','es','en']:
+  strings=json.load(open('src/'+code+'.json'))
+  p.locator('.language').select_option(code)
+  expected='zh-CN' if code=='zh' else code
+  expect(p.locator('h1')).to_have_text(strings['about'])
+  for screen,tab in tabs.items():
+   expect(tab.locator('html')).to_have_attribute('lang',expected)
+   key={'popup':'off','warning':'expired'}.get(screen,screen)
+   expect(tab.locator('h1')).to_have_text(strings[key])
+   expect(tab).to_have_title(strings[key]+' · SafeNOW')
+  expect(tabs['links'].locator('body')).to_contain_text(strings['label_msca'])
+  expect(tabs['help'].locator('summary').first).to_have_text(strings['h3'])
+  expect(tabs['welcome'].locator('.language')).to_have_value(code)
+ print('D04 live language switch on all seven extension pages passed')
+ c.close()

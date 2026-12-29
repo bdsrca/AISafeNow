@@ -23,7 +23,7 @@ The performance test uses 2,000 synthetic brands, 200 warmups and 1,000 decision
 | D01 | PASS | Manifest, CSP, offline behavior, native refusal and pre-request blocking |
 | D02 | PASS | Pinned 1.0.2 in the same directory. Partial and full pauses, contact, exclusions, local blocks, legacy import and opt-in exceptions |
 | D03 | PARTIAL | CA, US and both verified. Forced Chrome API rejection preserved both regions and enabled rules. Live regional list unavailable |
-| D04 | PARTIAL | Four languages, keyboard, large text, return focus, Chrome zoom. NVDA pending |
+| D04 | PARTIAL | Live switching across seven pages in four languages, keyboard, large text, return focus, Chrome zoom. NVDA pending |
 | D05 | PASS | All 34 basic patterns and adjacent negatives exercised over loopback |
 | D06 | PARTIAL | Source and intake tests passed. Production list BLOCKED pending source rights and keys |
 | D07 | PASS | Node and Chrome share ephemeral P-256 vectors. Node negative tests cover altered, missing, invalid, expired, replay and rotation cases |

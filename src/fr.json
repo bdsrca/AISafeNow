@@ -155,5 +155,13 @@
   "correction": "Signaler sans données personnelles",
   "newGroup": "Livraisons et télécoms reste en pause si tous les anciens groupes l’étaient.",
   "turnOff": "Désactiver cette vérification ?",
-  "reminders": "Rappels automatiques"
+  "reminders": "Rappels automatiques",
+  "label_canadapost": "Postes Canada",
+  "label_cra": "Agence du revenu du Canada (ARC)",
+  "label_ircc": "Immigration, Réfugiés et Citoyenneté Canada (IRCC)",
+  "label_msca": "Mon dossier Service Canada",
+  "label_toronto": "Ville de Toronto",
+  "label_us-irs": "Service fiscal américain (IRS)",
+  "label_us-ssa": "Sécurité sociale américaine (SSA)",
+  "label_us-usa": "Gouvernement américain (USAGov)"
 }

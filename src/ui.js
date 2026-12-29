@@ -186,7 +186,10 @@ function transfer(parent) {
       const lists = next.personalLists;
       const selected = new Set();
       const ok = await ask(t.importInfo, (d) => {
-        para(next.locale + " · " + (next.largeText ? t.large : t.small), d);
+        para(
+          languages[next.locale] + " · " + (next.largeText ? t.large : t.small),
+          d,
+        );
         para(t.offNames + " · " + next.disabledBrandIds.join(", "), d);
         for (const key of ["watch", "block", "trust"]) {
           el("strong", t[key] + " · " + lists[key].length, d);
@@ -657,11 +660,15 @@ function settings(s) {
     returning = key;
   }
 }
-async function warning() {
+function brandLabel(brand) {
+  return t["label_" + brand.id] || brand.names[0];
+}
+async function warning(attempt) {
   let r;
   try {
     r = await send("show");
   } catch {}
+  if (attempt !== renderId) return;
   const pause = r?.action === "PAUSE";
   el("div", "⚠", main, "warningSign").setAttribute("aria-label", t.warning);
   title(!r ? t.expired : pause ? t[r.reason] : t.warn);
@@ -698,12 +705,12 @@ async function warning() {
     link(t.government + " · www.canada.ca", data.government.start);
     for (const id of data.government.members) {
       const b = data.brands.find((x) => x.id === id);
-      link(b.names[0], b.officialStarts[0].url);
+      link(brandLabel(b), b.officialStarts[0].url);
     }
   } else if (brand) {
     const start = brand.officialStarts[0].url;
     link(
-      t.links + " · " + brand.names[0] + " · " + new URL(start).hostname,
+      t.links + " · " + brandLabel(brand) + " · " + new URL(start).hostname,
       start,
     );
   } else if (!pause) {
@@ -767,7 +774,7 @@ async function render() {
   logo.alt = "";
   el("strong", "SafeNOW", header);
   if (["welcome", "settings", "warning"].includes(page)) controls(header);
-  if (page === "warning") return warning();
+  if (page === "warning") return warning(attempt);
   if (page !== "popup")
     title(
       t[
@@ -914,7 +921,7 @@ async function render() {
           (scope(b) === "global" || regional(data, p).includes(b.region)),
       )) {
         const url = b.officialStarts[0].url;
-        link(b.names[0] + " · " + new URL(url).hostname, url, d);
+        link(brandLabel(b) + " · " + new URL(url).hostname, url, d);
       }
     }
     if (p.personalLists.watch.length) el("h2", t.watch);
@@ -958,11 +965,18 @@ let saving = false;
 if (page === "settings")
   window.addEventListener("hashchange", () => render().catch(fail));
 chrome.storage.onChanged.addListener((changes, area) => {
+  const next =
+    /** @type {{locale?: string, largeText?: boolean} | undefined} */ (
+      changes.prefs?.newValue
+    );
   if (
     area === "local" &&
     !saving &&
     (changes.prefs || changes.paused) &&
-    ["settings", "popup", "welcome"].includes(page)
+    (["settings", "popup", "welcome"].includes(page) ||
+      (changes.prefs &&
+        ((next?.locale ?? "en") !== p?.locale ||
+          !!next?.largeText !== !!p?.largeText)))
   ) {
     editing = -1;
     undo = null;
