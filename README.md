@@ -4,6 +4,7 @@
 
 **New installs start in English with both countries selected.** Choose English, 简体中文, Français or Español on the welcome page or under **Settings → About and privacy → Language**. To focus on one country, change **Protection region**. SafeNOW never checks your location.
 Your choice applies to all seven SafeNOW pages, including open tabs. Chrome controls the language of its permission prompts, file picker and extension manager. External sites choose their own language.
+Use Chrome zoom to make SafeNOW pages bigger or smaller. Old text size settings are ignored.
 
 ## Install or upgrade
 

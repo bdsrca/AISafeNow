@@ -2,7 +2,8 @@
 
 - English on first use. Choose English, 简体中文, Français or Español. US and Canadian protection start together.
 - Four basic groups, optional extra blocking, independent remote assistance alerts and a simpler settings page.
-- Version 3 preferences preserve existing exclusions, saved numbers, text size and paused groups. The local day counter starts when protection is first verified.
+- Use Chrome zoom to resize pages. Upgrades and imports ignore the old text size switch.
+- Version 3 preferences preserve existing exclusions, saved numbers and paused groups. The local day counter starts when protection is first verified.
 - Offline signed-list verification and withdrawal support. No production list, new permissions, paid services or store submission.
 
 # SafeNOW 1.0.2 · Internal test build

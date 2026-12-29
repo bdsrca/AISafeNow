@@ -23,7 +23,7 @@ The performance test uses 2,000 synthetic brands, 200 warmups and 1,000 decision
 | D01 | PASS | Manifest, CSP, offline behavior, native refusal and pre-request blocking |
 | D02 | PASS | Pinned 1.0.2 in the same directory. Partial and full pauses, contact, exclusions, local blocks, legacy import and opt-in exceptions |
 | D03 | PARTIAL | CA, US and both verified. Forced Chrome API rejection preserved both regions and enabled rules. Live regional list unavailable |
-| D04 | PARTIAL | Live switching across seven pages in four languages, keyboard, large text, return focus, Chrome zoom. NVDA pending |
+| D04 | PARTIAL | Live switching across seven pages in four languages, keyboard, return focus, Chrome zoom. NVDA pending |
 | D05 | PASS | All 34 basic patterns and adjacent negatives exercised over loopback |
 | D06 | PARTIAL | Source and intake tests passed. Production list BLOCKED pending source rights and keys |
 | D07 | PASS | Node and Chrome share ephemeral P-256 vectors. Node negative tests cover altered, missing, invalid, expired, replay and rotation cases |
@@ -31,11 +31,11 @@ The performance test uses 2,000 synthetic brands, 200 warmups and 1,000 decision
 | D09 | PARTIAL | Interrupted update, storage failure, quota, expiry and recovery simulated. Real sleep across expiry pending |
 | D10 | PARTIAL | Empty production list, update time and fallback checks. No live signed source |
 | D11 | NOT RUN | No store installation or same-ID store upgrade |
-| D12 | NOT RUN | No volunteer sessions |
+| D12 | NOT RUN | No volunteer sessions. [Trial guide](TRIAL.md) |
 | D13 | PASS | First day, duplicates, clock rollback, gaps and suspended state. No browsing history recorded |
 | D14 | PARTIAL | Missing-region simulation, catalog and combined coverage checked. No production regional threat source |
 | D15 | PASS | Seven extra patterns, default off, cancellation, opt-in, restart, regional and group intersection, disable, normal controls |
-| D16 | PARTIAL | Four languages and 1,234-day synthetic display, narrow and large modes. Canada-only fixture and real US and CA selections captured. Manual signoff pending |
+| D16 | PARTIAL | Four languages and 1,234-day synthetic display, narrow and desktop layouts. Canada-only fixture and real US and CA selections captured. Manual signoff pending |
 
 ## Release checks
 
@@ -66,12 +66,12 @@ Rejected isolated fixtures for an extra permission, stale ZIP, disabled rule gro
 | B02 | PASS | Closed welcome and denied access. After restart 34 top-level positives produced Chrome errors and zero loopback hits. 36 near misses loaded. Production ZIP installed in a temporary profile. |
 | B03 | PASS | Chrome accepted 34 basic regular expressions and matched each exact rule ID. Seven underlying basic sets enabled across four categories. Pausing the bank group restored access while preserving a personal rule. |
 | B04 | PASS | Verified fresh counts, empty and invalid settings states, paused group, native denial, grant and removal. Separate browser fixtures removed a declared group and forced initialization failure through an unknown paused ID. Both showed a fault with a repair link. Chrome may refuse to load a damaged file entirely. |
-| B05 | PASS | Real unpacked 1.0.0 to 1.1.0 directory upgrade using seeded preferences. Retained language, size, contact, blocked and trusted addresses and TD opt-out. Unit tests covered all-off, merged, retired and new IDs and failed storage writes. |
+| B05 | PASS | Real unpacked 1.0.0 to 1.1.0 directory upgrade using seeded preferences. Retained language, contact, blocked and trusted addresses and TD opt-out. Unit tests covered all-off, merged, retired and new IDs and failed storage writes. |
 | B06 | PASS | Original 175 samples retained. Additional fixed set of 537 normal URLs across 26 site families and individual controls. Zero hard blocks or strong alerts on this set. |
 | B07 | PASS | 160 warnings and 462 normal cases in directory tests, including six normal and two positive cases per entry. All 36 sensitive paths and neighbors tested. Bilingual postal phrases, Chinese and French cues and shuffled government recommendations covered. |
 | B08 | PARTIAL | Five tabs, foreground visibility, slow response, back, refresh, history, two windows, forced worker termination, withdrawal and 31-second expiry. The final browser navigation race and long sleep across a same-document event remain risks. |
 | B09 | PARTIAL | Linux Chrome for Testing 121.0.6167.184 passed the [upgrade smoke run](minimum-run.txt). No Windows or stable consumer Chrome result is claimed. |
-| B10 | PARTIAL | Linux screenshots at 1280×720 and 1366×768, 360×600 popup document, large text, native 200% Chrome zoom on Settings, CSS 200% warning, Tab, Enter and Escape. The real toolbar popup opened and Chrome reported a POPUP context. Full visual contrast audit, manual popup review, NVDA and three voluntary usability sessions remain. |
+| B10 | PARTIAL | Linux screenshots at 1280×720 and 1366×768, 360×600 popup document, native 200% Chrome zoom on Settings, CSS 200% warning, Tab, Enter and Escape. The real toolbar popup opened and Chrome reported a POPUP context. Full visual contrast audit, manual popup review, NVDA and three voluntary usability sessions remain. |
 | B11 | PARTIAL | Same-folder upgrade and settings export/import tested locally. No actual store ID, delivery trial or unpacked-to-store installation was used. |
 | B12 | PASS | Clean clone, offline npm ci using a populated cache, lint, typecheck, tests, packaging, browser and migration suite, ZIP CRC and SHA-256 comparison. |
 
@@ -95,10 +95,10 @@ A pass describes the checks named here. Partial indicates a remaining manual or 
 | A10 | PASS | Rapid replacement, closed tab and simultaneous warning pages in different windows. A final race between getFrame and tabs.update remains possible. Window focus was not instrumented. |
 | A11 | PASS | Exit, refresh, Back and stolen reference. Back triggered a new warning. The destination may load before it. |
 | A12 | PASS | Browser restart persisted DNR. CDP terminated the extension worker, navigation woke it and produced a warning. |
-| A13 | PASS | Offline large-text help and settings changes, fictional hidden phone manually revealed. |
+| A13 | PASS | Offline help and settings changes, fictional hidden phone manually revealed. |
 | A14 | PASS | Invalid name and credential rejection, unauthorized continue message and copied warning reference rejected. |
 | A15 | PASS | Source, expiry, conflict, field, suffix, count and rights failures. Validation runs before replacing output. |
-| A16 | PARTIAL | Four languages, large mode, Enter, cancel, 1280×720, widths 360 and 640, CSS zoom 200% on warning. Native zoom checked on Settings. Full focus order and screen-reader review remain. |
+| A16 | PARTIAL | Four languages, Enter, cancel, 1280×720, widths 360 and 640, CSS zoom 200% on warning. Native zoom checked on Settings. Full focus order and screen-reader review remain. |
 | A17 | PASS | Trusted personal host still blocked. Two confirmations removed data, active permission and dynamic rules. |
 | A18 | PASS | Bundled page inspection and offline browser test. No external HTTPS subresource requests were observed. No donations, paywalls or remote SDK. No OS packet capture. |
 | A19 | PARTIAL | Multi-level suffix, private suffix and legitimate brand cases passed. Short continuation deduplication now uses session storage. A history change after continuing stayed on the same page. Repeated same-document events across suspension need soak testing. |
@@ -116,7 +116,7 @@ The product owner should invite at least three consenting adults unfamiliar with
 
 The four-digit counter is a test fixture. New installs start at the first confirmed day.
 
-Each pair links to the first viewport and full page. The popup is rendered at a representative small window size. Help is available at standard and large sizes. Popup images show the popup document at controlled dimensions. No real personal information was used.
+Each pair links to the first viewport and full page. The popup is rendered at a representative small window size. Popup images show the popup document at controlled dimensions. No real personal information was used.
 
 | Screen | English | 简体中文 |
 |---|---|---|
@@ -130,4 +130,4 @@ Each pair links to the first viewport and full page. The popup is rendered at a 
 | help | [First](en-help-first.png) · [Full](en-help.png) | [First](zh-help-first.png) · [Full](zh-help.png) |
 | device sign-in | [First](en-device-first.png) · [Full](en-device.png) | [First](zh-device-first.png) · [Full](zh-device.png) |
 
-[Large welcome](large-welcome.png) · [Large remote](large-remote.png) · [Large device](large-device.png) · [Large warning](large-warning.png) · [No active rules](empty.png) · [Fault](fault.png) · [Hidden phone](contact-hidden.png) · [320 px](en-popup-320.png) · [390 px](zh-popup-390.png)
+[Offline help](offline-en-help.png) · [No active rules](empty.png) · [Fault](fault.png) · [Hidden phone](contact-hidden.png) · [320 px](en-popup-320.png) · [390 px](zh-popup-390.png)

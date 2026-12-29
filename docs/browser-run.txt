@@ -1,41 +1,41 @@
 SILENT 124 failures []
 WARN 30 failures []
 PAUSE 21 failures []
-AMD EPYC 9V74 80-Core Processor p95 ms 0.6489520000000084
+AMD EPYC 9V74 80-Core Processor p95 ms 1.1804100000000517
 additional SILENT 537 failures []
 additional WARN 160 failures []
 additional SILENT 462 failures []
 ℹ tests 14
 ℹ pass 14
 ℹ fail 0
-151.0.7922.34 launch to worker ms 747
+151.0.7922.34 launch to worker ms 1576
 Native consent pending, page focus True
-151.0.7922.34 launch to worker ms 454
+151.0.7922.34 launch to worker ms 1204
 All 34 production rules supported and matched in Chrome
 34 structural blocks, server requests 0
 structural controls and neighbors passed
 restart, DNR and exact hosts passed
 Native consent pending, page focus True
-warning ms 302
-warning ms 303
+warning ms 330
+warning ms 800
 30 second expiry and cross-tab isolation passed
-warning ms 281
-warning ms 305
-warning ms 259
-warning ms 237
-warning ms 553
-warning ms 255
-warning ms 738
-warning ms 230
-warning ms 223
-warning ms 268
-warning ms 238
-warning ms 232
-four warnings before fifth response ms 961
-five tabs visible ms 1283
-warning ms 286
-warning ms 217
-warning ms 259
+warning ms 399
+warning ms 506
+warning ms 356
+warning ms 481
+warning ms 303
+warning ms 269
+warning ms 236
+warning ms 269
+warning ms 416
+warning ms 335
+warning ms 482
+warning ms 490
+four warnings before fifth response ms 721
+five tabs visible ms 1104
+warning ms 366
+warning ms 376
+warning ms 345
 revoked during navigation
 Browser assertions passed
 151.0.7922.34
@@ -48,8 +48,8 @@ Fault message verified missing group
 Fault message verified worker initialization
 D02 old ZIP, all and partial pauses, legacy import passed
 D03 D15 regions and advanced real request checks passed
-D04 D16 four languages, history focus, large text and 1234-day fixture passed
-D07 D08 signed fixtures and independent dynamic rule IDs passed
+D04 D16 four languages, history focus, narrow layout and 1234-day fixture passed
 D03 forced Chrome API rejection preserved all enabled rules and both regions
 D16 separate copy with US coverage unavailable showed Canada only and disabled region selector
 D04 live language switch on all seven extension pages passed
+D07 D08 signed fixtures and independent dynamic rule IDs passed

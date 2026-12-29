@@ -5,24 +5,24 @@
 SILENT 124 failures []
 WARN 30 failures []
 PAUSE 21 failures []
-AMD EPYC 9V74 80-Core Processor p95 ms 0.8036949999999479
+AMD EPYC 9V74 80-Core Processor p95 ms 1.6123759999999265
 additional SILENT 537 failures []
 additional WARN 160 failures []
 additional SILENT 462 failures []
-✔ normal / deceptive / context (23.790416ms)
-✔ normalization and scope (1.168721ms)
-✔ migration, priority and privacy (4.710059ms)
-✔ offline intake (168.743734ms)
-✔ hot path (699.811002ms)
-✔ personal settings and duplicate handling (2.230222ms)
-✔ migration and failed writes (3.117242ms)
-✔ independent benign corpus (55.616841ms)
-✔ directory and reviewed phrases (61.500142ms)
-✔ bounded static templates with ownership and negative controls (91.734177ms)
-✔ D13 counted local days and D14 unavailable regions (5.00394ms)
-✔ D05 D15 regional, partner, multilingual and advanced negatives (8.4737ms)
-✔ D06 reviewed intake only (7.033431ms)
-✔ D07–09 offline detached signatures, replay, expiry, crash recovery and withdrawal (55.738428ms)
+✔ normal / deceptive / context (22.576524ms)
+✔ normalization and scope (2.744303ms)
+✔ migration, priority and privacy (8.647772ms)
+✔ offline intake (167.184351ms)
+✔ hot path (801.983284ms)
+✔ personal settings and duplicate handling (6.209377ms)
+✔ migration and failed writes (8.226079ms)
+✔ independent benign corpus (88.874012ms)
+✔ directory and reviewed phrases (80.71307ms)
+✔ bounded static templates with ownership and negative controls (94.645353ms)
+✔ D13 counted local days and D14 unavailable regions (4.589329ms)
+✔ D05 D15 regional, partner, multilingual and advanced negatives (8.529294ms)
+✔ D06 reviewed intake only (8.270757ms)
+✔ D07–09 offline detached signatures, replay, expiry, crash recovery and withdrawal (64.456243ms)
 ℹ tests 14
 ℹ suites 0
 ℹ pass 14
@@ -30,4 +30,4 @@ additional SILENT 462 failures []
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1368.669149
+ℹ duration_ms 1556.588888
