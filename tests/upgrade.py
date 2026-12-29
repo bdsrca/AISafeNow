@@ -78,7 +78,20 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert p.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth")
    if screen=='popup':
     for width in (320,390):
-     p.set_viewport_size(dict(width=width,height=600));snap(locale+'-popup-'+str(width))
+     p.set_viewport_size(dict(width=width,height=600))
+     p.locator('footer').wait_for()
+     assert p.evaluate("""() => {
+       const styles = [...document.querySelectorAll('main *')].filter(e =>
+         [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
+       ).map(e => getComputedStyle(e))
+       const footer = document.createRange()
+       footer.selectNodeContents(document.querySelector('footer'))
+       return new Set(styles.map(s => s.fontFamily)).size === 1 &&
+         new Set(styles.map(s => s.fontSize)).size <= 2 &&
+         styles.every(s => ['400','600'].includes(s.fontWeight)) &&
+         footer.getClientRects().length === 1
+     }"""), (locale, width)
+     snap(locale+'-popup-'+str(width))
    else:snap(locale+'-'+screen)
  if not exe:
   p.bring_to_front()
