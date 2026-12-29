@@ -10,7 +10,15 @@ Out of the box, Chrome uses SafeNOW’s built-in rules to block some fake sign-i
 
 For a heads-up about things like a suspicious delivery fee, turn on **optional reminders**. Say a link takes you to a site that looks like Canada Post. If SafeNOW spots something odd in the web address, it can suggest checking your tracking number directly on the Canada Post website.
 
-Reminders also cover some tax and money transfer scams. If someone on the phone asks you to give them remote access to your computer, SafeNOW can prompt you to pause when you open certain remote support sites.
+Reminders also cover some tax and money transfer scams.
+
+## Why use SafeNOW alongside Chrome’s Safe Browsing?
+
+Keep Safe Browsing on. It warns you about dangerous sites and downloads. But what if a scammer sends you to a real tech support site? SafeNOW’s optional reminders can prompt you to hang up and call a trusted number before giving anyone remote access.
+
+These reminders also check addresses against a list of official sites to spot new lookalikes. We’re testing a [digitally signed blocklist](docs/LISTS.md). It isn’t active yet.
+
+## What can SafeNOW see?
 
 Chrome may ask for permission to “read your browsing history” when you turn on reminders. SafeNOW uses that permission to check web addresses on your computer. It never uploads them. There’s no account to set up, and we don’t run ads or track you.
 
