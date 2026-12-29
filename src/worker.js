@@ -1,3 +1,4 @@
+import { reminders, checkBlocking } from "./check.js";
 import { level, warnings, waitUntil } from "./levels.js";
 import { groups, plan, regional, setId, countDay } from "./region.js";
 import trust from "./trust.json" with { type: "json" };
@@ -440,6 +441,16 @@ async function handle(m, s) {
   ) {
     refresh();
     return snapshot();
+  }
+  if (settings && m.type === "selfTest") {
+    if (broken || !decide) throw Error();
+    const on = await enabled();
+    const nav = chrome.webNavigation;
+    const listening = on && nav?.onCommitted.hasListener(navigate) &&
+      nav.onHistoryStateUpdated.hasListener(navigate) && nav.onBeforeNavigate.hasListener(begin);
+    const rows = reminders(decide, on, listening);
+    const blocking = await checkBlocking(data, dnr);
+    return [{name:"demoRules", status:blocking}, ...rows];
   }
   if (settings && m.type === "online" && configured && typeof m.on === "boolean") {
     const prefs = await read();

@@ -660,6 +660,30 @@ function settings(s) {
   if (key === "about") {
     const about = panel(detail);
     language(about);
+    const test = button(t.demoRun, async () => {
+      test.disabled = true;
+      result.textContent = t.checking;
+      try {
+        const rows = await send("selfTest");
+        result.replaceChildren();
+        for (const {name,status} of rows) {
+          const row = el("div", "", result, "checkRow");
+          row.dataset.status = status;
+          el("span", t[name], row);
+          el("strong", t[status], row);
+        }
+        if (rows.some(r=>r.status === "demoOff" || r.status === "demoSkipped"))
+          para(t.demoHint, result);
+        para(t.demoNote, result);
+      } catch {
+        result.textContent = t.demoFail;
+      } finally {
+        test.disabled = false;
+      }
+    }, about, "selfTest");
+    const result = el("div", "", about, "selfResults");
+    result.setAttribute("role", "status");
+    result.setAttribute("aria-live", "polite");
     para("SafeNOW " + version + " · " + t.free, about);
     for (const text of [
       t.license,

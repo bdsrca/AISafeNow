@@ -127,6 +127,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  p.goto(base+'settings.html');p.on('dialog',lambda d:d.accept())
  assert p.evaluate("chrome.runtime.sendMessage({type:'continue',url:'https://example.org/'})") is None
  p.locator('.access').click();p.locator('[data-level=Recommended]').click();prompt(p,False);assert not allow()
+ menu(p,'about');p.locator('.selfTest').click()
+ expect(p.locator('.checkRow[data-status=demoOff]')).to_have_count(8)
+ expect(p.locator('.checkRow[data-status=demoPass]')).to_have_count(1)
  add(p,4,['demo.example'])
  add(p,3,['demo.example'])
  assert len(w.evaluate('chrome.declarativeNetRequest.getDynamicRules()'))==1
@@ -172,6 +175,14 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  p.bring_to_front();home(p);p.locator('.access').click();p.locator('[data-level=Recommended]').click();prompt(p,True);assert allow()
  print('granted',w.evaluate('chrome.permissions.getAll()'))
  expect(p.locator('.access')).to_have_attribute('data-current','levelRecommended')
+ menu(p,'about')
+ before=w.evaluate("chrome.storage.local.get(['warningTotal','prefs','listAttempt'])")
+ for _ in range(2):
+  p.locator('.selfTest').click()
+  expect(p.locator('.checkRow[data-status=demoPass]')).to_have_count(9)
+ assert w.evaluate("chrome.storage.local.get(['warningTotal','prefs','listAttempt'])")==before
+ shot(p,'self-test')
+ home(p)
  p.locator('.access').click();shot(p,'level-picker')
  p.locator('[data-level=Advanced]').click()
  expect(p.locator('.access')).to_have_attribute('data-current','levelAdvanced')
