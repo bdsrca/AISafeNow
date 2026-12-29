@@ -520,10 +520,19 @@ function settings(s) {
       );
     }).classList.add("remoteSwitch");
     const updates = panel(detail, t.updates);
-    toggle(updates, t.auto, p.useList, async () => {
-      if (!p.useList || (await ask(t.pauseUpdates)))
-        await change((n) => (n.useList = !n.useList));
-    }).classList.add("auto");
+    if (s.list.configured) {
+      toggle(updates, t.auto, s.list.online, async () => {
+        if (!s.list.online && !(await ask(t.consent))) return;
+        await send("online", { on: !s.list.online });
+        await render();
+      }).classList.add("auto");
+      if (s.list.error) para(t.updateError, updates);
+    } else {
+      toggle(updates, t.bundled, p.useList, async () => {
+        if (!p.useList || (await ask(t.pauseUpdates)))
+          await change((n) => (n.useList = !n.useList));
+      }).classList.add("auto");
+    }
     const stamp = el("div", "", updates, "pick");
     el("span", t.last, stamp);
     el(
@@ -898,8 +907,11 @@ async function render() {
       row.className = "metric";
       el("span", t.blocklist, row);
       el("span", String(summary), row, "value");
-      if (!p.useList) el("small", t.listPaused, row);
-      else if (status === "active" && count) el("small", t.auto, row);
+      if (s.list.error) el("small", t.updateError, row);
+      else if (!p.useList || (s.list.configured && !s.list.online && count))
+        el("small", t.listPaused, row);
+      else if (s.list.online && status === "active" && count)
+        el("small", t.auto, row);
       if (broken) link(t.repair, "settings.html").className = "primary";
       else if (s.on) link(t.help, "help.html").className = "primary";
       else link(t.enable, "settings.html").className = "primary";
@@ -971,7 +983,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (
     area === "local" &&
     !saving &&
-    (changes.prefs || changes.paused) &&
+    (changes.prefs || changes.paused || changes.listChecked || changes.listError) &&
     (["settings", "popup", "welcome"].includes(page) ||
       (changes.prefs && (next?.locale ?? "en") !== p?.locale))
   ) {

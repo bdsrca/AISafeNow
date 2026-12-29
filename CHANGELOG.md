@@ -1,5 +1,11 @@
 # SafeNOW 1.2.0 · Internal test build
 
+## 1.2.1 (in development)
+
+- Simplify popup typography, distinguish built-in rules from public list status, and keep personal blocks in Settings.
+- Support opt-in, signed blocklist downloads from one fixed public path. No new Chrome permissions. No production key or active online list is included.
+- Add offline publishing support and a loopback Chromium test covering consent, throttling, bad signatures and withdrawal.
+
 - Three optional reminders for postal fees, tax notices and transfer claims, available in all four languages. Added Zelle to the US directory.
 - Signed list entries include their geographic scope. Switching regions preserves personal rules. No approved production feed or signing key is installed.
 - No permission changes, independent downloads, new runtime dependencies or store release.

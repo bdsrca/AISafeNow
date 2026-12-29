@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import data from "../src/data.json" with { type: "json" };
-import trust from "../src/trust.json" with { type: "json" };
+import { previousList } from "./history.js";
 import { safeTarget, capacity } from "../src/threat.js";
 import registry from "./sources.json" with { type: "json" };
 
@@ -195,10 +195,8 @@ export async function inspect(revision, read = readBounded, now = Date.now()) {
     commit,
     now,
   );
-  const previous = trust.bundle
-    ? JSON.parse(Buffer.from(trust.bundle.bytes, "base64"))
-    : null;
-  if (previous?.source === "dragline") {
+  const previous = await previousList();
+  if (previous?.source === "dragline" && !previous.revoke) {
     const current = new Set(entries.map((e) => e.host));
     summary.recheck = previous.entries.filter(
       (e) => !current.has(e.host),

@@ -24,11 +24,15 @@ Chrome may ask for permission to “read your browsing history” when you turn 
 
 SafeNOW only works in regular Chrome windows on your computer. It can’t read your texts or see what’s on the page, and it won’t catch every scam.
 
+## Blocklist updates
+
+The built-in rules work offline. This test build has no live blocklist or production public key. It makes no update requests. Once a trusted source is configured, you can opt in to signed [blocklist updates](docs/LISTS.md). GitHub will see your IP address when the extension checks for updates.
+
 ## Try SafeNOW
 
 We’re still testing SafeNOW, so it’s not on the Chrome Web Store yet. You’ll need desktop Chrome 121 or newer.
 
-1. Unzip `SafeNOW-Chrome-v1.2.0.zip`.
+1. Unzip `SafeNOW-Chrome-v1.2.1.zip`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder containing `manifest.json`.
 

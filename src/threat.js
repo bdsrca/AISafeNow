@@ -113,7 +113,7 @@ export async function verifyList(
     Number.isSafeInteger(m.issued) &&
       Number.isSafeInteger(m.expires) &&
       m.issued <= now &&
-      m.expires > m.issued,
+      m.expires > m.issued && m.expires - m.issued <= 7 * 86400000,
   );
   check(now < m.expires, "expiredList");
   check(
@@ -187,6 +187,7 @@ export async function reconcileList(
   enabled,
   now = Date.now(),
   regions = ["CA", "US"],
+  incoming = null,
 ) {
   try {
     const {
@@ -202,20 +203,21 @@ export async function reconcileList(
     ]);
     let chosen = null,
       status = "unavailable";
-    for (const bundle of [trust.bundle, pending, active]) {
+    for (const bundle of [incoming, trust.bundle, pending, active]) {
       if (!bundle) continue;
       try {
         const item = await verifyList(bundle, trust, data, now, floor);
         if (
           !enabled &&
-          bundle === trust.bundle &&
+          (bundle === trust.bundle || bundle === incoming) &&
           item.rules.length &&
           floor?.digest !== item.digest
         )
           continue;
         if (!chosen || item.version > chosen.version) {
           chosen = item;
-          status = bundle === trust.bundle ? "active" : "fallback";
+          status = bundle === trust.bundle || bundle === incoming ||
+            (!trust.bundle && !incoming && !pending) ? "active" : "fallback";
         }
       } catch (e) {
         if (!chosen)
@@ -245,6 +247,7 @@ export async function reconcileList(
       return {
         status: chosen.rules.length ? status : "unavailable",
         count: selected.length,
+        digest,
         issued: chosen.issued,
         checked: changed ? now : checked,
       };

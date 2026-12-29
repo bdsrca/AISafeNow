@@ -37,11 +37,13 @@ def command(label,*cmd):
  text=proc.stdout
  # Persist only allowlisted test metrics and locations. Never store Playwright page snapshots or raw exception payloads.
  for line in text.splitlines():
-  if re.match(r'^(?:[0-9.]+ launch|34 structural|Capture failure|D[0-9]{2} |Fault message verified|toolbar popup|revoked during|Native consent|All 34 production|four warnings|five tabs|warning ms|30 second|Browser assertions|native zoom|private export|upgrade, migration|zoom \[|SILENT |WARN |PAUSE |additional (SILENT|WARN)|.+Processor p95 ms|Rejected fixture|restart, DNR|structural controls|ℹ (pass|fail|tests)|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$)',line) and not any(x in line for x in ['://','PRIVATE','QA_QUERY','QA_FRAGMENT','555-']):
+  if re.match(r'^(?:[0-9.]+ launch|34 structural|Capture failure|D[0-9]{2} |Signed online update|Fault message verified|toolbar popup|revoked during|Native consent|All 34 production|four warnings|five tabs|warning ms|30 second|Browser assertions|native zoom|private export|upgrade, migration|zoom \[|SILENT |WARN |PAUSE |additional (SILENT|WARN)|.+Processor p95 ms|Rejected fixture|restart, DNR|structural controls|ℹ (pass|fail|tests)|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$)',line) and not any(x in line for x in ['://','PRIVATE','QA_QUERY','QA_FRAGMENT','555-']):
    log.append(line)
  if proc.returncode:
   for file,line in re.findall(r'File "[^"]*/(tests/[a-z]+\.py)", line (\d+)',text):
    log.append(f'{file} line {line}')
+  for file,line,code in re.findall(r'(?m)^(src/[a-z]+\.js)\((\d+),\d+\): error (TS\d+)',text):
+   log.append(f'{file} line {line} {code}')
   log.extend(re.findall(r'(?m)^(?:[a-zA-Z_.]+\.)?([A-Za-z]*Error|StopIteration|TimeoutExpired)(?=:|$)',text))
   print('Sanitized diagnostics',log[-16:])
   raise RuntimeError(label+' failed with exit '+str(proc.returncode))
@@ -79,7 +81,7 @@ try:
    require(result['rebuild']==sha256,'builds differ')
  if mode!='policy':
   env.update(SAFENOW_ZIP=str(path),SAFENOW_SHA256=sha256)
-  suites=['browser','upgrade']
+  suites=['browser','upgrade','online']
   if full:suites.extend(['fault','migrate','regions','signatures'])
   browser=command('browser','python3','tests/display.py',*suites)
   if full:require(browser.count('Fault message verified')==2,'fault checks incomplete')

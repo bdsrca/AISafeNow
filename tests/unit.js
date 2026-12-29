@@ -647,6 +647,7 @@ test("D07–09 offline detached signatures, replay, expiry, crash recovery and w
     { ...original, bytes: original.bytes.slice(4) },
     make(3, {}, second),
     make(3, { expires: 5 }),
+    make(3, { expires: 8 * 86400000, entries: [], count: 0, revoke: true }),
     make(3, { channel: "other" }),
     make(3, {
       entries: [{ host: "sample-qa-only.org", expires: 100, region: "ZZ" }],
@@ -808,3 +809,65 @@ for (const [reason, names, actions] of [
     }
   });
 }
+
+import { download, due } from "../src/updates.js";
+test("public update requests are bounded, anonymous and rate limited", async (t) => {
+  a.equal(due(undefined, 0), true);
+  a.equal(due(10, 11), false);
+  a.equal(due(10, 86400010), true);
+  const request = t.mock.method(globalThis, "fetch", async () => new Response("{}"));
+  const signal = new AbortController().signal;
+  a.deepEqual(await download(signal), {});
+  const [url, options] = request.mock.calls[0].arguments;
+  a.equal(url, "https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v1.json");
+  a.deepEqual(options, { method: "GET", mode: "cors", credentials: "omit",
+    referrerPolicy: "no-referrer", redirect: "error", cache: "no-store", signal });
+  for (const response of [
+    new Response("{}", { status: 302 }),
+    new Response("{}", { status: 404 }),
+    new Response("{}", { headers: { "content-length": "999999" } }),
+    new Response(" ".repeat(351001) + "{}"),
+    new Response("{"),
+    new Response(Uint8Array.of(255)),
+  ]) {
+    request.mock.mockImplementation(async () => response);
+    await a.rejects(download(signal));
+  }
+});
+
+test("publishing emits only the signed envelope and rejects replay", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const root = fs.mkdtempSync(os.tmpdir() + "/safenow-publication-");
+  try {
+    for (const dir of ["src", "maintenance"])
+      fs.cpSync(dir, root + "/" + dir, { recursive: true });
+    fs.copyFileSync("package.json", root + "/package.json");
+    fs.symlinkSync(process.cwd() + "/node_modules", root + "/node_modules", "dir");
+    fs.mkdirSync(root + "/feeds");
+    const pair = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
+    const key = pair.publicKey.export({ format: "der", type: "spki" }).toString("base64");
+    fs.writeFileSync(root + "/src/trust.json", JSON.stringify({
+      keys: { fixture: key }, sources: ["dragline"], bundle: null,
+    }));
+    const issued = Date.now(), expires = issued + 3600000;
+    const raw = Buffer.from(JSON.stringify({
+      schema: 1, channel: "safenow-na-v2", version: 1, keyId: "fixture",
+      issued, expires, count: 1, source: "dragline", sourceVersion: "test",
+      entries: [{ host: "sample-qa-only.org", expires, region: "global" }], revoke: false,
+    }));
+    fs.writeFileSync(root + "/payload", raw);
+    fs.writeFileSync(root + "/sig", sign("sha256", raw, {
+      key: pair.privateKey, dsaEncoding: "ieee-p1363",
+    }));
+    const publish = (output) => execFileSync(process.execPath,
+      ["maintenance/sign.js", "publish", "payload", "sig", output],
+      { cwd: root, stdio: "pipe" });
+    publish("feeds/v1.json");
+    const packet = JSON.parse(fs.readFileSync(root + "/feeds/v1.json", "utf8"));
+    a.deepEqual(Object.keys(packet).sort(), ["bytes", "keyId", "signature"]);
+    a.equal(packet.bytes, raw.toString("base64"));
+    a.throws(() => publish("replayed.json"));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
