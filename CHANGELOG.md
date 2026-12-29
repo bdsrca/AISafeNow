@@ -1,3 +1,7 @@
+# 1.4.1
+
+One-click local protection check under About and privacy. Includes Zelle, seven other reminder controls and basic rule matching where supported. No new permissions or network services.
+
 # 1.4.0
 
 Choose a protection level in Settings. Advanced adds a five-second delay to sensitive continuation buttons and highlights family help. The popup now shows active rules, days protected and warnings shown. No new permissions. The offline classifier failed its false-positive target and stays outside the extension.

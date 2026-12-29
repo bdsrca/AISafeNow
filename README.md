@@ -36,11 +36,15 @@ Open Settings and choose **Basic**, **Recommended** or **Advanced**. Basic uses 
 
 The popup counts days with confirmed protection, active rules and warnings shown. It can’t tell how many scams were stopped. The [offline model experiment](docs/MODEL.md) raised too many false alarms and is excluded from the extension.
 
+## Check your setup
+
+Open **Settings → About and privacy → Test your protection**. SafeNOW runs fixed examples through the current reminder engine, checks the navigation listeners and asks Chrome to simulate enabled basic rules where supported. “Enabled, untested” means Chrome did not provide a match result. No test site is opened. Sample subdomains under example.org may return a DNS error if typed into a browser. This check does not test live redirection, advanced rules or the online feed.
+
 ## Try SafeNOW
 
 We’re still testing SafeNOW, so it’s not on the Chrome Web Store yet. You’ll need desktop Chrome 121 or newer.
 
-1. Unzip `SafeNOW-Chrome-v1.4.0.zip`.
+1. Unzip `SafeNOW-Chrome-v1.4.1.zip`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder containing `manifest.json`.
 
