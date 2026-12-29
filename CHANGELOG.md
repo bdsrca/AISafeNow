@@ -1,3 +1,7 @@
+# 1.4.2
+
+Run the protection check from the popup or Settings home. A brief green ON badge on selected HTTPS sites indicates active reminders. No new permissions.
+
 # 1.4.1
 
 One-click local protection check under About and privacy. Includes Zelle, seven other reminder controls and basic rule matching where supported. No new permissions or network services.

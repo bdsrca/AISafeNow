@@ -941,3 +941,6 @@ dialog.levelDialog { width: min(31rem, 94vw); padding: 18px; max-height: 90vh; o
 .checkRow[data-status="demoPass"] strong { color:#126345; }
 .checkRow[data-status="demoFail"] strong { color:#a42a17; }
 .selfResults p { color:#405066; font-size:1rem; }
+
+.popup main > a.quickCheck { margin:0 0 10px; background:#eaf3ff; color:#104d91; text-decoration:none; }
+.popup main > a.quickCheck:hover { background:#d7e9ff; text-decoration:underline; }
