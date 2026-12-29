@@ -1,4 +1,4 @@
-# SafeNOW 1.1.0
+# SafeNOW 1.2.0
 
 **Free scam protection for the United States and Canada.** No account, ads, tracking or data sales. Basic blocking needs no access to your browsing activity. The [code is public](src). An open-source license is still pending.
 
@@ -8,7 +8,7 @@ Use Chrome zoom to make SafeNOW pages bigger or smaller. Old text size settings 
 
 ## Install or upgrade
 
-1. Get the internal test package `SafeNOW-Chrome-v1.1.0.zip` from the maintainer or build it below. Check [SHA-256](SHA256SUMS) and extract the ZIP.
+1. Get the internal test package `SafeNOW-Chrome-v1.2.0.zip` from the maintainer or build it below. Check [SHA-256](SHA256SUMS) and extract the ZIP.
 2. Open `chrome://extensions`. Turn on **Developer mode**, choose **Load unpacked** and select the folder containing manifest.json. Keep the folder.
 3. For an upgrade, close old SafeNOW pages, replace the files in the **same folder**, and choose **Reload** in the same Chrome profile. Check your language, blocked sites and contacts. Uninstalling first can erase them.
 

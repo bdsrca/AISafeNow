@@ -75,7 +75,16 @@ async function syncRules(p) {
   });
 }
 const lang = chrome.i18n.getUILanguage();
-const listState = (on) => reconcileList(local, dnr, trust, data, on);
+const listState = (prefs) =>
+  reconcileList(
+    local,
+    dnr,
+    trust,
+    data,
+    prefs.useList,
+    Date.now(),
+    regional(data, prefs),
+  );
 async function save(p, paused = undefined) {
   validate(p, data);
   const old = await read(),
@@ -93,8 +102,8 @@ async function save(p, paused = undefined) {
     await reconcileGroups(paused ?? before, p);
     await syncRules(p);
     if (
-      old.useList !== p.useList &&
-      (await listState(p.useList)).status === "failedList"
+      (old.useList !== p.useList || old.regions.join() !== p.regions.join()) &&
+      (await listState(p)).status === "failedList"
     )
       throw Error();
     decide = compile(data, p);
@@ -104,7 +113,7 @@ async function save(p, paused = undefined) {
     await persist(old, before);
     await reconcileGroups(before, old);
     await syncRules(old);
-    await listState(old.useList);
+    await listState(old);
     decide = compile(data, old);
     broken = false;
     throw Error();
@@ -266,7 +275,7 @@ runtime.onInstalled.addListener((info) => {
 });
 const ready = serial(async () => {
   // Older Chrome only exposes this method on session. We ship no content scripts.
-  await listState((await read().catch(() => defaults(data, lang))).useList);
+  await listState(await read().catch(() => defaults(data, lang)));
   await local.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" });
   const { prefs, paused = [] } = await local.get(["prefs", "paused"]);
   const next = upgradeGroups(paused, prefs, groups);
@@ -304,7 +313,7 @@ async function snapshot() {
           String(x.condition.resourceTypes) === "main_frame",
       ),
     );
-  const list = await listState(prefs.useList);
+  const list = await listState(prefs);
   const planned = plan(data, prefs, paused);
   const declared =
     runtime.getManifest().declarative_net_request?.rule_resources || [];
@@ -408,7 +417,7 @@ async function handle(m, s) {
     await syncRules({ personalLists: { block: [] } });
     await reconcileGroups([], defaults(data, lang));
     await local.remove(["paused", "prefs", "protection"]);
-    await listState(true);
+    await listState(defaults(data, lang));
     await local.set({ installed: true });
     decide = compile(data, await read());
     broken = false;

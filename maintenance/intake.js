@@ -67,17 +67,18 @@ export function prepare(source, input, old = [], now = Date.now()) {
           e.reviewedAt <= issued &&
           Number.isSafeInteger(e.expires) &&
           e.expires > now &&
-          e.expires <= expires,
+          e.expires === expires &&
+          ["global", "CA", "US"].includes(e.region),
       );
       safeTarget(e.host, data);
       assert(!seen.has(e.host));
       seen.add(e.host);
-      return { host: e.host, expires: e.expires };
+      return { host: e.host, expires: e.expires, region: e.region };
     })
     .sort((a, b) => (a.host < b.host ? -1 : 1));
   return {
     schema: 1,
-    channel: "safenow-ca",
+    channel: "safenow-na-v2",
     version,
     keyId,
     issued,

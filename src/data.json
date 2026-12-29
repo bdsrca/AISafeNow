@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "brands": [
     {
       "id": "td",
@@ -2442,6 +2442,46 @@
         "T-Mobile",
         "t-mobile"
       ]
+    },
+    {
+      "id": "us-zelle",
+      "names": [
+        "Zelle"
+      ],
+      "region": "US",
+      "hostRules": [
+        {
+          "host": "www.zelle.com",
+          "scope": "exact"
+        },
+        {
+          "host": "zelle.com",
+          "scope": "exact"
+        },
+        {
+          "host": "www.zellepay.com",
+          "scope": "exact"
+        },
+        {
+          "host": "zellepay.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "us-zelle",
+          "url": "https://www.zelle.com/"
+        }
+      ],
+      "sourceRefs": [
+        "us-zelle",
+        "zelle-legacy"
+      ],
+      "reviewedAt": "2026-12-29",
+      "group": "bank",
+      "aliases": [
+        "Zelle"
+      ]
     }
   ],
   "sources": [
@@ -3488,6 +3528,24 @@
       "rights": "verification-only",
       "checkedAt": "2026-12-28",
       "attribution": "FTC"
+    },
+    {
+      "id": "us-zelle",
+      "publisher": "Zelle",
+      "referenceUrl": "https://www.zelle.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Zelle"
+    },
+    {
+      "id": "zelle-legacy",
+      "publisher": "Zelle",
+      "referenceUrl": "https://www.zellepay.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Zelle"
     }
   ],
   "sensitive": [
@@ -4035,7 +4093,7 @@
   "threats": [],
   "report": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm",
   "release": {
-    "packagedAt": "2026-12-28",
+    "packagedAt": "2026-12-29",
     "rulesPublishedAt": "2026-12-28"
   },
   "government": {

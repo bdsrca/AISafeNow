@@ -21,7 +21,7 @@ function bundle(version, hosts) {
   const bytes = Buffer.from(
     JSON.stringify({
       schema: 1,
-      channel: "safenow-ca",
+      channel: "safenow-na-v2",
       version,
       keyId: "qa",
       issued: now - 1000,
@@ -29,7 +29,11 @@ function bundle(version, hosts) {
       count: hosts.length,
       source: "qa",
       sourceVersion: "test",
-      entries: hosts.map((host) => ({ host, expires })),
+      entries: hosts.map((host) => ({
+        host,
+        expires,
+        region: version === 1 ? "CA" : "global",
+      })),
       revoke: hosts.length === 0,
     }),
   );
@@ -55,7 +59,7 @@ writeFileSync(
 );
 await build({
   stdin: {
-    contents: `import {reconcileList} from "./src/threat.js";import data from "./src/data.json";globalThis.audit=(trust,enabled)=>reconcileList(chrome.storage.local,chrome.declarativeNetRequest,trust,data,enabled)`,
+    contents: `import {reconcileList} from "./src/threat.js";import data from "./src/data.json";globalThis.audit=(trust,enabled,regions)=>reconcileList(chrome.storage.local,chrome.declarativeNetRequest,trust,data,enabled,Date.now(),regions)`,
     resolveDir: process.cwd(),
   },
   bundle: true,

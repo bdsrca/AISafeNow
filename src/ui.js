@@ -660,16 +660,19 @@ async function warning(attempt) {
   if (attempt !== renderId) return;
   const pause = r?.action === "PAUSE";
   el("div", "⚠", main, "warningSign").setAttribute("aria-label", t.warning);
-  title(!r ? t.expired : pause ? t[r.reason] : t.warn);
+  const scene = ["PARCEL", "TAX", "TRANSFER"].includes(r?.reason);
+  title(!r ? t.expired : pause || scene ? t[r.reason] : t.warn);
   if (r)
     para(
-      pause
-        ? r.reason === "DEVICE_CODE"
-          ? t.device
-          : t.remote
-        : r.reason === "DECEPTIVE_HOST"
-          ? t.bait
-          : t.lure,
+      scene
+        ? t[r.reason + "_HELP"]
+        : pause
+          ? r.reason === "DEVICE_CODE"
+            ? t.device
+            : t.remote
+          : r.reason === "DECEPTIVE_HOST"
+            ? t.bait
+            : t.lure,
     );
   const leave = button(
     t.leave,
@@ -721,6 +724,9 @@ async function warning(attempt) {
       version +
       " · " +
       {
+        PARCEL: "P01",
+        TAX: "T01",
+        TRANSFER: "M01",
         REMOTE_SUPPORT: "R01",
         DEVICE_CODE: "D01",
         DECEPTIVE_HOST: "H01",

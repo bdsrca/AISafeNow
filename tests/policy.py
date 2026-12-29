@@ -66,7 +66,7 @@ def gallery(out):
  names=[l+'-'+s for l in ('en','zh') for s in 'welcome popup help warning remote device settings exit links popup-320 popup-390'.split()]
  names+=['empty','fault','contact-hidden','offline-en-help','offline-zh-help']
  names+=['default-menu','paused-days','zh-groups','US-selected','CA-selected','CA-only-fixture']
- names += [l+'-'+x for l in ['en','zh','fr','es'] for x in ['menu-home','menu-advanced','menu-family','narrow']]
+ names += [l+'-'+x for l in ['en','zh','fr','es'] for x in ['menu-home','menu-advanced','menu-family','narrow','parcel','tax','transfer']]
  names += [l+'-'+x for l in ['fr','es'] for x in ['welcome','popup','links','exit','help','warning','remote','device']]
  for name in names:
   for ending in ('-first.png','.png'):

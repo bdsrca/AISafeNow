@@ -93,12 +93,12 @@ try:
   passed(3,4,5)
   if mode=='smoke':checks.update(C08='PARTIAL',C09='PARTIAL')
   if full:
-   require(all(code in browser for code in ['D02 old ZIP','D03 D15','D04 D16','D04 live language switch','D07 D08']),'incomplete D checks')
+   require(all(code in browser for code in ['D02 old ZIP','D03 D15','D04 D16','D04 live language switch','D17 localized','D18 1.1.0 upgrade','D07 D08']),'incomplete D checks')
    passed(7,8,9)
    stage='screenshots'
    result['visual']=visual(directory)
    result['D']={f'D{i:02}':v for i,v in enumerate('PASS PASS PARTIAL PARTIAL PASS PARTIAL PASS PARTIAL PARTIAL PARTIAL NOT_RUN NOT_RUN PASS PARTIAL PASS PARTIAL'.split(),1)}
-   result['D']['productionList']='BLOCKED'
+   result['D'].update(D17='PASS',D18='PASS',productionList='BLOCKED')
 
    checks['C10']='PASS' if result['visual']['status']=='PASS' else 'PARTIAL'
   else: result['skipped'].append('Smoke omits delayed continuation, five tabs, image set and independent rebuild.')

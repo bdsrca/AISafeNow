@@ -160,5 +160,11 @@
   "label_toronto": "City of Toronto",
   "label_us-irs": "IRS",
   "label_us-ssa": "Social Security",
-  "label_us-usa": "USAGov"
+  "label_us-usa": "USAGov",
+  "PARCEL": "Don’t pay a delivery fee here.",
+  "PARCEL_HELP": "This address looks like a postal service. Check your tracking number on the official site.",
+  "TAX": "Stop before you share tax details.",
+  "TAX_HELP": "This address looks like a tax agency. Check any refund or bill on the official site.",
+  "TRANSFER": "Check the transfer in your bank app.",
+  "TRANSFER_HELP": "This address may be pretending to be a payment service. Don’t enter your bank password or a code here."
 }

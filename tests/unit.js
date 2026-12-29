@@ -558,6 +558,7 @@ test("D06 reviewed intake only", () => {
     reviewed: true,
     exclusive: true,
     strictExpiry: false,
+    region: "CA",
     reviewedAt: 10,
     expires: 30,
   };
@@ -585,6 +586,8 @@ test("D06 reviewed intake only", () => {
     { reviewed: false },
     { exclusive: false },
     { strictExpiry: true },
+    { region: "NA" },
+    { expires: 29 },
     ...[
       "google.com",
       "bit.ly",
@@ -612,7 +615,7 @@ test("D07–09 offline detached signatures, replay, expiry, crash recovery and w
   const make = (version, opts = {}, k = key) => {
     const body = {
       schema: 1,
-      channel: "safenow-ca",
+      channel: "safenow-na-v2",
       version,
       keyId: "one",
       issued: 1,
@@ -620,7 +623,7 @@ test("D07–09 offline detached signatures, replay, expiry, crash recovery and w
       count: 1,
       source: "first",
       sourceVersion: "v",
-      entries: [{ host: "sample-qa-only.org", expires: 100 }],
+      entries: [{ host: "sample-qa-only.org", expires: 100, region: "global" }],
       revoke: false,
       ...opts,
     };
@@ -645,6 +648,9 @@ test("D07–09 offline detached signatures, replay, expiry, crash recovery and w
     make(3, {}, second),
     make(3, { expires: 5 }),
     make(3, { channel: "other" }),
+    make(3, {
+      entries: [{ host: "sample-qa-only.org", expires: 100, region: "ZZ" }],
+    }),
   ])
     await a.rejects(verifyList(invalid, trust, data, 10, floor));
   const memory = {},
@@ -716,3 +722,89 @@ test("D07–09 offline detached signatures, replay, expiry, crash recovery and w
     "failedList",
   );
 });
+
+for (const [reason, names, actions] of [
+  [
+    "PARCEL",
+    ["canadapost", "usps"],
+    ["redelivery", "postage", "relivraison", "reentrega", "补运费"],
+  ],
+  [
+    "TAX",
+    ["cra", "irs"],
+    ["refund", "tax-debt", "remboursement", "reembolso", "退税"],
+  ],
+  [
+    "TRANSFER",
+    ["interac", "zelle"],
+    [
+      "claim-money",
+      "accept-transfer",
+      "recevoir-argent",
+      "recibir-dinero",
+      "收款",
+    ],
+  ],
+]) {
+  test("1.2 " + reason + " · 20 warnings and 100 normal URLs", () => {
+    const risks = [],
+      controls = [];
+    for (const [index, name] of names.entries()) {
+      const region = index ? "US" : "CA";
+      const brand = data.brands.find(
+        (b) => b.names[0].toLowerCase().replaceAll(" ", "") === name,
+      );
+      const official = brand.hostRules[0].host;
+      const other = compile(data, { ...p, regions: [index ? "CA" : "US"] });
+      const excluded = compile(data, { ...p, disabledBrandIds: [brand.id] });
+      const trusted = compile(data, {
+        ...p,
+        personalLists: { ...p.personalLists, trust: [name + ".example.org"] },
+      });
+      for (const action of actions) {
+        const prefix = name + "-" + action;
+        risks.push(
+          "https://" + name + ".example.org/" + action + "?private=1#code",
+          "https://" + name + "." + action + ".example.net/",
+        );
+        const url = risks.at(-2);
+        for (const classifier of [other, excluded, trusted])
+          a.equal(classifier(url).action, "SILENT");
+        a.equal(brand.region, region);
+        a.equal(decide(url).id, brand.id);
+        a.ok(!JSON.stringify(decide(url)).includes("private"));
+        for (const normal of [
+          official + "/" + action,
+          "news.example.org/" + name + "/" + action,
+          "media.example.org/?q=" + prefix,
+          name + ".example.org/news/" + action,
+          name + ".example.org/?next=" + action,
+          name + ".example.org/#" + action,
+          "help-" + name + "-tips-" + action + ".example.org/",
+          name + "-club.example.org/" + action + "-guide",
+          prefix + ".github.io/",
+          "not" + name + ".example.org/" + action,
+        ]) {
+          controls.push("https://" + normal);
+        }
+      }
+    }
+    for (const [cases, expected] of [
+      [risks, reason],
+      [controls, "SILENT"],
+    ]) {
+      const failed = cases.filter((url) => {
+        const r = decide(url);
+        return (
+          filters.some((re) => re.test(url)) ||
+          (expected === "SILENT"
+            ? r.action !== "SILENT"
+            : r.action !== "WARN" || r.reason !== expected)
+        );
+      });
+      recordCases(reason + " / " + expected, cases, failed);
+      a.equal(new Set(cases).size, expected === "SILENT" ? 100 : 20);
+      a.deepEqual(failed, []);
+    }
+  });
+}

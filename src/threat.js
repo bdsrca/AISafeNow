@@ -97,7 +97,7 @@ export async function verifyList(
   check(
     text === JSON.stringify(m) &&
       m.schema === 1 &&
-      m.channel === "safenow-ca" &&
+      m.channel === "safenow-na-v2" &&
       keyId === m.keyId &&
       Number.isSafeInteger(m.version) &&
       m.version > 0 &&
@@ -124,10 +124,11 @@ export async function verifyList(
   check(m.count <= capacity, "failedList");
   let prev = "";
   const rules = m.entries.map((e, i) => {
-    exact(e, "host expires");
+    exact(e, "host expires region");
+    check(["global", "CA", "US"].includes(e.region));
     check(
       Number.isSafeInteger(e.expires) &&
-        e.expires <= m.expires &&
+        e.expires === m.expires &&
         e.host > prev,
     );
     check(now < e.expires, "expiredList");
@@ -135,7 +136,14 @@ export async function verifyList(
     prev = e.host;
     return rule(e.host, offset + i);
   });
-  return { rules, digest, version: m.version, issued: m.issued, bundle };
+  return {
+    rules,
+    regions: m.entries.map((e) => e.region),
+    digest,
+    version: m.version,
+    issued: m.issued,
+    bundle,
+  };
 }
 const owned = (r) => r.id >= offset && r.id < offset + capacity;
 const same = (a, b) =>
@@ -178,6 +186,7 @@ export async function reconcileList(
   data,
   enabled,
   now = Date.now(),
+  regions = ["CA", "US"],
 ) {
   try {
     const {
@@ -219,7 +228,12 @@ export async function reconcileList(
       const { version, digest, bundle } = chosen;
       const changed = floor?.digest !== digest || !active || !!pending;
       if (changed) await store.set({ listPending: bundle });
-      await apply(dnr, chosen.rules);
+      // Check the entire signed batch before filtering. Stable IDs survive region changes.
+      const selected = chosen.rules.filter(
+        (_, i) =>
+          chosen.regions[i] === "global" || regions.includes(chosen.regions[i]),
+      );
+      await apply(dnr, selected);
       if (changed) {
         await store.set({
           listActive: bundle,
@@ -230,7 +244,7 @@ export async function reconcileList(
       }
       return {
         status: chosen.rules.length ? status : "unavailable",
-        count: chosen.rules.length,
+        count: selected.length,
         issued: chosen.issued,
         checked: changed ? now : checked,
       };

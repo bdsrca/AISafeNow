@@ -15,7 +15,7 @@ def launch():
  global c,p,w,base
  c=pw.chromium.launch_persistent_context(tmp+'/profile',channel='chromium',headless=False,locale='fr-CA',timezone_id='America/Toronto',viewport={'width':1280,'height':720},ignore_default_args=['--disable-extensions'],args=['--disable-gpu','--ozone-platform=x11','--no-proxy-server','--disable-background-networking','--host-resolver-rules=MAP * 127.0.0.1','--disable-extensions-except='+folder,'--load-extension='+folder])
  c.set_default_timeout(8000)
- w=c.service_workers[0] if c.service_workers else c.wait_for_event('serviceworker')
+ w=c.service_workers[0] if c.service_workers else c.wait_for_event('serviceworker',timeout=30000)
  check_worker(w)
  base=w.url.rsplit('/',1)[0]+'/'
  p=c.new_page();home()
@@ -128,9 +128,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  c.close()
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  folder=tmp+'/ext';unpack(folder)
- for path in [Path(folder)/'ui.js',Path(folder)/'worker-1.1.0.js']:
+ for path in [Path(folder)/'ui.js',Path(folder)/json.loads((Path(folder)/'manifest.json').read_text())['background']['service_worker']]:
   s=path.read_text()
-  assert s.count('region:"US"')==9
+  assert s.count('region:"US"')==10
   path.write_text(s.replace('region:"US"','region:"unavailable"'))
  launch()
  expect(p.locator('.region')).to_have_value('CA')

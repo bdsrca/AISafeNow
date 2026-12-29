@@ -6,25 +6,27 @@ from hashlib import sha256
 import tempfile,zipfile,subprocess,shutil,json
 
 isolated()
-def historical(temp):
- path=Path('SafeNOW-Chrome-v1.0.2.zip')
+def historical(temp,latest=False):
+ version='1.1.0' if latest else '1.0.2'
+ path=Path('SafeNOW-Chrome-v'+version+'.zip')
  if not path.is_file():
-  pin='14e4f83bfb51281b126894a6f37d9d272899bf19'
-  work=Path(temp)/'old'
+  pin='c17e3fbb6908a4fceb4de0597c1e5b1c4bb141a4' if latest else '14e4f83bfb51281b126894a6f37d9d272899bf19'
+  work=Path(temp)/version
   work.mkdir()
   archive=work/'source.zip'
-  subprocess.run(['git','archive','--format=zip','-o',str(archive),pin,'src','generator.js','build.js','pack.py','package-lock.json','package.json','approved.sha256'],check=True)
+  subprocess.run(['git','archive','--format=zip','-o',str(archive),pin,'src',*(['maintenance'] if latest else []),'generator.js','build.js','pack.py','package-lock.json','package.json','approved.sha256'],check=True)
   with zipfile.ZipFile(archive) as z:z.extractall(work)
   (work/'node_modules').symlink_to(Path('node_modules').resolve())
   subprocess.run(['npm','run','package'],cwd=work,check=True)
   path=work/path
- assert sha256(path.read_bytes()).hexdigest()=='1629d63f95bf144dca909018d8b449474d68eb23e04cecab1e2be089a582154a'
+ expected='f49aafb5551daf1e6168348d943d1b535cf3cdc8bfbcf4d860f7103284f18b25' if latest else '1629d63f95bf144dca909018d8b449474d68eb23e04cecab1e2be089a582154a'
+ assert sha256(path.read_bytes()).hexdigest()==expected
  return path
 
 def start():
  c=pw.chromium.launch_persistent_context(profile,channel='chromium',headless=False,locale='en-CA',timezone_id='America/Toronto',viewport={'width':1280,'height':720},ignore_default_args=['--disable-extensions'],args=['--disable-gpu','--ozone-platform=x11','--no-proxy-server','--disable-background-networking','--host-resolver-rules=MAP * 127.0.0.1','--disable-extensions-except='+folder,'--load-extension='+folder])
  c.set_default_timeout(10000)
- w=c.service_workers[0] if c.service_workers else c.wait_for_event('serviceworker')
+ w=c.service_workers[0] if c.service_workers else c.wait_for_event('serviceworker',timeout=30000)
  return c,w
 def go(id):
  page.locator('[data-route='+id+']').click()
@@ -79,3 +81,27 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   assert prefs()['paused']==['gov'] and live()==['CA_bank','CA_delivery','US_bank','US_delivery','global_account']
   c.close()
  print('D02 old ZIP, all and partial pauses, legacy import passed')
+
+ profile=tmp+'/profile11'
+ folder=tmp+'/ext11'
+ with zipfile.ZipFile(historical(tmp,True)) as z:z.extractall(folder)
+ c,w=start()
+ base=w.url.rsplit('/',1)[0]+'/'
+ assert w.evaluate('chrome.runtime.getManifest().version')=='1.1.0'
+ page=c.new_page();page.goto(base+'settings.html');page.locator('.access').wait_for()
+ seed=dict(schemaVersion=3,catalogVersion='1.1.0',locale='es',regions=['US'],advanced=True,useList=False,disabledScenes=['REMOTE_SUPPORT'],personalLists=dict(block=['deny.example'],trust=['allow.example'],watch=[]))
+ w.evaluate('x=>chrome.storage.local.set(x)',dict(prefs=seed,paused=['bank']))
+ c.close()
+ unpack(folder)
+ c,w=start();check_worker(w)
+ assert w.url.startswith(base)
+ page=c.new_page();page.goto(base+'settings.html')
+ expect(page.locator('html')).to_have_attribute('lang','es')
+ expect(page.locator('.region')).to_have_value('US')
+ saved=prefs()['prefs']
+ assert saved['catalogVersion']=='1.2.0' and all(saved[k]==v for k,v in seed.items() if k!='catalogVersion')
+ assert prefs()['paused']==['bank']
+ assert set(live())=={'US_gov','US_delivery','global_account','adv_US_gov','adv_US_delivery','adv_global_account'}
+ assert not w.evaluate("chrome.permissions.contains({permissions:['webNavigation']})")
+ c.close()
+ print('D18 1.1.0 upgrade preserved region, language, protection and privacy choices')

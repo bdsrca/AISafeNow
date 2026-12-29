@@ -233,6 +233,57 @@ function aliases(names) {
     ];
   });
 }
+// Limit scenario hints to a reviewed brand and an adjacent action in the
+// hostname, or a branded host followed by an exact first path component.
+// Never use query strings, fragments, page text or form values.
+const scenarios = new Map();
+for (const [
+  ids,
+  reason,
+  actions,
+] of /** @type {Array<[string[],string,string]>} */ ([
+  [
+    ["canadapost", "us-usps"],
+    "PARCEL",
+    "redelivery redeliver postage delivery-fee shipping-fee unpaid-postage relivraison frais-livraison reentrega reenvio reenvío franqueo 补邮费 补运费 重新投递",
+  ],
+  [
+    ["cra", "us-irs"],
+    "TAX",
+    "refund tax-refund rebate tax-debt unpaid-tax tax-payment remboursement impots-dus reembolso deuda-fiscal devolucion devolución 退税 补税 欠税",
+  ],
+  [
+    ["interac", "us-zelle"],
+    "TRANSFER",
+    "claim-money receive-money accept-payment accept-transfer claim-payment deposit-funds accepter-virement recevoir-argent cobrar-dinero recibir-dinero aceptar-pago 收款 领取转账 接收转账",
+  ],
+])) {
+  const cues = actions
+    .split(" ")
+    .map((x) => ({ path: x, host: x.split("-").map(label).join(" ") }));
+  for (const id of ids) scenarios.set(id, { reason, cues });
+}
+function scenarioFor(b, phrase, url) {
+  const scenario = scenarios.get(b.id);
+  if (!scenario) return;
+  const name = b.words.find((w) => phrase.includes(" " + w + " "));
+  if (!name) return;
+  let first = "";
+  try {
+    first = decodeURIComponent(url.pathname.split("/", 2)[1])
+      .normalize("NFC")
+      .toLowerCase();
+  } catch {}
+  if (
+    scenario.cues.some(
+      (c) =>
+        first === c.path ||
+        phrase.includes(" " + name + " " + c.host + " ") ||
+        phrase.includes(" " + c.host + " " + name + " "),
+    )
+  )
+    return scenario.reason;
+}
 export const entry = (e) => "https://" + e.host + e.pathRule;
 export function compile(data, p) {
   const areas = regional(data, p);
@@ -282,6 +333,17 @@ export function compile(data, p) {
     const tokens = tokensOf(h.slice(0, -s.publicSuffix.length - 1));
     const cues = tokens.filter((x) => lures.has(x));
     const phrase = " " + tokens.join(" ") + " ";
+    if (!s.isPrivate) {
+      for (const b of brands) {
+        if (
+          !scenarios.has(b.id) ||
+          b.hosts.some((d) => h === d || h.endsWith("." + d))
+        )
+          continue;
+        const reason = scenarioFor(b, phrase, u);
+        if (reason) return { action: "WARN", reason, host: h, id: b.id };
+      }
+    }
     if (
       data.government &&
       brands.some((b) => data.government.members.includes(b.id)) &&

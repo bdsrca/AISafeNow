@@ -225,6 +225,17 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    localeTo(p,loc)
    for target,label in [(remote,'remote'),(bait,'warning'),(device,'device')]:
     pause(q,target);shot(q,loc+'-'+label)
+  for loc in ('en','zh','fr','es'):
+   localeTo(p,loc)
+   copy=json.loads(open('src/'+loc+'.json').read())
+   for target,reason in [('usps-redelivery.example.org','PARCEL'),('cra.example.org/refund','TAX'),('zelle-accept-transfer.example.org','TRANSFER')]:
+    pause(q,'https://'+target+'?QA_QUERY#QA_FRAGMENT')
+    expect(q.locator('h1')).to_have_text(copy[reason])
+    expect(q.locator('body')).to_contain_text(copy[reason+'_HELP'])
+    assert not q.locator('button').filter(has_text=copy['continue']).count()
+    assert 'QA_QUERY' not in str(w.evaluate("chrome.storage.session.get(null)"))
+    shot(q,loc+'-'+reason.lower())
+  print('D17 localized parcel, tax and transfer reminders passed')
  localeTo(p,'en')
  if FULL:
   p.locator('.remoteSwitch').click();confirm(p)

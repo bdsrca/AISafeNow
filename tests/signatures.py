@@ -14,14 +14,16 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  page=c.new_page()
  page.goto(w.url.rsplit('/',1)[0]+'/audit.html')
  page.wait_for_timeout(750)
- def run(bundle,enabled=True):
-  return page.evaluate("([trust,on])=>audit(trust,on)",[dict(v['trust'],bundle=bundle),enabled])
+ def run(bundle,enabled=True,regions=("CA","US")):
+  return page.evaluate("([trust,on,areas])=>audit(trust,on,areas)",[dict(v['trust'],bundle=bundle),enabled,regions])
  def ids():return sorted(r['id'] for r in w.evaluate('chrome.declarativeNetRequest.getDynamicRules()'))
  w.evaluate("chrome.declarativeNetRequest.updateDynamicRules({addRules:[{id:100001,action:{type:'block'},condition:{urlFilter:'||example.org^',resourceTypes:['main_frame']}}]})")
  bad=dict(v['first'],signature='')
  assert run(bad)['status']=='invalidList' and ids()==[100001]
  result=run(v['first'])
  assert result['status']=='active' and ids()==[100001,1100000000]
+ assert run(v['first'],False,['US'])['count']==0 and ids()==[100001]
+ assert run(v['first'],False,['CA'])['count']==1 and ids()==[100001,1100000000]
  assert run(bad)['status']=='fallback'
  assert run(v['next'],False)['checked']==result['checked'] and ids()==[100001,1100000000]
  assert run(v['next'])['checked']>result['checked']

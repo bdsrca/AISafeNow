@@ -160,5 +160,11 @@
   "label_toronto": "Ciudad de Toronto",
   "label_us-irs": "Servicio de Impuestos Internos (IRS)",
   "label_us-ssa": "Seguro Social de EE. UU. (SSA)",
-  "label_us-usa": "Gobierno de EE. UU. (USAGov)"
+  "label_us-usa": "Gobierno de EE. UU. (USAGov)",
+  "PARCEL": "No pagues gastos de envío aquí.",
+  "PARCEL_HELP": "Esta dirección podría imitar al servicio postal. Consulta el número de seguimiento en el sitio oficial.",
+  "TAX": "No compartas tus datos fiscales aquí.",
+  "TAX_HELP": "Esta dirección podría imitar a la agencia tributaria. Comprueba el reembolso o la deuda en el sitio oficial.",
+  "TRANSFER": "Revisa la transferencia en la app de tu banco.",
+  "TRANSFER_HELP": "Esta dirección podría imitar a un servicio de pago. No ingreses tu contraseña bancaria ni códigos aquí."
 }

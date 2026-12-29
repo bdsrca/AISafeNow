@@ -160,5 +160,11 @@
   "label_toronto": "多伦多市政府",
   "label_us-irs": "美国国税局 (IRS)",
   "label_us-ssa": "美国社会保障局 (SSA)",
-  "label_us-usa": "美国政府 (USAGov)"
+  "label_us-usa": "美国政府 (USAGov)",
+  "PARCEL": "先别在这里付运费。",
+  "PARCEL_HELP": "这个网址可能在冒充邮政服务。请到官网用运单号查询。",
+  "TAX": "先别填写税务资料。",
+  "TAX_HELP": "这个网址可能在冒充税务部门。请到官网核实退税或欠税。",
+  "TRANSFER": "请打开银行应用核实转账。",
+  "TRANSFER_HELP": "这个网址可能在冒充转账服务。别在这里输入银行密码或验证码。"
 }

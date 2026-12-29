@@ -160,5 +160,11 @@
   "label_toronto": "Ville de Toronto",
   "label_us-irs": "Service fiscal américain (IRS)",
   "label_us-ssa": "Sécurité sociale américaine (SSA)",
-  "label_us-usa": "Gouvernement américain (USAGov)"
+  "label_us-usa": "Gouvernement américain (USAGov)",
+  "PARCEL": "Ne payez pas de frais de livraison ici.",
+  "PARCEL_HELP": "Ce site pourrait imiter un service postal. Vérifiez votre numéro de suivi sur le site officiel.",
+  "TAX": "Ne donnez pas vos renseignements fiscaux ici.",
+  "TAX_HELP": "Ce site pourrait imiter le fisc. Vérifiez le remboursement ou le solde dû sur le site officiel.",
+  "TRANSFER": "Vérifiez le virement dans votre appli bancaire.",
+  "TRANSFER_HELP": "Ce site pourrait imiter un service de paiement. N’y entrez ni mot de passe ni code."
 }
