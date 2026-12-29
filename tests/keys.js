@@ -59,7 +59,10 @@ writeFileSync(
 );
 await build({
   stdin: {
-    contents: `import {reconcileList} from "./src/threat.js";import data from "./src/data.json";globalThis.audit=(trust,enabled,regions)=>reconcileList(chrome.storage.local,chrome.declarativeNetRequest,trust,data,enabled,Date.now(),regions)`,
+    // Keep synthetic trust state out of local storage. The welcome page
+    // observes local listChecked changes and asks the production worker
+    // to revalidate them against a deliberately different public key.
+    contents: `import {reconcileList} from "./src/threat.js";import data from "./src/data.json";globalThis.audit=(trust,enabled,regions)=>reconcileList(chrome.storage.session,chrome.declarativeNetRequest,trust,data,enabled,Date.now(),regions)`,
     resolveDir: process.cwd(),
   },
   bundle: true,

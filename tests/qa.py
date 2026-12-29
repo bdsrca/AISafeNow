@@ -81,8 +81,8 @@ try:
    require(result['rebuild']==sha256,'builds differ')
  if mode!='policy':
   env.update(SAFENOW_ZIP=str(path),SAFENOW_SHA256=sha256)
-  suites=['browser','upgrade','online']
-  if full:suites.extend(['fault','migrate','regions','signatures'])
+  suites=['browser','upgrade','online','signatures']
+  if full:suites.extend(['fault','migrate','regions'])
   browser=command('browser','python3','tests/display.py',*suites)
   if full:require(browser.count('Fault message verified')==2,'fault checks incomplete')
   require('Browser assertions passed' in browser and 'upgrade, migration' in browser,'browser checks incomplete')
