@@ -24,7 +24,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert result['status']=='active' and ids()==[100001,1100000000]
  assert run(v['first'],False,['US'])['count']==0 and ids()==[100001]
  assert run(v['first'],False,['CA'])['count']==1 and ids()==[100001,1100000000]
- assert run(bad)['status']=='fallback'
+ assert run(bad)['status']=='fallback' and ids()==[100001,1100000000]
+ assert w.evaluate("chrome.storage.local.get(['listActive','listFloor','listChecked'])")=={}
+ assert w.evaluate("chrome.storage.session.get('listFloor').then(x=>x.listFloor.version)")==1
  assert run(v['next'],False)['checked']==result['checked'] and ids()==[100001,1100000000]
  assert run(v['next'])['checked']>result['checked']
  for h,blocked in [('next-qa-only.org:8123',True),('sub.next-qa-only.org',False),('othernext-qa-only.org',False)]:
