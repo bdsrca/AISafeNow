@@ -16,13 +16,6 @@ main {
   width: min(100%, 800px);
   padding: 18px clamp(16px, 3vw, 32px) 40px;
 }
-.popup {
-  width: 360px;
-  max-width: 100%;
-}
-.popup main {
-  padding: 14px;
-}
 header,
 nav,
 .row,
@@ -102,7 +95,6 @@ summary:hover {
 .primary:hover {
   background: #373d45;
 }
-.popup .primary,
 .warning .primary,
 .exit .primary {
   display: block;
@@ -292,7 +284,6 @@ footer {
   font-weight: 850;
 }
 .hero h1:before,
-.popup h1:after,
 .warning h1:after {
   content: "";
   display: block;
@@ -347,83 +338,124 @@ footer {
 .welcome main > p {
   padding: 0 4%;
 }
+/* One system font, two sizes and two weights throughout the toolbar popup. */
 .popup {
-  text-align: center;
+  width: 360px;
+  max-width: 100%;
+  font-size: 1rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.popup main {
+  padding: 8px 16px 14px;
 }
 .popup header {
-  margin-bottom: 4px;
-  padding-bottom: 4px;
-}
-.gear {
-  font-size: 0;
-  min-width: 48px;
-  height: 48px;
+  margin: 0;
   padding: 0;
+  border: 0;
 }
-.gear:before {
-  content: "⚙";
-  font-size: 28px;
-  color: #111;
+.popup header img {
+  width: 30px;
 }
-.badge {
-  height: 82px;
-  display: block;
-  margin: 0 auto;
+.popup header strong,
+.popup h1 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+.popup header a {
+  color: #354053;
+  padding-inline: 10px;
+  font-weight: 400;
+  text-decoration: none;
+  background: #f2f4f7;
+}
+.popup header a:hover,
+.popup .status a:hover {
+  background: #e3e8ee;
 }
 .popup h1 {
-  font-size: 1.5em;
-  line-height: 1.3;
-  margin: 6px auto 10px;
+  line-height: 1.4;
+  margin: 14px 0 16px;
   text-wrap: balance;
 }
-.popup h1:after,
+.popup .status {
+  display: block;
+  border: 0;
+  border-radius: 16px;
+  background: #f5f6f8;
+  padding: 14px 14px 4px;
+  margin: 0 0 16px;
+}
+.popup .status strong {
+  font-weight: 600;
+}
+.popup .status p {
+  color: #714009;
+  margin: 4px 0 10px;
+}
+.popup .metric {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 10px;
+  min-height: 48px;
+  padding: 8px 0;
+}
+.popup .metric > span {
+  min-width: 0;
+  color: inherit;
+}
+.popup .metric .value {
+  color: #495567;
+  margin-left: auto;
+  text-align: right;
+}
+.popup .status a {
+  background: transparent;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #dbe0e7;
+  border-radius: 0;
+  color: #174e74;
+  font-weight: 400;
+  text-decoration: none;
+}
+.popup .status a > span:first-child {
+  text-decoration: underline;
+}
+.popup .status small {
+  width: 100%;
+  text-align: right;
+  font-size: inherit;
+  color: #495567;
+}
+.popup main > a {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin: 0;
+  font-weight: 600;
+  border-radius: 12px;
+  text-wrap: balance;
+}
+.popup .primary {
+  background: #171b22;
+  padding: 12px;
+}
+.popup .primary:hover {
+  background: #323943;
+}
+.popup footer {
+  text-align: center;
+  color: #586374;
+  margin: 12px 0 0;
+}
 .warning h1:after {
   margin: 12px auto 0;
   height: 4px;
   width: 78px;
-}
-.popup .status {
-  gap: 0 6px;
-  justify-content: space-between;
-  border: 0;
-  border-block: 1px solid #bbb;
-  background: white;
-  padding: 5px;
-  margin: 0;
-}
-.popup .status a {
-  display: block;
-  overflow-wrap: anywhere;
-  text-align: left;
-  width: 100%;
-  border-top: 1px solid #bbb;
-  padding-left: 0;
-}
-.popup nav {
-  justify-content: space-evenly;
-  gap: 0;
-}
-.popup nav a {
-  padding-inline: 4px;
-}
-.popup a:not(.primary) {
-  color: #17191c;
-}
-.popup:has(.permission) .badge {
-  display: none;
-}
-.popup .permission {
-  text-align: left;
-  margin: 4px 0 10px;
-}
-.popup .status small {
-  display: block;
-}
-
-.popup footer {
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
-  margin: 8px 0 0;
 }
 .warning {
   text-align: center;
@@ -505,9 +537,6 @@ footer {
   }
 }
 @media (max-width: 520px) {
-  .popup h1 {
-    font-size: 1.3em;
-  }
   .hero .primary {
     padding: 12px;
   }

@@ -116,9 +116,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  expect(p.locator('header button')).to_have_count(0)
  localeTo(p,'zh');shot(p,'zh-welcome');localeTo(p,'en')
  p.close()
- p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status')).to_contain_text('Built-in rules · 34')
+ p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status div.metric span')).to_have_text(['Built-in rules','34'])
  expect(p.locator('.status strong')).to_have_text('Protection')
- expect(p.locator('.status a')).to_have_text('Blocklist · Not available yet')
+ expect(p.locator('.status a span')).to_have_text(['Blocklist','Not available yet'])
  expect(p.locator('details')).to_have_count(0)
  with open('src/data.json') as source: packaged=json.load(source)['release']['packagedAt']
  expect(p.locator('footer')).to_have_text(f'SafeNOW {VERSION} · {packaged}')

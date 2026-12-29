@@ -864,17 +864,15 @@ async function render() {
       para(t.late);
     }
     if (page === "popup") {
-      const gear = link(t.settings, "settings.html", header);
-      gear.className = "gear";
-      const badge = el("img", "", main, "badge");
-      badge.alt = "";
-      badge.src = broken || !active ? "mark.svg" : "shield.svg";
+      link(t.settings, "settings.html", header);
       title(
         broken ? t.fault : s.on ? t.on : !active && !s.count && !s.list.count ? t.empty : t.off,
       );
       const box = el("div", "", main, "status");
       el("strong", t.protectionLabel, box);
-      el("span", t.ruleLabel + " · " + active, box);
+      const rules = el("div", "", box, "metric");
+      el("span", t.ruleLabel, rules);
+      el("span", String(active), rules, "value");
       if (s.degraded) para(t.degraded, box);
       if (!broken && s.live.length < groups.length) para(basic, box);
       if (s.live.length < groups.length)
@@ -896,7 +894,10 @@ async function render() {
             : status === "fallback"
               ? t.fallback + " · " + count
               : t[status];
-      const row = link(t.blocklist + " · " + summary, "settings.html", box);
+      const row = link("", "settings.html", box);
+      row.className = "metric";
+      el("span", t.blocklist, row);
+      el("span", String(summary), row, "value");
       if (!p.useList) el("small", t.listPaused, row);
       else if (status === "active" && count) el("small", t.auto, row);
       if (broken) link(t.repair, "settings.html").className = "primary";
