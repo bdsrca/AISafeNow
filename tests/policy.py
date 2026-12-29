@@ -13,7 +13,7 @@ def require(ok,reason):
 def manifest(m,v):
  require(m['version']==v and m['manifest_version']==3,'version')
  require(sorted(m['permissions'])==['declarativeNetRequest','storage'] and m['optional_permissions']==['webNavigation'],'permission drift')
- require(m['incognito']=='not_allowed' and m['content_security_policy']=={'extension_pages':"default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"},'CSP or private window change')
+ require(m['incognito']=='not_allowed' and m['content_security_policy']=={'extension_pages':"default-src 'self'; script-src 'self'; object-src 'none'; connect-src https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v1.json; base-uri 'none'; form-action 'none'"},'CSP or private window change')
  require(not set(m)-set('manifest_version name version description default_locale minimum_chrome_version incognito permissions optional_permissions background action options_page icons content_security_policy declarative_net_request'.split()),'unexpected manifest property')
  require(m['background']=={'service_worker':'worker-'+v+'.js','type':'module'} and m['action']=={'default_popup':'popup.html'} and m['options_page']=='settings.html','entry point')
 def verify(path,expected=None):
@@ -58,7 +58,11 @@ def verify(path,expected=None):
    require(b==(Path('dist')/f).read_bytes(),'dist drift')
    if f!='release.json':require(sha256(b).hexdigest()==rel['hashes'][f],'resource digest')
    if f.endswith(('.js','.html','.json','.css','.svg')):
-    require(not re.search(rb'PRIVATE KEY|localhost:|127\.0\.0\.1|demobank\.example|storage\.sync|XMLHttpRequest|sendBeacon|\bfetch\(|WebSocket\(|<script[^>]+https?://|QA_FRAGMENT|555-0100',b),'unexpected network or test marker')
+    if f == m['background']['service_worker']:
+     require(len(re.findall(rb'\bfetch\(',b))==1 and b'https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v1.json' in b,'expected one fixed update client')
+    else:
+     require(not re.search(rb'\bfetch\(',b),'unexpected network client')
+    require(not re.search(rb'PRIVATE KEY|localhost:|127\.0\.0\.1|demobank\.example|storage\.sync|XMLHttpRequest|sendBeacon|WebSocket\(|<script[^>]+https?://|QA_FRAGMENT|555-0100',b),'unexpected network or test marker')
   require(m==read('dist/manifest.json') and all(m[k]==val for k,val in src.items()),'manifest drift')
   license_text=Path('LICENSE').read_bytes()
   require(license_text.startswith(b'MIT License') and b'Permission is hereby granted' in license_text and z.read('NOTICE.txt').startswith(license_text),'missing MIT notice')

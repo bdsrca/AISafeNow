@@ -1,6 +1,7 @@
 import { groups, plan, regional, setId, countDay } from "./region.js";
 import trust from "./trust.json" with { type: "json" };
-import { reconcileList } from "./threat.js";
+import { download, due } from "./updates.js";
+import { verifyList, reconcileList } from "./threat.js";
 import data from "./data.json" with { type: "json" };
 import {
   compile,
@@ -75,7 +76,7 @@ async function syncRules(p) {
   });
 }
 const lang = chrome.i18n.getUILanguage();
-const listState = (prefs) =>
+const listState = (prefs, incoming = null) =>
   reconcileList(
     local,
     dnr,
@@ -84,6 +85,7 @@ const listState = (prefs) =>
     prefs.useList,
     Date.now(),
     regional(data, prefs),
+    incoming,
   );
 async function save(p, paused = undefined) {
   validate(p, data);
@@ -124,6 +126,51 @@ function serial(job) {
   const task = queue.then(job);
   queue = task.catch(() => {});
   return task;
+}
+// Consent is local to this profile. A legacy bundled-list preference, a
+// settings import or a remote response cannot authorize network access.
+const configured = trust.sources.length > 0 && Object.keys(trust.keys).length > 0;
+let pendingDownload;
+function cancelDownload() {
+  pendingDownload?.abort();
+  pendingDownload = undefined;
+}
+function refresh() {
+  if (!configured || pendingDownload || broken) return;
+  const controller = new AbortController();
+  pendingDownload = controller;
+  const current = () => pendingDownload === controller;
+  // Reserve the check inside the worker queue, then release it before I/O.
+  // Navigation checks and settings changes must not wait for GitHub.
+  serial(async () => {
+    const { onlineLists, listAttempt } = await local.get(["onlineLists", "listAttempt"]);
+    const now = Date.now();
+    if (!current() || onlineLists !== true || !(await read()).useList ||
+        !due(listAttempt, now)) return false;
+    await local.set({ listAttempt: now });
+    return true;
+  }).then(async (start) => {
+    if (!start || !current()) return;
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const incoming = await download(controller.signal);
+      await serial(async () => {
+        const prefs = await read();
+        const { onlineLists, listFloor } = await local.get(["onlineLists", "listFloor"]);
+        if (!current() || onlineLists !== true || !prefs.useList || broken) return;
+        const candidate = await verifyList(incoming, trust, data, Date.now(), listFloor);
+        const result = await listState(prefs, incoming);
+        if (!("digest" in result) || result.digest !== candidate.digest) throw Error();
+        await local.set({ listError: false });
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+  }).catch(() => serial(async () => {
+    if (current()) await local.set({ listError: true });
+  })).catch(() => {}).finally(() => {
+    if (current()) pendingDownload = undefined;
+  });
 }
 const jobs = new Map();
 function inTab(tab, fn) {
@@ -314,6 +361,7 @@ async function snapshot() {
       ),
     );
   const list = await listState(prefs);
+  const { onlineLists, listError } = await local.get(["onlineLists", "listError"]);
   const planned = plan(data, prefs, paused);
   const declared =
     runtime.getManifest().declarative_net_request?.rule_resources || [];
@@ -355,15 +403,22 @@ async function snapshot() {
     advanced: liveSets.filter((id) => id.startsWith("adv_")).length,
     active,
     days: record?.days || 0,
-    list,
+    list: {
+      ...list,
+      configured,
+      online: configured && onlineLists === true && prefs.useList,
+      error: configured && onlineLists === true && prefs.useList && listError === true,
+    },
     broken: fault,
     degraded: regional(data, prefs).length !== prefs.regions.length,
   };
 }
-runtime.onStartup.addListener(() => {
-  serial(snapshot).catch(() => {});
-});
+function startChecks() {
+  serial(snapshot).then(refresh).catch(() => {});
+}
+runtime.onStartup.addListener(startChecks);
 ready.then(() => serial(snapshot)).catch(() => {});
+runtime.onInstalled.addListener(startChecks);
 async function handle(m, s) {
   if (s.id !== runtime.id || s.frameId > 0 || !s.url) throw Error();
   const url = s.url.split("#")[0],
@@ -372,7 +427,19 @@ async function handle(m, s) {
     m.type === "state" &&
     ["settings", "popup", "welcome"].some((n) => url === page(n))
   ) {
+    refresh();
     return snapshot();
+  }
+  if (settings && m.type === "online" && configured && typeof m.on === "boolean") {
+    const prefs = await read();
+    if (!m.on) {
+      cancelDownload();
+      await local.set({ onlineLists: false });
+    }
+    if (prefs.useList !== m.on) await save({ ...prefs, useList: m.on });
+    if (m.on) await local.set({ onlineLists: true });
+    if (m.on) refresh();
+    return true;
   }
   if (settings && m.type === "group") {
     const old = await pausedIds(),
@@ -409,6 +476,7 @@ async function handle(m, s) {
     )
       throw Error();
     await save(m.p);
+    if (!m.p.useList) cancelDownload();
     return true;
   }
   if (m.type === "clear" && settings) {
@@ -416,7 +484,8 @@ async function handle(m, s) {
     await revoke();
     await syncRules({ personalLists: { block: [] } });
     await reconcileGroups([], defaults(data, lang));
-    await local.remove(["paused", "prefs", "protection"]);
+    cancelDownload();
+    await local.remove(["paused", "prefs", "protection", "onlineLists", "listError"]);
     await listState(defaults(data, lang));
     await local.set({ installed: true });
     decide = compile(data, await read());

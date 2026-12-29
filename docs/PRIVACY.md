@@ -1,10 +1,10 @@
-# SafeNOW privacy policy · version 1.2.0
+# SafeNOW privacy policy · version 1.2.1
 
 This extension runs locally in your regular desktop Chrome profile. There is no user account, synchronization, telemetry, advertising, server, automated report, profiling service, sale or sharing of data. It does not inspect web page text, typed passwords, mail, files, calls or device codes.
 
 **Region and days.** A new installation uses English and covers the United States and Canada. Change either independently. We never infer your location. This profile stores a count and the most recent counted local date. A day counts once when protection is confirmed. Inactive or missed days are not filled in. Clearing personal data clears the count. The next active check can start again at one.
 
-**List updates.** No independent production list is present. If available, the browser keeps verified public data, version and update status separately from personal settings. Automatic application only concerns bundled data. No background requests are made.
+**List updates.** No production signing key or feed is configured. Until a release includes a trusted public key and approved source, the extension makes no list requests. Even then, online updates require a separate opt-in in Settings. Existing bundled-list preferences do not grant it. At Chrome startup, installation/update, or when an extension screen requests status, an enabled profile may request the same fixed public JSON file from GitHub at most once per 24 hours. GitHub can see network metadata including your IP and browser origin. No cookies, visited addresses, region, contacts, preferences or identifiers are added by SafeNOW. Downloads are verified locally. The last attempt, failure flag, signed public data, successful application time and rollback protection are stored locally. Turning updates off stops downloads. Clearing personal data resets online consent while public list data and the cooldown remain. Expiry is checked when the worker wakes or checks status.
 
 **Basic mode.** Chrome applies your personal top-level network block rules using declarativeNetRequest. The extension uses storage for a first-install flag and your preferences, including selected brands, language, exact personal domains, names and up to two phone numbers. Only extension pages and the worker use these settings. Where Chrome supports it, we also restrict local storage to trusted contexts. Older Chrome versions lack this control. SafeNOW has no content scripts or external messaging interface. Personal blocks also persist in Chrome's dynamic rule store. They remain until deleted, reset, cleared or uninstalled. Chrome also applies the regional and global sign-in patterns selected in Settings. These checks run without sending navigation addresses to the extension. Paused groups are saved locally. There is no third-party threat feed.
 
@@ -22,4 +22,4 @@ This extension runs locally in your regular desktop Chrome profile. There is no 
 
 基础拦截不需要查看您的浏览活动。您主动导出的设置文件含个人网站名单，不含联系人、授权和浏览记录。请妥善保管，用完后手动删除。SafeNOW 只在本机工作，不上传网址、家人电话或设置，不同步、不追踪。基础禁访由 Chrome 执行。可选的自动提醒权限可接收完整导航网址，不查询历史记录库，不读取网页正文。提醒临时保存主机、规则和标签标识，十分钟后失效。一次继续最多有效三十秒。休眠时清理可能推迟到下次活动。Chrome 自身可能保存历史。共用电脑的人也可能看到本机资料。点击外部入口后，目标网站可收到正常网络信息。可在设置中撤销权限或清空本机数据。
 
-新装默认英语、美加双选，不定位。只保存累计防护天数和最近计入的本地日期，不记录浏览明细。清空数据会清除统计，下一次检测到有效防护后重新计数。名单仅随包提供，目前无生产名单。
+新装默认英语、美加双选，不定位。只保存累计防护天数和最近计入的本地日期，不记录浏览明细。清空数据会清除统计，下一次检测到有效防护后重新计数。目前未配置生产公钥和名单，不联网下载。未来需您另行同意，每 24 小时最多向 GitHub 请求一次固定的签名名单。GitHub 可看到 IP 地址等网络信息，不发送浏览网址、地区或设置。关闭在线更新后停止下载。

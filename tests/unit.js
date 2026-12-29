@@ -647,6 +647,7 @@ test("D07–09 offline detached signatures, replay, expiry, crash recovery and w
     { ...original, bytes: original.bytes.slice(4) },
     make(3, {}, second),
     make(3, { expires: 5 }),
+    make(3, { expires: 8 * 86400000, entries: [], count: 0, revoke: true }),
     make(3, { channel: "other" }),
     make(3, {
       entries: [{ host: "sample-qa-only.org", expires: 100, region: "ZZ" }],
@@ -808,3 +809,28 @@ for (const [reason, names, actions] of [
     }
   });
 }
+
+import { download, due } from "../src/updates.js";
+test("public update requests are bounded, anonymous and rate limited", async (t) => {
+  a.equal(due(undefined, 0), true);
+  a.equal(due(10, 11), false);
+  a.equal(due(10, 86400010), true);
+  const request = t.mock.method(globalThis, "fetch", async () => new Response("{}"));
+  const signal = new AbortController().signal;
+  a.deepEqual(await download(signal), {});
+  const [url, options] = request.mock.calls[0].arguments;
+  a.equal(url, "https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v1.json");
+  a.deepEqual(options, { method: "GET", mode: "cors", credentials: "omit",
+    referrerPolicy: "no-referrer", redirect: "error", cache: "no-store", signal });
+  for (const response of [
+    new Response("{}", { status: 302 }),
+    new Response("{}", { status: 404 }),
+    new Response("{}", { headers: { "content-length": "999999" } }),
+    new Response(" ".repeat(351001) + "{}"),
+    new Response("{"),
+    new Response(Uint8Array.of(255)),
+  ]) {
+    request.mock.mockImplementation(async () => response);
+    await a.rejects(download(signal));
+  }
+});
