@@ -69,7 +69,7 @@ try:
  if full and mode!='browser':
   with tempfile.TemporaryDirectory() as temp:
    root=Path(temp)
-   for item in ['src','maintenance','build.js','generator.js','approved.sha256','package.json','package-lock.json','pack.py']:
+   for item in ['src','maintenance','LICENSE','build.js','generator.js','approved.sha256','package.json','package-lock.json','pack.py']:
     if Path(item).is_dir():shutil.copytree(item,root/item)
     else:shutil.copy(item,root)
    (root/'node_modules').symlink_to(Path('node_modules').resolve(),target_is_directory=True)
@@ -112,12 +112,12 @@ try:
   stage='C12 release'
   require(tag=='refs/tags/v'+version,'exact version tag required')
   require(Path('LICENSE').is_file() and Path('LICENSE').stat().st_size>500 and 'SPDX-License-Identifier:' in Path('README.md').read_text(),'formal license and SPDX review pending')
-  require('free, open-source' in read('src/en.json')['free'] and '开源' in read('src/zh.json')['free'],'reviewed license wording pending')
+  require('free, open-source' in read('src/en.json')['license'] and '开源' in read('src/zh.json')['license'],'reviewed license wording pending')
   require(result['visual']['status']=='PASS','visual baseline pending')
   require('github.com/bdsrca/AISafeNow/tree/v'+version in Path('src/ui.js').read_text() and not re.search(r'https://(?:example\.|localhost|TODO)',Path('src/ui.js').read_text()),'review release links')
   require(Path('SHA256SUMS').read_text().strip()==sha256+'  '+path.name,'release digest mismatch')
   passed(12)
- else:result['skipped'].append('C12 applies to release tags only. No license selected.')
+ else:result['skipped'].append('C12 applies to release tags only.')
  if mode in ('full','release'):
   candidate=directory.parent/('candidate-'+suffix)
   candidate.mkdir(exist_ok=False)

@@ -56,7 +56,7 @@ The following results describe a local 1.2.0 run. [Hosted checks](https://github
 | C09 | PASS | Runtime request checks and offline help and settings. No commerce, remote code or analytics found |
 | C10 | PARTIAL | Four-language screenshots, target bounds, keyboard focus, tool popup opened via Chrome API. Pixel comparison awaits human baseline approval |
 | C11 | PASS | Raw timings retained in timings.json. Local p95 below 10 ms |
-| C12 | NOT RUN | No release tag. Formal license, public wording, version links and baseline approval pending |
+| C12 | NOT RUN | No release tag. Version links and visual baseline approval pending |
 
 Rejected isolated fixtures for an extra permission, stale ZIP, disabled rule group, wrong version and missing screenshot. [How to reproduce](QA.md)
 

@@ -135,7 +135,7 @@
   "limits": "We can miss scams. No warning doesn’t mean a site is safe. We can’t see who called, undo a payment or check your files. Only regular desktop Chrome windows are covered.",
   "code": "View source code",
   "changes": "What’s new",
-  "license": "Anyone can read the code. An open-source license hasn’t been chosen yet.",
+  "license": "SafeNOW is free, open-source software under the MIT License.",
   "basicNote": "Basic blocking needs no access to your browsing activity.",
   "delivery": "Delivery and phone services",
   "edit": "Edit",

@@ -60,7 +60,10 @@ def verify(path,expected=None):
    if f.endswith(('.js','.html','.json','.css','.svg')):
     require(not re.search(rb'PRIVATE KEY|localhost:|127\.0\.0\.1|demobank\.example|storage\.sync|XMLHttpRequest|sendBeacon|\bfetch\(|WebSocket\(|<script[^>]+https?://|QA_FRAGMENT|555-0100',b),'unexpected network or test marker')
   require(m==read('dist/manifest.json') and all(m[k]==val for k,val in src.items()),'manifest drift')
-  require(not re.search(r'is a free, open-source|是一款免费开源',Path('README.md').read_text()+Path('src/en.json').read_text()+Path('src/zh.json').read_text()) or Path('LICENSE').is_file(),'license mismatch')
+  license_text=Path('LICENSE').read_bytes()
+  require(license_text.startswith(b'MIT License') and b'Permission is hereby granted' in license_text and z.read('NOTICE.txt').startswith(license_text),'missing MIT notice')
+  require(read('package.json')['license']==read('package-lock.json')['packages']['']['license']=='MIT' and 'SPDX-License-Identifier: MIT' in Path('README.md').read_text(),'license metadata mismatch')
+  require(all('MIT' in read('src/'+lang+'.json')['license'] for lang in ('en','zh','fr','es')),'license translation mismatch')
  return digest(path)
 def gallery(out):
  names=[l+'-'+s for l in ('en','zh') for s in 'welcome popup help warning remote device settings exit links popup-320 popup-390'.split()]

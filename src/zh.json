@@ -135,7 +135,7 @@
   "limits": "没有提醒不代表网站安全。SafeNOW 无法识别来电者、撤销付款或检查文件。仅适用于桌面 Chrome 的普通窗口。",
   "code": "查看源代码",
   "changes": "更新记录",
-  "license": "代码公开可查。开源许可证尚未确定。",
+  "license": "SafeNOW 免费开源，采用 MIT 许可证。",
   "basicNote": "基础拦截无需授权查看浏览活动。",
   "delivery": "快递与通信",
   "edit": "修改",
