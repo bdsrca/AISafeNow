@@ -122,9 +122,13 @@ async function save(p, paused = undefined) {
   }
 }
 let queue = Promise.resolve();
+/** @template T
+ * @param {() => T | Promise<T>} job
+ * @returns {Promise<T>}
+ */
 function serial(job) {
   const task = queue.then(job);
-  queue = task.catch(() => {});
+  queue = task.then(() => {}, () => {});
   return task;
 }
 // Consent is local to this profile. A legacy bundled-list preference, a
