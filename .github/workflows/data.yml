@@ -51,5 +51,6 @@ jobs:
           git add -- feeds/v1.json
           test "$(git diff --name-only --cached)" = feeds/v1.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh signed SafeNOW delivery list'
+          test "$(git diff --name-only HEAD^ HEAD)" = feeds/v1.json
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
           echo "Published verified list" >> "$GITHUB_STEP_SUMMARY"

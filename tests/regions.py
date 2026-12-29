@@ -46,7 +46,11 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert len(sets())==7
  p.locator('.remoteSwitch').click();p.keyboard.press('Escape')
  expect(p.locator('.remoteSwitch')).to_have_attribute('aria-checked','false')
- p.locator('.auto').click();confirm()
+ # A configured profile starts online updates off. Never opt into live traffic in this test.
+ if p.locator('.auto').get_attribute('aria-checked')=='true':
+  p.locator('.auto').click();confirm()
+ else:
+  p.locator('.auto').click();p.keyboard.press('Escape')
  expect(p.locator('.auto')).to_have_attribute('aria-checked','false')
  expect(p.locator('body')).to_contain_text('No updates yet')
  go('advanced')
