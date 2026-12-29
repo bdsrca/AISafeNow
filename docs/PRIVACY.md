@@ -1,4 +1,4 @@
-# SafeNOW privacy policy · version 1.4.1
+# SafeNOW privacy policy · version 1.4.2
 
 This extension runs locally in your regular desktop Chrome profile. There is no user account, synchronization, telemetry, advertising, server, automated report, profiling service, sale or sharing of data. It does not inspect web page text, typed passwords, mail, files, calls or device codes.
 
@@ -24,7 +24,7 @@ This extension runs locally in your regular desktop Chrome profile. There is no 
 
 新装默认英语、美加双选，不定位。只保存累计防护天数和最近计入的本地日期，不记录浏览明细。清空数据会清除统计，下一次检测到有效防护后重新计数。仅在版本包含名单公钥且您另行同意后，每 24 小时最多向 GitHub 请求一次固定的签名名单。GitHub 可看到 IP 地址等网络信息，不发送浏览网址、地区或设置。关闭在线更新后停止下载。
 
-In 1.4.1 the optional daily download uses feeds/v3.json. Only GitHub Actions contacts the two additional [source projects](BANKS.md). Neither receives your browsing data from SafeNOW.
+In 1.4.2 the optional daily download uses feeds/v3.json. Only GitHub Actions contacts the two additional [source projects](BANKS.md). Neither receives your browsing data from SafeNOW.
 
 ## 1.4 local counts
 

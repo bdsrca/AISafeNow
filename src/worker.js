@@ -1,3 +1,4 @@
+import { eligible } from "./indicator.js";
 import { reminders, checkBlocking } from "./check.js";
 import { level, warnings, waitUntil } from "./levels.js";
 import { groups, plan, regional, setId, countDay } from "./region.js";
@@ -93,6 +94,7 @@ const listState = async (prefs, incoming = null) =>
   );
 async function save(p, paused = undefined) {
   validate(p, data);
+  await Promise.all([...badges.keys()].map(clearBadge));
   const old = await read(),
     before = await pausedIds();
   const persist = (prefs, groups) =>
@@ -199,7 +201,32 @@ async function context(tab) {
   if (c && Date.now() < c.until) return c;
   if (c) await drop(tab);
 }
+const badges = new Map();
+async function clearBadge(tabId) {
+  if (!badges.delete(tabId)) return;
+  await Promise.allSettled([
+    chrome.action.setBadgeText({tabId,text:""}),
+    chrome.action.setTitle({tabId,title:"SafeNOW"}),
+  ]);
+}
+async function showBadge(tabId, generation, url, decision) {
+  const [prefs,paused] = await Promise.all([read(),pausedIds()]);
+  if (broken || !eligible(url,decision,data,prefs,paused) ||
+      !(await enabled()) || generations.get(tabId)!==generation) return;
+  const title = {en:"SafeNOW protection is on",zh:"SafeNOW 防护已开启",
+    fr:"Protection SafeNOW activée",es:"Protección de SafeNOW activa"}[prefs.locale];
+  badges.set(tabId,generation);
+  setTimeout(() => {
+    if (badges.get(tabId)===generation) void clearBadge(tabId);
+  },5000);
+  await Promise.all([
+    chrome.action.setBadgeBackgroundColor({tabId,color:"#116345"}),
+    chrome.action.setTitle({tabId,title}),
+    chrome.action.setBadgeText({tabId,text:"ON"}),
+  ]);
+}
 async function revoke() {
+  await Promise.all([...badges.keys()].map(clearBadge));
   generations.clear();
   await session.clear();
   await chrome.action.setBadgeText({ text: "" });
@@ -207,7 +234,10 @@ async function revoke() {
 // Invalidate pending work synchronously, before the replacement page commits.
 const generations = new Map();
 function begin(d) {
-  if (d.frameId === 0 && d.tabId >= 0) generations.set(d.tabId, Symbol());
+  if (d.frameId === 0 && d.tabId >= 0) {
+    generations.set(d.tabId, Symbol());
+    void clearBadge(d.tabId);
+  }
 }
 function listen() {
   const nav = chrome.webNavigation;
@@ -243,7 +273,14 @@ function navigate(d) {
     )
       return;
     if (c && !(c.seen && c.doc === d.documentId)) await drop(tab);
-    if (!["WARN", "PAUSE"].includes(r.action)) return;
+    await clearBadge(tab);
+    if (!["WARN", "PAUSE"].includes(r.action)) {
+      if (r.action !== "SILENT" || !d.url.startsWith("https:")) return;
+      const hostname = new URL(d.url).hostname;
+      if (data.brands.some(b=>b.hostRules.some(rule=>rule.host===hostname)))
+        await showBadge(tab,generation,d.url,r);
+      return;
+    }
     if (
       c?.pass === r.id &&
       r.action === "PAUSE" &&
@@ -297,6 +334,7 @@ permissions.onRemoved.addListener(() => {
   });
 });
 tabs.onRemoved.addListener((tab) => {
+  badges.delete(tab);
   generations.set(tab, Symbol());
   inTab(tab, () => {
     generations.delete(tab);

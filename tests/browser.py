@@ -123,11 +123,12 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  with open('src/data.json') as source: packaged=json.load(source)['release']['packagedAt']
  expect(p.locator('footer')).to_have_text(f'SafeNOW {VERSION} · {packaged}')
  assert p.locator('footer').evaluate('e=>{const r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length===1}')
+ expect(p.locator('.quickCheck')).to_have_attribute('href','settings.html#demoRun')
  shot(p,'en-basic')
  p.goto(base+'settings.html');p.on('dialog',lambda d:d.accept())
  assert p.evaluate("chrome.runtime.sendMessage({type:'continue',url:'https://example.org/'})") is None
  p.locator('.access').click();p.locator('[data-level=Recommended]').click();prompt(p,False);assert not allow()
- menu(p,'about');p.locator('.selfTest').click()
+ menu(p,'demoRun')
  expect(p.locator('.checkRow[data-status=demoOff]')).to_have_count(8)
  expect(p.locator('.checkRow[data-status=demoPass]')).to_have_count(1)
  add(p,4,['demo.example'])
@@ -175,7 +176,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  p.bring_to_front();home(p);p.locator('.access').click();p.locator('[data-level=Recommended]').click();prompt(p,True);assert allow()
  print('granted',w.evaluate('chrome.permissions.getAll()'))
  expect(p.locator('.access')).to_have_attribute('data-current','levelRecommended')
- menu(p,'about')
+ menu(p,'demoRun')
  before=w.evaluate("chrome.storage.local.get(['warningTotal','prefs','listAttempt'])")
  for _ in range(2):
   p.locator('.selfTest').click()
@@ -183,6 +184,15 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert w.evaluate("chrome.storage.local.get(['warningTotal','prefs','listAttempt'])")==before
  assert p.locator('.selfResults').evaluate("el=>getComputedStyle(el).position==='static' && el.getBoundingClientRect().top>=document.querySelector('.selfTest').getBoundingClientRect().bottom")
  shot(p,'self-test')
+ q.goto('https://www.td.com/')
+ def badge():
+  return w.evaluate("async()=>{const tabs=await chrome.tabs.query({});return Promise.all(tabs.map(t=>chrome.action.getBadgeText({tabId:t.id})))}")
+ for _ in range(30):
+  if 'ON' in badge():break
+  p.wait_for_timeout(100)
+ assert 'ON' in badge()
+ q.goto('https://example.org/');p.wait_for_timeout(300)
+ assert 'ON' not in badge()
  home(p)
  p.locator('.access').click();shot(p,'level-picker')
  p.locator('[data-level=Advanced]').click()

@@ -437,6 +437,7 @@ const parents = {
   trust: "advanced",
   family: "advanced",
   about: "home",
+  demoRun: "home",
   clear: "about",
 };
 const offsets = {};
@@ -466,6 +467,7 @@ function settings(s) {
     b.setAttribute("aria-label", t[id] + (value ? " · " + value : ""));
     const icon = el("span", "", b, "symbol");
     const paths = {
+      demoRun: "M12 3L3 7v5q0 6 9 10 9-4 9-10V7Z M8 12l3 3 5-6",
       groups: "M12 3L3 7v5q0 6 9 10 9-4 9-10V7Z M8 12l3 3 5-6",
       advanced: "M3 6h18M3 12h18M3 18h18M7 4v4m9 2v4m-7 2v4",
       block: "M5 5l14 14M12 2a10 10 0 1 0 .01 0",
@@ -569,7 +571,9 @@ function settings(s) {
       stamp,
       "val",
     );
-    route(panel(detail), "advanced");
+    const tools = panel(detail);
+    route(tools, "demoRun");
+    route(tools, "advanced");
     route(el("footer", "", detail), "about");
   }
   if (key === "groups") {
@@ -657,9 +661,8 @@ function settings(s) {
       "danger",
     );
   }
-  if (key === "about") {
+  if (key === "demoRun") {
     const about = panel(detail);
-    language(about);
     const test = button(t.demoRun, async () => {
       test.disabled = true;
       result.textContent = t.checking;
@@ -684,6 +687,11 @@ function settings(s) {
     const result = el("div", "", about, "selfResults");
     result.setAttribute("role", "status");
     result.setAttribute("aria-live", "polite");
+    test.click();
+  }
+  if (key === "about") {
+    const about = panel(detail);
+    language(about);
     para("SafeNOW " + version + " · " + t.free, about);
     for (const text of [
       t.license,
@@ -1008,6 +1016,7 @@ async function render() {
         el("small", t.listPaused, row);
       else if (s.list.online && status === "active" && count)
         el("small", t.auto, row);
+      link(t.demoRun, "settings.html#demoRun").className = "quickCheck";
       if (broken) link(t.repair, "settings.html").className = "primary";
       else if (s.on) link(t.help, "help.html").className = "primary";
       else link(t.enable, "settings.html").className = "primary";
