@@ -1,3 +1,7 @@
+# 1.2.2
+
+Optional signed updates now cover selected Canadian and US bank and payment impersonation alongside delivery scams. No new Chrome permissions. See [review policy](docs/BANKS.md).
+
 # SafeNOW 1.2.0 · Internal test build
 
 ## 1.2.1 (in development)

@@ -1,3 +1,5 @@
+For version 1.2.2 see [combined updates](BANKS.md). The v1 delivery job below still serves 1.2.1 and supplies verified delivery entries to v2.
+
 # SafeNOW list maintenance
 
 ## One-time setup for the delivery list

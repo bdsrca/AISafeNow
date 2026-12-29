@@ -85,5 +85,19 @@
       "README.md": "50cbeae504e8d28413f95a3790d45b8b893eda8309dcae8ce445e616f792cfc7",
       "POLICY.md": "8e8a80ab86e2f87ac6035b16acf5886397d93dce8d88da6a33496e9a5e238f64"
     }
+  },
+  {
+    "id": "safenow-finance",
+    "termsUrl": "https://github.com/bdsrca/AISafeNow/blob/main/docs/BANKS.md",
+    "attribution": "PhishDestroy Primary Content and Phishing.Database ACTIVE (MIT). See NOTICE.txt.",
+    "basis": "Project MIT notices and feed distribution instructions. Use exact filtered indicators with attribution only. No third-party report content.",
+    "checkedAt": "2026-12-29",
+    "commercial": true,
+    "redistribute": true,
+    "automatic": true,
+    "intervalHours": 24,
+    "withdrawal": "Remove from the next signed batch if no longer eligible. Pause on source drift.",
+    "approved": true,
+    "license": "MIT"
   }
 ]

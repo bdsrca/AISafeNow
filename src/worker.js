@@ -76,7 +76,7 @@ async function syncRules(p) {
   });
 }
 const lang = chrome.i18n.getUILanguage();
-const listState = (prefs, incoming = null) =>
+const listState = async (prefs, incoming = null) =>
   reconcileList(
     local,
     dnr,
@@ -86,6 +86,7 @@ const listState = (prefs, incoming = null) =>
     Date.now(),
     regional(data, prefs),
     incoming,
+    (await pausedIds()).includes("bank"),
   );
 async function save(p, paused = undefined) {
   validate(p, data);
@@ -104,7 +105,7 @@ async function save(p, paused = undefined) {
     await reconcileGroups(paused ?? before, p);
     await syncRules(p);
     if (
-      (old.useList !== p.useList || old.regions.join() !== p.regions.join()) &&
+      (old.useList !== p.useList || old.regions.join() !== p.regions.join() || paused !== undefined) &&
       (await listState(p)).status === "failedList"
     )
       throw Error();

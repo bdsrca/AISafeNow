@@ -1,3 +1,5 @@
+import { bankRegion } from "./bank-policy.js";
+import notices from "../maintenance/bank-notices.json" with { type: "json" };
 // Shared by the publisher and the extension. The automation key is not
 // authorized to add arbitrary domains, change regions or pin a huge version.
 export const autoKey = "delivery-auto-1";
@@ -10,7 +12,24 @@ export function deliveryRegion(host) {
   const brand = matched[2] || matched[3];
   return brand === "usps" ? "US" : brand === "canadapost" ? "CA" : "global";
 }
+export const financeChannel = "safenow-finance-v1";
+export const bankLimit = 80;
 export function withinScope(m) {
+  if (m.channel === financeChannel) {
+    if (m.schema !== 2 || m.keyId !== autoKey || m.source !== "safenow-finance" ||
+        m.version !== m.issued || m.expires - m.issued > 3 * day ||
+        !/^f-[a-f0-9]{40}$/.test(m.sourceVersion) ||
+        JSON.stringify(m.notices) !== JSON.stringify(notices) ||
+        m.entries.length > scopeLimit + bankLimit) return false;
+    let banks = 0, delivery = 0;
+    for (const e of m.entries) {
+      if (deliveryRegion(e.host) && deliveryRegion(e.host) === e.region) delivery++;
+      else if (bankRegion(e.host) && bankRegion(e.host) === e.region) banks++;
+      else return false;
+    }
+    return banks <= bankLimit && delivery <= scopeLimit;
+  }
+  if (m.schema !== 1 || m.channel !== "safenow-na-v2") return false;
   return m.source === "dragline" && /^d-[0-9a-f]{40}$/.test(m.sourceVersion) &&
     m.version === m.issued && m.expires - m.issued <= 3 * day &&
     m.entries.length <= scopeLimit &&

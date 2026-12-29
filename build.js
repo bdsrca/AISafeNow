@@ -122,6 +122,7 @@ put(
       .map((n) => n + "\n" + read("node_modules/" + n + "/LICENSE"))
       .join("\n") +
     "\nPublic Suffix List · Mozilla Public License 2.0 · https://publicsuffix.org/list/\n" +
+    Object.values(json("maintenance/bank-notices.json")).join("\n") + "\n" +
     data.sources.map((s) => s.attribution + " · " + s.referenceUrl).join("\n"),
 );
 put("release.json", {
