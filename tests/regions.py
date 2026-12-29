@@ -86,7 +86,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   w.evaluate("chrome.storage.local.get('protection').then(({protection})=>chrome.storage.local.set({protection:{...protection,days:1234}}))")
   for code in ['en','zh','fr','es']:
    home();go('about')
-   p.locator('.language').select_option(code)
+   if p.locator('.language').input_value()!=code:
+    p.locator('.language').select_option(code)
+    expect(p.locator('main>p[role=status]')).to_be_visible()
    expect(p.locator('html')).to_have_attribute('lang','zh-CN' if code=='zh' else code)
    home()
    expect(p.locator('.days em')).to_have_text('1234')
@@ -97,19 +99,14 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.go_back();expect(p.locator('[data-route=advanced]')).to_be_focused()
    p.set_viewport_size({'width':390,'height':760})
    picture(p,code+'-narrow')
-   p.locator('header button').click()
-   expect(p.locator('body')).to_have_class('large settings')
-   p.locator("main>p[role=status]").wait_for(state="detached")
-   picture(p,code+'-large-menu')
-   p.locator('header button').click()
-   expect(p.locator('body')).to_have_class('settings')
+   expect(p.locator('header button')).to_have_count(0)
    p.set_viewport_size({'width':1280,'height':720})
    if code in ('fr','es'):
     for screen in ['welcome','popup','links','exit','help']:
      p.set_viewport_size({'width':360,'height':600} if screen=='popup' else {'width':1280,'height':720})
      p.goto(base+screen+'.html')
      picture(p,code+'-'+screen)
-  print('D04 D16 four languages, history focus, large text and 1234-day fixture passed')
+  print('D04 D16 four languages, history focus, narrow layout and 1234-day fixture passed')
  c.close();server.shutdown();server.server_close()
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  folder=tmp+'/ext';unpack(folder);launch()

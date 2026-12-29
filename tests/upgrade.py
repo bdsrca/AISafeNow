@@ -42,7 +42,8 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  migrated=w.evaluate("chrome.storage.local.get('prefs')")['prefs']
  print("check",w.evaluate("chrome.runtime.getManifest().version"),migrated.get("schemaVersion"),migrated.get("disabledBrandIds"),w.evaluate("chrome.declarativeNetRequest.getEnabledRulesets()"))
  assert migrated['schemaVersion']==3 and migrated['disabledBrandIds']==['td']
- for k in ['largeText','contacts','personalLists']:assert migrated[k]==prefs[k]
+ assert 'largeText' not in migrated
+ for k in ['contacts','personalLists']:assert migrated[k]==prefs[k]
  assert len(w.evaluate("chrome.declarativeNetRequest.getDynamicRules()"))==1
  assert len(w.evaluate("chrome.declarativeNetRequest.getEnabledRulesets()"))==7
  for row in json.load(open('src/data.json'))['structuralRules']:
@@ -64,8 +65,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  updated=w.evaluate("chrome.storage.local.get('prefs')")['prefs']
  assert updated['contacts']==prefs['contacts'] and updated['personalLists']['trust']==[]
  print('private export, Escape and opt-in import passed')
- p.get_by_text("Standard text",exact=True).click()
- p.get_by_text('Larger text',exact=True).wait_for()
+ assert 'largeText' not in export and 'largeText' not in updated
  for locale in ['en','zh']:
   if locale=='zh':
    p.goto(prefix+'settings.html');p.locator('[data-route=about]').click();p.locator('select.language').select_option('zh')

@@ -94,7 +94,7 @@ export function validate(p, data) {
   if (
     !keys(
       p,
-      "advanced,allOff,catalogVersion,contacts,disabledBrandIds,disabledCategories,disabledScenes,largeText,locale,personalLists,regions,schemaVersion,useList",
+      "advanced,allOff,catalogVersion,contacts,disabledBrandIds,disabledCategories,disabledScenes,locale,personalLists,regions,schemaVersion,useList",
     ) ||
     p.schemaVersion !== 3 ||
     typeof p.useList !== "boolean" ||
@@ -111,7 +111,6 @@ export function validate(p, data) {
     !p.regions.length ||
     !p.regions.every((id) => factory.regions.includes(id)) ||
     !["en", "zh", "fr", "es"].includes(p.locale) ||
-    typeof p.largeText !== "boolean" ||
     !list(p.disabledBrandIds, data.brands.length) ||
     !p.disabledBrandIds.every((id) => data.brands.some((b) => b.id === id)) ||
     !keys(l, "block,trust,watch") ||
@@ -141,6 +140,8 @@ export function migrate(p, data, lang) {
   const fresh = defaults(data, lang);
   if (p === undefined) return fresh;
   p = structuredClone(p);
+  // Older exports and profiles can still include the retired display option.
+  delete p.largeText;
   const ids = data.brands.map((b) => b.id);
   let old, allOff, rest;
   if ([0, 1].includes(p.schemaVersion)) {

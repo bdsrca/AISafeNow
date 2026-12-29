@@ -89,14 +89,6 @@ async function change(fn, remember = false) {
   notice = page === "settings" ? "saved" : "";
   await render();
 }
-function controls(header) {
-  button(
-    p.largeText ? t.small : t.large,
-    () => change((n) => (n.largeText = !p.largeText)),
-    header,
-  );
-  if (page !== "settings") language(header);
-}
 
 let finished = false;
 function ask(message, extra = null) {
@@ -186,10 +178,7 @@ function transfer(parent) {
       const lists = next.personalLists;
       const selected = new Set();
       const ok = await ask(t.importInfo, (d) => {
-        para(
-          languages[next.locale] + " · " + (next.largeText ? t.large : t.small),
-          d,
-        );
+        para(languages[next.locale], d);
         para(t.offNames + " · " + next.disabledBrandIds.join(", "), d);
         for (const key of ["watch", "block", "trust"]) {
           el("strong", t[key] + " · " + lists[key].length, d);
@@ -721,13 +710,7 @@ async function warning(attempt) {
   if (p.contacts.length) family(section("shortContact"));
   else link(t.addFamily, "settings.html#family").className = "contact";
 
-  if (pause) {
-    const proceed = () => send("continue");
-    button(t.continue, () => {
-      if (!p.largeText) return proceed();
-      return ask(t.sure).then((ok) => (ok ? proceed() : undefined));
-    });
-  }
+  if (pause) button(t.continue, () => send("continue"));
   if (pause) para(t.restart);
   nav("help");
   const d = section("diagnostic");
@@ -766,14 +749,14 @@ async function render() {
   }
   t = { en, zh, fr, es }[p.locale] || en;
   document.documentElement.lang = p.locale === "zh" ? "zh-CN" : p.locale;
-  document.body.className = (p.largeText ? "large " : "") + page;
+  document.body.className = page;
   main.replaceChildren();
   const header = el("header");
   const logo = el("img", "", header);
   logo.src = "mark.svg";
   logo.alt = "";
   el("strong", "SafeNOW", header);
-  if (["welcome", "settings", "warning"].includes(page)) controls(header);
+  if (["welcome", "warning"].includes(page)) language(header);
   if (page === "warning") return warning(attempt);
   if (page !== "popup")
     title(
@@ -965,18 +948,15 @@ let saving = false;
 if (page === "settings")
   window.addEventListener("hashchange", () => render().catch(fail));
 chrome.storage.onChanged.addListener((changes, area) => {
-  const next =
-    /** @type {{locale?: string, largeText?: boolean} | undefined} */ (
-      changes.prefs?.newValue
-    );
+  const next = /** @type {{locale?: string} | undefined} */ (
+    changes.prefs?.newValue
+  );
   if (
     area === "local" &&
     !saving &&
     (changes.prefs || changes.paused) &&
     (["settings", "popup", "welcome"].includes(page) ||
-      (changes.prefs &&
-        ((next?.locale ?? "en") !== p?.locale ||
-          !!next?.largeText !== !!p?.largeText)))
+      (changes.prefs && (next?.locale ?? "en") !== p?.locale))
   ) {
     editing = -1;
     undo = null;

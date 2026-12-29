@@ -396,7 +396,6 @@ async function handle(m, s) {
       JSON.stringify({
         ...m.p,
         locale: old.locale,
-        largeText: old.largeText,
       }) !== JSON.stringify(old)
     )
       throw Error();

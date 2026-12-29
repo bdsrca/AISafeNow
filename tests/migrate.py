@@ -59,13 +59,14 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   assert live()==([] if fullPause else ['CA_bank','CA_delivery','US_bank','US_delivery','global_account'])
   saved=prefs()['prefs']
   assert saved['schemaVersion']==3
-  assert all(saved[k]==seed[k] for k in ['largeText','locale','personalLists','contacts','disabledBrandIds'])
+  assert 'largeText' not in saved
+  assert all(saved[k]==seed[k] for k in ['locale','personalLists','contacts','disabledBrandIds'])
   assert not w.evaluate("chrome.permissions.contains({permissions:['webNavigation']})")
   go('groups')
   if fullPause:
    expect(page.locator('.group[aria-checked=false]')).to_have_count(4)
    c.close();continue
-  picture(page,'zh-large-groups')
+  picture(page,'zh-groups')
   page.goto(base+'settings.html#about')
   config={k:v for k,v in seed.items() if k!='contacts'}
   config['disabledBrandIds']=['rbc']
@@ -73,6 +74,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   expect(page.locator('dialog input')).not_to_be_checked()
   confirm()
   expect(page.locator("main>p[role=status]")).to_be_visible();assert prefs()["prefs"]["disabledBrandIds"]==["rbc"]
+  assert 'largeText' not in prefs()['prefs']
   assert not prefs()['prefs']['personalLists']['trust']
   assert prefs()['paused']==['gov'] and live()==['CA_bank','CA_delivery','US_bank','US_delivery','global_account']
   c.close()

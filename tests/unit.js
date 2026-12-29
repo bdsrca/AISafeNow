@@ -239,7 +239,7 @@ test("migration and failed writes", async () => {
       migrated.disabledBrandIds.includes("rbc"),
       !enabledBrands.includes("rbc"),
     );
-    a.equal(migrated.largeText, true);
+    a.equal(Object.hasOwn(migrated, "largeText"), false);
     a.equal(migrated.locale, "zh");
     a.deepEqual(migrated.contacts, before.contacts);
     a.deepEqual(migrated.personalLists, before.personalLists);

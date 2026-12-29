@@ -11,9 +11,6 @@ body {
     sans-serif;
   overflow-wrap: anywhere;
 }
-.large {
-  font-size: 22px;
-}
 main {
   margin: auto;
   width: min(100%, 800px);
@@ -230,9 +227,6 @@ h1:focus {
   }
 }
 @media (max-width: 480px) {
-  header button {
-    padding: 8px 6px;
-  }
   nav {
     gap: 3px;
   }
@@ -247,32 +241,12 @@ header strong {
   font-size: 1.5em;
   letter-spacing: -0.045em;
 }
-header button,
 .later,
 .warning button:not(.primary),
 .contact {
   background: white;
   text-decoration: underline;
   text-underline-offset: 5px;
-}
-header button:first-of-type::after {
-  content: "";
-  display: inline-block;
-  width: 36px;
-  height: 20px;
-  vertical-align: middle;
-  margin-left: 9px;
-  border-radius: 12px;
-  background:
-    radial-gradient(circle at 10px 10px, white 7px, transparent 8px), #737373;
-}
-.large header button:first-of-type::after {
-  background:
-    radial-gradient(circle at 26px 10px, white 7px, transparent 8px), #126859;
-}
-header button + button::before {
-  content: "◎ ";
-  font-weight: 800;
 }
 .primary {
   background: #0c0c0d;
@@ -434,8 +408,7 @@ footer {
 .popup a:not(.primary) {
   color: #17191c;
 }
-.popup:has(.permission) .badge,
-.popup.large .badge {
+.popup:has(.permission) .badge {
   display: none;
 }
 .popup .permission {
@@ -555,7 +528,6 @@ footer {
   margin: 0;
   gap: 10px;
 }
-.settings header button,
 .settings .back {
   color: var(--blue);
   background: transparent;
@@ -862,9 +834,6 @@ header .pick {
 }
 header select {
   font-size: 18px;
-}
-.large header select {
-  font-size: 22px;
 }
 .settings .detail footer button {
   background: none;
