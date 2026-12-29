@@ -16,7 +16,7 @@ Reminders also cover some tax and money transfer scams.
 
 Keep Safe Browsing on. It warns you about dangerous sites and downloads. But what if a scammer sends you to a real tech support site? SafeNOW’s optional reminders can prompt you to hang up and call a trusted number before giving anyone remote access.
 
-These reminders also check addresses against a list of official sites to spot new lookalikes. We’re testing a [digitally signed blocklist](docs/LISTS.md). It isn’t active yet.
+These reminders also check addresses against a list of official sites to spot new lookalikes.
 
 ## What can SafeNOW see?
 
@@ -26,7 +26,7 @@ SafeNOW only works in regular Chrome windows on your computer. It can’t read y
 
 ## Blocklist updates
 
-The built-in rules work offline. This test build has no live blocklist or production public key. It makes no update requests. Once a trusted source is configured, you can opt in to signed [blocklist updates](docs/LISTS.md). GitHub will see your IP address when the extension checks for updates.
+The built-in rules work offline. If your build includes a trusted public key, you can opt in to [signed updates](docs/LISTS.md) for a small list of suspected delivery scams. GitHub sees your IP address when SafeNOW checks for updates. We never send the addresses you visit.
 
 ## Try SafeNOW
 

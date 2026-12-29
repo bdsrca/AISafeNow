@@ -68,7 +68,7 @@
     "id": "dragline",
     "termsUrl": "https://github.com/spider-rs/dragline/blob/3a1dde7fc4b320b661e23c309030b5f2c181a3b8/LICENSE",
     "attribution": "Dragline / spider-rs contributors (CC0-1.0)",
-    "basis": "README explicitly releases data under CC0, invites subscriptions and links per-row citations. Policy requires dated sources and excludes restricted feeds. Review candidates only. No automatic publication.",
+    "basis": "README explicitly releases data under CC0, invites subscriptions and links per-row citations. Policy requires dated sources and excludes restricted feeds. Only the restricted delivery policy may publish automatically. All other categories require offline approval.",
     "checkedAt": "2026-12-29",
     "commercial": true,
     "redistribute": true,
