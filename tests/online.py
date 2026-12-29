@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     wait_for("chrome.storage.local.get('listFloor').then(x=>x.listFloor?.version===1)")
     for _ in range(3): page.evaluate("chrome.runtime.sendMessage({type:'state'})")
     assert len(requests)==1
-    assert requests[0][0]=="/bdsrca/AISafeNow/main/feeds/v2.json"
+    assert requests[0][0]=="/bdsrca/AISafeNow/main/feeds/v3.json"
     assert not any(requests[0][1].get(k) for k in ["Cookie","Authorization","Referer"])
     reply = dict(vectors["next"],signature="")
     check()

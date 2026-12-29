@@ -1,3 +1,5 @@
+import { extendedTarget } from "../src/screen.js";
+import { expandedChannel, extraLimit, sizeLimit } from "../src/auto-policy.js";
 // Only fetch fixed GitHub projects. Never resolve or visit an indicator.
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -77,7 +79,14 @@ async function collect({repo,branch,license,files,min,max}, now) {
   const text = parts.join("\n");
   const hosts = screen(text,min,max);
   console.log(repo, sha, "eligible", hosts.length);
-  return {sha, digest:hash(text), hosts};
+  const extra = [];
+  for (const host of text.split(/\r?\n/)) {
+    if (host.length > 74 || !extendedTarget(host)) continue;
+    try { safeTarget(host,data); } catch { continue; }
+    extra.push(host);
+    if (extra.length > extraLimit) break;
+  }
+  return {sha, digest:hash(text), hosts, extra};
 }
 export function combine(results, delivery, previous, now) {
   assert(results.length === 2 && now > previous.version);
@@ -106,6 +115,24 @@ export function combine(results, delivery, previous, now) {
   assert(withinScope(m) && Buffer.byteLength(JSON.stringify(m)) <= 16000);
   return m;
 }
+export function expand(plan, results, previous) {
+  assert(plan.version > previous.version && withinScope(plan));
+  const fresh = new Set(results.flatMap(r => r.extra));
+  const prior = new Set(previous.entries.map(e => e.host));
+  assert(results.every(r => r.extra.length <= extraLimit) && fresh.size <= extraLimit);
+  assert(!previous.version || [...fresh].filter(h => !prior.has(h)).length <= 50);
+  const entries = [...plan.entries];
+  for (const host of fresh) {
+    const hit = extendedTarget(host);
+    assert(hit);
+    safeTarget(host,data);
+    entries.push({host,region:hit.region,expires:plan.expires});
+  }
+  entries.sort((a,b)=>a.host < b.host ? -1 : 1);
+  const m = {...plan,schema:3,channel:expandedChannel,entries,count:entries.length,revoke:!entries.length};
+  assert(withinScope(m) && Buffer.byteLength(JSON.stringify(m)) <= sizeLimit(m));
+  return m;
+}
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [, , command, path] = process.argv;
   const previous = await previousList(true);
@@ -117,6 +144,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const results = await Promise.all(providers.map(p => collect(p,now)));
     const plan = combine(results,await previousList(),previous,now);
     console.log("Combined exact hosts", plan.count, "expires", new Date(plan.expires).toISOString());
+    const expanded = expand(plan,results,await previousList(3));
+    console.log("Expanded exact hosts",expanded.count);
+    writeFileSync(path+".v3",JSON.stringify(expanded),{flag:"wx"});
     writeFileSync(path,JSON.stringify(plan),{flag:"wx"});
   } else {
     assert(command === "verify");
@@ -124,6 +154,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const verified = await verifyList(bundle,trust,data);
     assert(verified.version > previous.version &&
       JSON.parse(Buffer.from(bundle.bytes,"base64")).channel === financeChannel);
+    const next = JSON.parse(readFileSync(path+".v3","utf8"));
+    const check = await verifyList(next,trust,data);
+    assert(check.version > (await previousList(3)).version && check.version === verified.version &&
+      JSON.parse(Buffer.from(next.bytes,"base64")).channel === expandedChannel);
+    writeFileSync("feeds/v3.json",JSON.stringify(next)+"\n");
     writeFileSync("feeds/v2.json",JSON.stringify(bundle)+"\n");
   }
 }

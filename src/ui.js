@@ -669,7 +669,7 @@ async function warning(attempt) {
   if (attempt !== renderId) return;
   const pause = r?.action === "PAUSE";
   el("div", "⚠", main, "warningSign").setAttribute("aria-label", t.warning);
-  const scene = ["PARCEL", "TAX", "TRANSFER"].includes(r?.reason);
+  const scene = ["PARCEL", "TAX", "TRANSFER", "UNSAFE_INSTALL", "VERIFY_ADDRESS"].includes(r?.reason);
   title(!r ? t.expired : pause || scene ? t[r.reason] : t.warn);
   if (r)
     para(
@@ -736,6 +736,8 @@ async function warning(attempt) {
         PARCEL: "P01",
         TAX: "T01",
         TRANSFER: "M01",
+        UNSAFE_INSTALL: "A01",
+        VERIFY_ADDRESS: "H03",
         REMOTE_SUPPORT: "R01",
         DEVICE_CODE: "D01",
         DECEPTIVE_HOST: "H01",

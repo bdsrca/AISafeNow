@@ -1,4 +1,8 @@
 {
+  "UNSAFE_INSTALL": "先别安装或运行程序",
+  "UNSAFE_INSTALL_HELP": "这个网址可能在冒充软件下载或验证页面。请不要按网页提示粘贴命令或安装程序。",
+  "VERIFY_ADDRESS": "请核对网址",
+  "VERIFY_ADDRESS_HELP": "这个网址看起来像常用网站，可能是仿冒的。请不要输入密码或验证码。",
   "description": "美国和加拿大免费防骗工具。基础拦截无需授权查看浏览活动。",
   "language": "语言",
   "region": "防护地区",

@@ -1,3 +1,7 @@
+# 1.3.0
+
+The optional signed list now includes account and software impersonation. Local reminders can recognize selected altered spellings with a sign-in or installation prompt. Fixed a false warning on google.com.hk. No new permissions or settings. See [screening](docs/SCREENING.md).
+
 # 1.2.2
 
 Optional signed updates now cover selected Canadian and US bank and payment impersonation alongside delivery scams. No new Chrome permissions. See [review policy](docs/BANKS.md).

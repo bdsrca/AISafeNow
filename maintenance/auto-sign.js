@@ -2,13 +2,13 @@
 import { createPrivateKey, createPublicKey, sign } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { autoKey, withinScope } from "../src/auto-policy.js";
+import { autoKey, withinScope, sizeLimit } from "../src/auto-policy.js";
 import trust from "../src/trust.json" with { type: "json" };
 
 const [input, output] = process.argv.slice(2);
 const raw = readFileSync(input);
 const m = JSON.parse(raw);
-assert(raw.length <= 16000 && withinScope(m) && m.keyId === autoKey);
+assert(raw.length <= sizeLimit(m) && withinScope(m) && m.keyId === autoKey);
 assert(m.count === m.entries.length);
 assert(m.revoke === (m.count === 0) && m.entries.every(e => e.expires === m.expires));
 assert(m.issued <= Date.now() && Date.now() - m.issued < 600000 && m.expires > Date.now());

@@ -1,3 +1,7 @@
+import { extendedTarget } from "./screen.js";
+export const expandedChannel = "safenow-expanded-v1";
+export const extraLimit = 500;
+export const sizeLimit = (m) => m.channel === expandedChannel ? 95000 : 16000;
 import { bankRegion } from "./bank-policy.js";
 import notices from "../maintenance/bank-notices.json" with { type: "json" };
 // Shared by the publisher and the extension. The automation key is not
@@ -15,6 +19,17 @@ export function deliveryRegion(host) {
 export const financeChannel = "safenow-finance-v1";
 export const bankLimit = 80;
 export function withinScope(m) {
+  if (m.channel === expandedChannel) {
+    if (m.schema !== 3 || m.entries.length > scopeLimit + bankLimit + extraLimit) return false;
+    const base = [];
+    let extra = 0;
+    for (const e of m.entries) {
+      const hit = extendedTarget(e.host);
+      if (!hit) base.push(e);
+      else if (hit.region !== e.region || ++extra > extraLimit) return false;
+    }
+    return withinScope({...m,schema:2,channel:financeChannel,entries:base});
+  }
   if (m.channel === financeChannel) {
     if (m.schema !== 2 || m.keyId !== autoKey || m.source !== "safenow-finance" ||
         m.version !== m.issued || m.expires - m.issued > 3 * day ||
