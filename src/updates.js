@@ -1,5 +1,5 @@
 // Static public data only. Never accept a destination from messages or storage.
-const endpoint = "https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v1.json";
+const endpoint = "https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v2.json";
 const day = 86400000;
 const limit = 351000;
 

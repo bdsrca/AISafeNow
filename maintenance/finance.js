@@ -1,0 +1,129 @@
+// Only fetch fixed GitHub projects. Never resolve or visit an indicator.
+import assert from "node:assert/strict";
+import { readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { previousList } from "./history.js";
+import { hash } from "./dragline.js";
+import { licensed } from "./intake.js";
+import registry from "./sources.json" with { type: "json" };
+import notices from "./bank-notices.json" with { type: "json" };
+import { safeTarget, verifyList } from "../src/threat.js";
+import { autoKey, bankLimit, day, financeChannel, withinScope } from "../src/auto-policy.js";
+import { bankRegion } from "../src/bank-policy.js";
+import data from "../src/data.json" with { type: "json" };
+import trust from "../src/trust.json" with { type: "json" };
+
+const source = "safenow-finance";
+const folder = "phishing-domains-ACTIVE/";
+const providers = [
+  { repo: "phishdestroy/destroylist", branch: "main", license: notices.PhishDestroy,
+    files: ["dns/content_active.txt"], min: 15000, max: 45000 },
+  { repo: "Phishing-Database/Phishing.Database", branch: "master",
+    license: notices["Phishing.Database"], files: ["phishing-domains-ACTIVE1.txt",
+      "phishing-domains-ACTIVE2.txt"], min: 300000, max: 520000 },
+];
+async function read(url, limit = 65536) {
+  const r = await fetch(url, { redirect: "error", credentials: "omit",
+    headers: { "User-Agent": "SafeNOW-list-review" }, signal: AbortSignal.timeout(45000) });
+  assert(r.status === 200 && r.body && Number(r.headers.get("content-length")) <= limit);
+  let bytes = 0;
+  const chunks = [];
+  for await (const chunk of r.body) {
+    bytes += chunk.length;
+    assert(bytes <= limit);
+    chunks.push(chunk);
+  }
+  return new TextDecoder("utf-8", {fatal:true}).decode(Buffer.concat(chunks));
+}
+export function screen(text, min, max) {
+  const lines = text.trimEnd().split(/\r?\n/);
+  assert(lines.length >= min && lines.length <= max, "Unexpected source volume");
+  let malformed = 0;
+  const hosts = new Set();
+  for (const host of lines) {
+    if (host.length > 253 || !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(host)) {
+      malformed++;
+      continue;
+    }
+    if (!bankRegion(host)) continue;
+    try { safeTarget(host, data); } catch { continue; }
+    hosts.add(host);
+    assert(hosts.size <= bankLimit, "Candidate cap");
+  }
+  assert(malformed <= lines.length / 100, "Unexpected format");
+  return [...hosts];
+}
+async function collect({repo,branch,license,files,min,max}, now) {
+  const api = "https://api.github.com/repos/" + repo;
+  const sha = JSON.parse(await read(api + "/git/ref/heads/" + branch)).object.sha;
+  assert(/^[a-f0-9]{40}$/.test(sha));
+  const raw = "https://raw.githubusercontent.com/" + repo + "/" + sha + "/";
+  assert((await read(raw+"LICENSE")).trimEnd() === license.trimEnd(), "License drift");
+  const dir = files.length > 1 ? folder : "";
+  if (dir) {
+    const manifest = await read(raw + dir + "phishing-domains-ACTIVE.manifest.txt");
+    assert.deepEqual([...new Set(manifest.trimEnd().split(/\r?\n/))], files);
+  }
+  const parts = [];
+  for (const file of files) {
+    const path = dir + file;
+    const [commit] = JSON.parse(await read(api + "/commits?sha=" + sha + "&per_page=1&path=" + path));
+    const age = now - Date.parse(commit.commit.committer.date);
+    assert(age >= -300000 && age <= 4*day, "Stale source");
+    const part = await read(raw + path, 12*1024*1024);
+    assert(part.length > 0);
+    parts.push(part.trimEnd());
+  }
+  const text = parts.join("\n");
+  const hosts = screen(text,min,max);
+  console.log(repo, sha, "eligible", hosts.length);
+  return {sha, digest:hash(text), hosts};
+}
+export function combine(results, delivery, previous, now) {
+  assert(results.length === 2 && now > previous.version);
+  const banks = new Set(results.flatMap(r => r.hosts));
+  const prior = new Set(previous.entries.filter(e => bankRegion(e.host)).map(e => e.host));
+  assert(banks.size <= bankLimit && (!previous.version ||
+    [...banks].filter(h => !prior.has(h)).length <= 10), "Unexpected additions");
+  const entries = [...banks].map(host => {
+    safeTarget(host,data);
+    const region = bankRegion(host);
+    assert(region);
+    return {host, region, expires:now+3*day};
+  });
+  let expires = now+3*day;
+  if (delivery.expires > now && delivery.entries.length) {
+    assert(delivery.keyId === autoKey && withinScope(delivery));
+    expires = Math.min(delivery.expires,expires);
+    entries.push(...delivery.entries);
+  }
+  for (const e of entries) e.expires = expires;
+  entries.sort((a,b) => a.host < b.host ? -1 : 1);
+  const provenance = [delivery.version,...results.map(r => [r.sha,r.digest])];
+  const m = {schema:2, channel:financeChannel, version:now, keyId:autoKey, issued:now,
+    expires, count:entries.length, source, sourceVersion:"f-"+hash(JSON.stringify(provenance)).slice(0,40),
+    entries, revoke:!entries.length, notices};
+  assert(withinScope(m) && Buffer.byteLength(JSON.stringify(m)) <= 16000);
+  return m;
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [, , command, path] = process.argv;
+  const previous = await previousList(true);
+  if (command === "plan") {
+    const now = Date.now();
+    const policy = registry.find(s => s.id === source);
+    assert(licensed(policy) && now >= Date.parse(policy.checkedAt) &&
+      now - Date.parse(policy.checkedAt) < 90*day, "Review source terms");
+    const results = await Promise.all(providers.map(p => collect(p,now)));
+    const plan = combine(results,await previousList(),previous,now);
+    console.log("Combined exact hosts", plan.count, "expires", new Date(plan.expires).toISOString());
+    writeFileSync(path,JSON.stringify(plan),{flag:"wx"});
+  } else {
+    assert(command === "verify");
+    const bundle = JSON.parse(readFileSync(path,"utf8"));
+    const verified = await verifyList(bundle,trust,data);
+    assert(verified.version > previous.version &&
+      JSON.parse(Buffer.from(bundle.bytes,"base64")).channel === financeChannel);
+    writeFileSync("feeds/v2.json",JSON.stringify(bundle)+"\n");
+  }
+}
