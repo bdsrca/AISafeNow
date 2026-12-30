@@ -39,7 +39,7 @@ function put(path, value) {
   });
   fs.writeFileSync(
     dir + path,
-    typeof value === "string" ? value : JSON.stringify(value, null, 2),
+    typeof value === "string" || Buffer.isBuffer(value) ? value : JSON.stringify(value, null, 2),
   );
 }
 assert.equal(
@@ -102,8 +102,9 @@ for (const f of [
   "shield.svg",
   "mark.svg",
   "family.png",
+  ...fs.readdirSync("src/indicator").map(f => "indicator/" + f),
 ])
-  fs.copyFileSync("src/" + f, dir + f);
+  put(f, fs.readFileSync("src/" + f));
 await build({
   entryPoints: {
     [manifest.background.service_worker.slice(0, -3)]: "src/worker.js",

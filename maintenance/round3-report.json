@@ -1,0 +1,37 @@
+{
+  "schema": 3,
+  "threshold": 0.98,
+  "training": [
+    250000,
+    78797
+  ],
+  "converged": true,
+  "inputSHA256": {
+    "majestic": "293e86433974f03a09b054ab6313c2d5733c7b015b04bedaa78f375f8a19bd60",
+    "gov": "aad0449bc724ed82bfb89938b6dfc777a2d80b9fbd1a6e8c5a7e61da4b3da869",
+    "pd": "d4e9b8a86840839850739dc6eb7a40313aca331a9df2c7e2c59a57241d6951cb",
+    "pd2": "aca4cf1e9481570fc82ba836e2217d6789035957c6aa528cf543f01cb783de78",
+    "external": "1c55308c405a70bb0a67cb51b4d4a41cea38e2b90f0b77caea62055016fc1326"
+  },
+  "validation": {
+    "catalog": [
+      0,
+      214
+    ],
+    "popularHoldout": [
+      21,
+      60000
+    ],
+    "suspectHoldout": [
+      1980,
+      20137
+    ],
+    "otherFeed": [
+      212,
+      18630
+    ]
+  },
+  "temporalHoldout": false,
+  "representativeFieldSample": false,
+  "eligibleForClient": false
+}

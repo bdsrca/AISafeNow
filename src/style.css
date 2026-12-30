@@ -1011,3 +1011,4 @@ header strong {color:#103C50}
 header strong .wall {color:#007970}
 header img {transform:scale(1.25)}
 .shieldArt img {width:80px}
+.pulsePreview { margin: 0 16px 16px; min-height:48px; }

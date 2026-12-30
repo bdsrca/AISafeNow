@@ -37,6 +37,11 @@ def verify(path,expected=None):
    icon=str(size)+'.png'
    require(m['icons'][str(size)]==icon and Image.open(BytesIO(z.read(icon))).size==(size,size),'invalid icon')
    allowed.add(icon)
+  for frame in ("pulse1","pulse2","pulse3","pulse4","pulse5","risk","warning"):
+   for size in (16,32):
+    name=f"indicator/{frame}-{size}.png"
+    require(Image.open(BytesIO(z.read(name))).size==(size,size),"invalid indicator frame")
+    allowed.add(name)
   groups=m['declarative_net_request']['rule_resources']
   expected={}
   for r in data['structuralRules']:
@@ -59,7 +64,7 @@ def verify(path,expected=None):
    if f!='release.json':require(sha256(b).hexdigest()==rel['hashes'][f],'resource digest')
    if f.endswith(('.js','.html','.json','.css','.svg')):
     if f == m['background']['service_worker']:
-     require(len(re.findall(rb'\bfetch\(',b))==1 and b'https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v3.json' in b,'expected one fixed update client')
+     require(b'AI research audit' not in b and b'publicationEffect' not in b,'research model leaked');require(len(re.findall(rb'\bfetch\(',b))==1 and b'https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v3.json' in b,'expected one fixed update client')
     else:
      require(not re.search(rb'\bfetch\(',b),'unexpected network client')
     require(not re.search(rb'PRIVATE KEY|localhost:|127\.0\.0\.1|demobank\.example|storage\.sync|XMLHttpRequest|sendBeacon|WebSocket\(|<script[^>]+https?://|QA_FRAGMENT|555-0100',b),'unexpected network or test marker')

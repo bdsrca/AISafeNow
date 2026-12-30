@@ -40,13 +40,13 @@ Open Settings and choose **Basic**, **Recommended** or **Advanced**. Basic uses 
 
 The popup counts days with confirmed protection, active rules and warnings shown. It can’t tell how many scams were stopped. The first model remains excluded. The [second model](docs/1.5.md) is off by default. Select Advanced, open Advanced settings and review the warning to try it. A high score plus independent cues can show an amber ? without blocking or redirecting. Pin the icon to see it.
 
-## The green ON badge
+## The shield pulse
 
-Pin BlueWall in Chrome to see the per-tab toolbar indicator. With reminders enabled, BlueWall shows it on selected HTTPS banking, government and account hosts when the corresponding group is active and no warning takes priority. It appears for about seven seconds when you visit or return to a matching tab. Protection continues after the badge disappears. It describes BlueWall’s status. It does not certify the site, a transaction or a message. No badge on other sites is normal.
+Pin BlueWall to the browser toolbar. With reminders enabled, the shield briefly lights up on selected HTTPS banking, government and account hosts when the relevant protection is active. It returns to normal in roughly one second; repeated visits within a few seconds stay quiet. This describes BlueWall’s status, not the safety of the site or a transaction. An amber ? is an optional AI hint; a red ! marks an actual BlueWall warning page, not every blocked request.
 
 ## Check your setup
 
-Open **Settings → Test your protection**. BlueWall runs fixed examples through the current reminder engine, checks the navigation listeners and asks Chrome to simulate enabled basic rules where supported. “Enabled, untested” means Chrome did not provide a match result. No test site is opened. Sample subdomains under example.org may return a DNS error if typed into a browser. This check does not test live redirection, advanced rules or the online feed.
+Open **Settings → Test your protection**. BlueWall runs fixed examples through the current reminder engine, checks the navigation listeners and asks Chrome to simulate enabled basic rules where supported. “Enabled, untested” means Chrome did not provide a match result. No test site is opened. Preview the shield from this screen, see the AI test when opted in, and check whether online list updates are enabled. Sample subdomains under example.org may return a DNS error if typed into a browser. This check does not test live redirection, advanced rules or the online feed.
 
 [1.5 coverage, health checks and evaluation](docs/1.5.md)
 
@@ -56,7 +56,7 @@ BlueWall is available as an unlisted Chrome Web Store extension. [Add to Chrome 
 
 For development or manual testing, you can also load an unpacked copy:
 
-1. Unzip `BlueWall-Chrome-v1.6.1.zip`.
+1. Unzip `BlueWall-Chrome-v1.6.2.zip`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder containing `manifest.json`.
 

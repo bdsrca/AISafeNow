@@ -23,7 +23,7 @@
   "demoSkipped": "No alert",
   "demoEnabled": "Enabled, untested",
   "demoHint": "Check your protection level, regions and exceptions. Recommended turns on reminders with your permission.",
-  "demoNote": "Local simulation only. No pages opened. This checks enabled basic rules and reminder decisions, not actual page redirects or online list updates.",
+  "demoNote": "Local simulation only. No pages opened. This checks basic rules and reminder decisions, not actual page redirects or online updates. Pin BlueWall to see the shield preview.",
   "level": "Protection level",
   "levelBasic": "Basic",
   "levelRecommended": "Recommended",
@@ -214,5 +214,8 @@
   "TAX": "Stop before you share tax details.",
   "TAX_HELP": "This address looks like a tax agency. Check any refund or bill on the official site.",
   "TRANSFER": "Check the transfer in your bank app.",
-  "TRANSFER_HELP": "This address may be pretending to be a payment service. Don’t enter your bank password or a code here."
+  "TRANSFER_HELP": "This address may be pretending to be a payment service. Don’t enter your bank password or a code here.",
+  "demoPulse": "Preview shield animation",
+  "demoModel": "AI protection",
+  "demoList": "Blocklist update setting"
 }

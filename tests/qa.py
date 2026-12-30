@@ -86,7 +86,20 @@ try:
   env.update(SAFENOW_ZIP=str(path),SAFENOW_SHA256=sha256)
   suites=['browser','upgrade','online','signatures']
   if full:suites.extend(['fault','migrate','regions'])
-  browser=command('browser','python3','tests/display.py',*suites)
+  if full:
+   # Exercise a real same-profile upgrade from the exact last version.
+   import tarfile
+   with tempfile.TemporaryDirectory() as previous:
+    root=Path(previous)
+    archive=root/'previous.tar'
+    subprocess.run(['git','archive','--format=tar','-o',str(archive),'901147dec852c48f6d243bc7c71d91f9f82f15a6'],check=True)
+    with tarfile.open(archive) as tar:tar.extractall(root,filter='data')
+    (root/'node_modules').symlink_to(Path('node_modules').resolve(),target_is_directory=True)
+    subprocess.run(['npm','run','package'],cwd=root,check=True,stdout=subprocess.DEVNULL)
+    env['SAFENOW_PREVIOUS_ZIP']=str(root/'BlueWall-Chrome-v1.6.1.zip')
+    browser=command('browser','python3','tests/display.py',*suites,'upgrade162')
+   require('D19 1.6.1 upgrade' in browser,'1.6.1 migration missing')
+  else:browser=command('browser','python3','tests/display.py',*suites)
   if full:require(browser.count('Fault message verified')==2,'fault checks incomplete')
   require('Browser assertions passed' in browser and 'upgrade, migration' in browser,'browser checks incomplete')
   result['chromium']=re.search(r'([\d.]+) launch to worker',browser)[1]

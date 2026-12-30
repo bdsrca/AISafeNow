@@ -23,7 +23,7 @@
   "demoSkipped": "Sans alerte",
   "demoEnabled": "Activé, non testé",
   "demoHint": "Vérifiez le niveau, les régions et les exceptions. Le niveau recommandé active les alertes avec votre accord.",
-  "demoNote": "Simulation locale sans ouvrir de page. Vérifie les règles de base actives et les décisions d’alerte, sans tester la redirection ni les mises à jour.",
+  "demoNote": "Simulation locale sans ouvrir de page. Vérifie les règles et les rappels, pas les redirections ni les mises à jour en ligne. Épinglez BlueWall pour voir l’aperçu.",
   "level": "Niveau de protection",
   "levelBasic": "De base",
   "levelRecommended": "Recommandé",
@@ -214,5 +214,8 @@
   "TAX": "Ne donnez pas vos renseignements fiscaux ici.",
   "TAX_HELP": "Ce site pourrait imiter le fisc. Vérifiez le remboursement ou le solde dû sur le site officiel.",
   "TRANSFER": "Vérifiez le virement dans votre appli bancaire.",
-  "TRANSFER_HELP": "Ce site pourrait imiter un service de paiement. N’y entrez ni mot de passe ni code."
+  "TRANSFER_HELP": "Ce site pourrait imiter un service de paiement. N’y entrez ni mot de passe ni code.",
+  "demoPulse": "Aperçu du bouclier",
+  "demoModel": "Protection IA",
+  "demoList": "Réglage de mise à jour"
 }
