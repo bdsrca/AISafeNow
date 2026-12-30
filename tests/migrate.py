@@ -127,7 +127,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  page=c.new_page();page.goto(base+'settings.html');expect(page.locator('.region')).to_have_value('US')
  expect(page.locator('header strong')).to_have_text('BlueWall')
  saved=prefs()['prefs']
- assert saved['catalogVersion']==current['version'] and all(saved[k]==v for k,v in seed.items() if k!='catalogVersion')
+ # Production stores only overrides. Resolve omitted values against the actual packaged defaults.
+ effective={**json.loads((Path(folder)/'defaults.json').read_text()),**saved}
+ assert saved['catalogVersion']==current['version'] and all(effective[k]==v for k,v in seed.items() if k!='catalogVersion')
  assert prefs()['paused']==['bank']
  assert prefs()['onlineLists'] is True
  c.close()
