@@ -233,7 +233,7 @@ async function clearBadge(tabId) {
   badges.delete(tabId);
   await Promise.allSettled([
     chrome.action.setBadgeText({tabId,text:""}),
-    chrome.action.setTitle({tabId,title:"SafeNOW"}),
+    chrome.action.setTitle({tabId,title:"BlueWall"}),
   ]);
 }
 async function showBadge(tabId, generation, url, decision) {
@@ -243,8 +243,8 @@ async function showBadge(tabId, generation, url, decision) {
   if (broken || (!hint && !eligible(url,decision,data,prefs,paused)) ||
       !(await enabled()) || generations.get(tabId)!==generation) return;
   const title = hint ? {en:"Experimental AI · Check this address before entering details",
-    zh:"实验性 AI 提示 · 输入信息前请核实网址",fr:"IA expérimentale · Vérifiez l’adresse",es:"IA experimental · Comprueba la dirección"}[prefs.locale] : {en:"SafeNOW protection is on",zh:"SafeNOW 防护已开启",
-    fr:"Protection SafeNOW activée",es:"Protección de SafeNOW activa"}[prefs.locale];
+    zh:"实验性 AI 提示 · 输入信息前请核实网址",fr:"IA expérimentale · Vérifiez l’adresse",es:"IA experimental · Comprueba la dirección"}[prefs.locale] : {en:"BlueWall protection is on",zh:"BlueWall 防护已开启",
+    fr:"Protection BlueWall activée",es:"Protección de BlueWall activa"}[prefs.locale];
   const instance = Symbol();
   badges.set(tabId,instance);
 

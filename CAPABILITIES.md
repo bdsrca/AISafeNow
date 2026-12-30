@@ -1,4 +1,4 @@
-# What SafeNOW can do
+# What BlueWall can do
 
 | In a regular desktop Chrome window | Right after installation | With optional reminders |
 |---|---|---|

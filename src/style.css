@@ -999,3 +999,6 @@ dialog.levelDialog { width: min(31rem, 94vw); padding: 18px; max-height: 90vh; o
   26% { opacity:.75 }
   100% { transform:scale(1.32);opacity:0 }
 }
+
+header strong {color:#103C50}
+header strong .wall {color:#007970}

@@ -78,6 +78,7 @@ put(
 put("manifest.json", manifest);
 for (const l of ["en", "zh_CN", "fr", "es"])
   put("_locales/" + l + "/messages.json", {
+    productName: { message: {"en":"BlueWall – Scam & Phishing Protection","zh":"BlueWall – 上网防诈骗助手","fr":"BlueWall – Protection contre les arnaques et l’hameçonnage","es":"BlueWall – Protección contra estafas y phishing","zh_CN":"BlueWall – 上网防诈骗助手"}[l] },
     description: {
       message: json("src/" + l.slice(0, 2) + ".json").description,
     },
@@ -93,7 +94,7 @@ for (const name of [
 ])
   put(
     name + ".html",
-    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SafeNOW</title><link rel="stylesheet" href="style.css"><main></main><script type="module" src="ui.js"></script></html>',
+    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BlueWall</title><link rel="stylesheet" href="style.css"><main></main><script type="module" src="ui.js"></script></html>',
   );
 for (const f of [
   ...Object.values(manifest.icons),
