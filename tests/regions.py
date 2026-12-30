@@ -165,7 +165,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    expect(tab.locator('html')).to_have_attribute('lang',expected)
    key={'popup':'off','warning':'expired'}.get(screen,screen)
    expect(tab.locator('h1')).to_have_text(strings[key])
-   expect(tab).to_have_title(strings[key]+' · SafeNOW')
+   expect(tab).to_have_title(strings[key]+' · BlueWall')
   expect(tabs['links'].locator('body')).to_contain_text(strings['label_msca'])
   expect(tabs['help'].locator('summary').first).to_have_text(strings['h3'])
   expect(tabs['welcome'].locator('.language')).to_have_value(code)

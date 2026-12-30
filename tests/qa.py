@@ -3,6 +3,9 @@ import statistics,math,os,sys,re,subprocess,json,tempfile,shutil,time,platform,i
 from pathlib import Path
 from policy import read,require,verify,negatives,visual,digest
 mode=sys.argv[1]
+# Exercise the full suite before a release branch reaches main.
+if mode=='smoke' and os.getenv('GITHUB_HEAD_REF','').startswith('release/'):
+ mode='full'
 require(mode in ('full','policy','release','smoke','browser'),'invalid mode')
 full=mode in ('full','release','browser')
 start=time.monotonic()
@@ -62,7 +65,7 @@ try:
   command('package','npm','run','package')
  stage='policy'
  v=read('dist/manifest.json')['version']
- path=Path(env.get('SAFENOW_ZIP',f'SafeNOW-Chrome-v{v}.zip')).resolve()
+ path=Path(env.get('SAFENOW_ZIP',f'BlueWall-Chrome-v{v}.zip')).resolve()
  sha256=verify(path,env.get('SAFENOW_SHA256'))
  result.update(sha256=sha256,zip=path.name,permissionDiff=[],sizeBytes=path.stat().st_size)
  negatives(path)
@@ -148,7 +151,7 @@ finally:
  result['imageBytes']=sum(p.stat().st_size for p in directory.glob('*.png'))
  (directory/'run.txt').write_text('\n'.join(log)+'\n')
  (directory/'results.json').write_text(json.dumps(result,indent=2,ensure_ascii=False))
- summary=f"""### SafeNOW QA · {result['status']} · {mode}
+ summary=f"""### BlueWall QA · {result['status']} · {mode}
 {version} · {sha[:10]} · {result['seconds']} s · {result.get('sizeBytes',0)} package bytes · {result['imageBytes']} screenshot bytes
 
 {result.get('sha256','No verified archive')}

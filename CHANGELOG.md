@@ -1,3 +1,7 @@
+# 1.6.0
+
+SafeNOW is now BlueWall. Localized names, updated privacy information and a two-tone wordmark. No changes to permissions, storage keys, signed feeds, model or detection rules.
+
 # 1.5.1
 
 The green ON badge now clears after seven seconds. The popup uses the toolbar shield and respects reduced motion. Language is at the top of Settings. AI protection remains optional with the same model and threshold.

@@ -18,7 +18,7 @@ def manifest(m,v):
  require(m['background']=={'service_worker':'worker-'+v+'.js','type':'module'} and m['action']=={'default_popup':'popup.html'} and m['options_page']=='settings.html','entry point')
 def verify(path,expected=None):
  v=read('package.json')['version']
- require(path.name=='SafeNOW-Chrome-v'+v+'.zip','stale ZIP')
+ require(path.name=='BlueWall-Chrome-v'+v+'.zip','stale ZIP')
  if expected:require(digest(path)==expected,'digest mismatch')
  data=read('src/data.json')
  require(read('package-lock.json')['packages']['']['version']==read('package-lock.json')['version']==data['version']==v and path.name in Path('README.md').read_text(),'version drift')

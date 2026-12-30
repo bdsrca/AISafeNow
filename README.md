@@ -1,34 +1,36 @@
-# SafeNOW
+# BlueWall – Scam & Phishing Protection
+
+Previously SafeNOW. To upgrade an unpacked copy, replace the files in the same folder and click **Reload** in Chrome. Keep the existing extension installed. A separate Web Store installation may have a different ID and will not automatically share these settings.
 
 It’s easy to spot a fake delivery text when you’re not expecting a package. It’s a lot harder when you’ve been waiting all week for one.
 
-SafeNOW is a free, open-source Chrome extension for people in Canada and the US. It can help if you’ve already clicked the link and you’re about to enter your card details.
+BlueWall is a free, open-source Chrome extension for people in Canada and the US. It can help if you’ve already clicked the link and you’re about to enter your card details.
 
 ## What happens when you open a link?
 
-Out of the box, Chrome uses SafeNOW’s built-in rules to block some fake sign-in pages. If a rule matches, you may just see a Chrome error page.
+Out of the box, Chrome uses BlueWall’s built-in rules to block some fake sign-in pages. If a rule matches, you may just see a Chrome error page.
 
-For a heads-up about things like a suspicious delivery fee, turn on **optional reminders**. Say a link takes you to a site that looks like Canada Post. If SafeNOW spots something odd in the web address, it can suggest checking your tracking number directly on the Canada Post website.
+For a heads-up about things like a suspicious delivery fee, turn on **optional reminders**. Say a link takes you to a site that looks like Canada Post. If BlueWall spots something odd in the web address, it can suggest checking your tracking number directly on the Canada Post website.
 
 Reminders also cover some tax and money transfer scams.
 
-## Why use SafeNOW alongside Chrome’s Safe Browsing?
+## Why use BlueWall alongside Chrome’s Safe Browsing?
 
-Keep Safe Browsing on. It warns you about dangerous sites and downloads. But what if a scammer sends you to a real tech support site? SafeNOW’s optional reminders can prompt you to hang up and call a trusted number before giving anyone remote access.
+Keep Safe Browsing on. It warns you about dangerous sites and downloads. But what if a scammer sends you to a real tech support site? BlueWall’s optional reminders can prompt you to hang up and call a trusted number before giving anyone remote access.
 
 These reminders also check addresses against a list of official sites to spot new lookalikes.
 
-## What can SafeNOW see?
+## What can BlueWall see?
 
-Chrome may ask for permission to “read your browsing history” when you turn on reminders. SafeNOW uses that permission to check web addresses on your computer. It never uploads them. There’s no account to set up, and we don’t run ads or track you.
+Chrome may ask for permission to “read your browsing history” when you turn on reminders. BlueWall uses that permission to check web addresses on your computer. It never uploads them. There’s no account to set up, and we don’t run ads or track you.
 
-SafeNOW only works in regular Chrome windows on your computer. It can’t read your texts or see what’s on the page, and it won’t catch every scam.
+BlueWall only works in regular Chrome windows on your computer. It can’t read your texts or see what’s on the page, and it won’t catch every scam.
 
 ## Blocklist updates
 
-The built-in rules work offline. If your build includes a trusted public key, you can opt in to [signed updates](docs/BANKS.md) for suspected bank, delivery, payment and account scams. GitHub sees your IP address when SafeNOW checks for updates. We never send the addresses you visit.
+The built-in rules work offline. If your build includes a trusted public key, you can opt in to [signed updates](docs/BANKS.md) for suspected bank, delivery, payment and account scams. GitHub sees your IP address when BlueWall checks for updates. We never send the addresses you visit.
 
-In 1.3, reminders can also flag a lookalike sign-in address or a suspicious AI installer link. They use the address alone. SafeNOW can’t see a fake CAPTCHA on a page or check what you run on your computer. [How we limit false alarms](docs/SCREENING.md).
+In 1.3, reminders can also flag a lookalike sign-in address or a suspicious AI installer link. They use the address alone. BlueWall can’t see a fake CAPTCHA on a page or check what you run on your computer. [How we limit false alarms](docs/SCREENING.md).
 
 ## Choose your protection
 
@@ -38,19 +40,19 @@ The popup counts days with confirmed protection, active rules and warnings shown
 
 ## The green ON badge
 
-Pin SafeNOW in Chrome to see the per-tab toolbar indicator. With reminders enabled, SafeNOW shows it on selected HTTPS banking, government and account hosts when the corresponding group is active and no warning takes priority. It appears for about seven seconds when you visit or return to a matching tab. Protection continues after the badge disappears. It describes SafeNOW’s status. It does not certify the site, a transaction or a message. No badge on other sites is normal.
+Pin BlueWall in Chrome to see the per-tab toolbar indicator. With reminders enabled, BlueWall shows it on selected HTTPS banking, government and account hosts when the corresponding group is active and no warning takes priority. It appears for about seven seconds when you visit or return to a matching tab. Protection continues after the badge disappears. It describes BlueWall’s status. It does not certify the site, a transaction or a message. No badge on other sites is normal.
 
 ## Check your setup
 
-Open **Settings → Test your protection**. SafeNOW runs fixed examples through the current reminder engine, checks the navigation listeners and asks Chrome to simulate enabled basic rules where supported. “Enabled, untested” means Chrome did not provide a match result. No test site is opened. Sample subdomains under example.org may return a DNS error if typed into a browser. This check does not test live redirection, advanced rules or the online feed.
+Open **Settings → Test your protection**. BlueWall runs fixed examples through the current reminder engine, checks the navigation listeners and asks Chrome to simulate enabled basic rules where supported. “Enabled, untested” means Chrome did not provide a match result. No test site is opened. Sample subdomains under example.org may return a DNS error if typed into a browser. This check does not test live redirection, advanced rules or the online feed.
 
 [1.5 coverage, health checks and evaluation](docs/1.5.md)
 
-## Try SafeNOW
+## Try BlueWall
 
-We’re still testing SafeNOW, so it’s not on the Chrome Web Store yet. You’ll need desktop Chrome 121 or newer.
+We’re still testing BlueWall, so it’s not on the Chrome Web Store yet. You’ll need desktop Chrome 121 or newer.
 
-1. Unzip `SafeNOW-Chrome-v1.5.1.zip`.
+1. Unzip `BlueWall-Chrome-v1.6.0.zip`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder containing `manifest.json`.
 
@@ -58,7 +60,7 @@ If you’re building from source, run `npm ci && npm run package` with Node 24 a
 
 To update, replace the files in the same folder and click **Reload** on the extensions page. Keep the extension installed so you don’t lose your settings.
 
-SafeNOW starts in English. You can switch to 简体中文, Français or Español in Settings.
+BlueWall starts in English. You can switch to 简体中文, Français or Español in Settings.
 
 [See the warnings](docs/TESTS.md#new-reminders-in-12) · [Privacy](docs/PRIVACY.md) · [What’s covered](CAPABILITIES.md) · [Testing](docs/QA.md) · [MIT License](LICENSE) · [Third-party notices](docs/NOTICE.txt)
 

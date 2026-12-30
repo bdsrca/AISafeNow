@@ -75,7 +75,7 @@ function section(key, open = false, parent = main) {
   return d;
 }
 function title(s) {
-  document.title = s + " · SafeNOW";
+  document.title = s + " · BlueWall";
   const h = el("h1", s);
   h.tabIndex = -1;
   h.focus({ preventScroll: true });
@@ -180,7 +180,7 @@ function transfer(parent) {
       a.href = URL.createObjectURL(
         new Blob([JSON.stringify(prefs)], { type: "application/json" }),
       );
-      a.download = "SafeNOW-settings.json";
+      a.download = "BlueWall-settings.json";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     },
@@ -701,7 +701,7 @@ function settings(s) {
   }
   if (key === "about") {
     const about = panel(detail);
-    para("SafeNOW " + version + " · " + t.free, about);
+    para("BlueWall " + version + " · " + t.free, about);
     for (const text of [
       t.license,
       t.default,
@@ -878,7 +878,8 @@ async function render() {
   const logo = el("img", "", header);
   logo.src = "128.png";
   logo.alt = "";
-  el("strong", "SafeNOW", header);
+  const brand = el("strong", "Blue", header);
+  el("span", "Wall", brand, "wall");
   if (["welcome", "warning", "settings"].includes(page)) language(header);
   if (page === "warning") return warning(attempt);
   if (page !== "popup")
@@ -977,7 +978,7 @@ async function render() {
       link(t.links, "links.html", bar).className = "official";
       link(t.help, "help.html", bar).className = "emergency";
       if (!active && !s.count) para(t.empty);
-      el("footer", "SafeNOW " + version + " · " + t.free);
+      el("footer", "BlueWall " + version + " · " + t.free);
       para(t.late);
     }
     if (page === "popup") {
@@ -1039,7 +1040,7 @@ async function render() {
       else if (s.on) link(t.help, "help.html").className = "primary";
       else link(t.enable, "settings.html").className = "primary";
       if (!s.on || broken) link(t.help, "help.html");
-      el("footer", "SafeNOW " + version + " · " + data.release.packagedAt);
+      el("footer", "BlueWall " + version + " · " + data.release.packagedAt);
     }
   }
   if (page === "exit") {

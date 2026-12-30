@@ -120,7 +120,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  expect(p.locator('.status a span')).to_have_text(['Blocklist','Not available yet'])
  expect(p.locator('details')).to_have_count(0)
  with open('src/data.json') as source: packaged=json.load(source)['release']['packagedAt']
- expect(p.locator('footer')).to_have_text(f'SafeNOW {VERSION} · {packaged}')
+ expect(p.locator('footer')).to_have_text(f'BlueWall {VERSION} · {packaged}')
  assert p.locator('footer').evaluate('e=>{const r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length===1}')
  expect(p.locator('.quickCheck')).to_have_count(0)
  shot(p,'en-basic')

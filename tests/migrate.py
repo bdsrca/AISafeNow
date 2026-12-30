@@ -6,20 +6,20 @@ from hashlib import sha256
 import tempfile,zipfile,subprocess,shutil,json
 
 isolated()
-def historical(temp,latest=False):
- version='1.1.0' if latest else '1.0.2'
+def historical(temp,latest=False,rename=False):
+ version='1.5.1' if rename else '1.1.0' if latest else '1.0.2'
  path=Path('SafeNOW-Chrome-v'+version+'.zip')
  if not path.is_file():
-  pin='c17e3fbb6908a4fceb4de0597c1e5b1c4bb141a4' if latest else '14e4f83bfb51281b126894a6f37d9d272899bf19'
+  pin='28a6806f4a8db01d78282aaaee565950704d3e70' if rename else 'c17e3fbb6908a4fceb4de0597c1e5b1c4bb141a4' if latest else '14e4f83bfb51281b126894a6f37d9d272899bf19'
   work=Path(temp)/version
   work.mkdir()
   archive=work/'source.zip'
-  subprocess.run(['git','archive','--format=zip','-o',str(archive),pin,'src',*(['maintenance'] if latest else []),'generator.js','build.js','pack.py','package-lock.json','package.json','approved.sha256'],check=True)
+  subprocess.run(['git','archive','--format=zip','-o',str(archive),pin,'src',*(['maintenance'] if latest else []),*(['LICENSE'] if rename else []),'generator.js','build.js','pack.py','package-lock.json','package.json','approved.sha256'],check=True)
   with zipfile.ZipFile(archive) as z:z.extractall(work)
   (work/'node_modules').symlink_to(Path('node_modules').resolve())
   subprocess.run(['npm','run','package'],cwd=work,check=True)
   path=work/path
- expected='f49aafb5551daf1e6168348d943d1b535cf3cdc8bfbcf4d860f7103284f18b25' if latest else '1629d63f95bf144dca909018d8b449474d68eb23e04cecab1e2be089a582154a'
+ expected='9848b0edc4dec55dda38a12cdecea27ea0f1838d856a47ddb86c7d5f18d2bf91' if rename else 'f49aafb5551daf1e6168348d943d1b535cf3cdc8bfbcf4d860f7103284f18b25' if latest else '1629d63f95bf144dca909018d8b449474d68eb23e04cecab1e2be089a582154a'
  assert sha256(path.read_bytes()).hexdigest()==expected
  return path
 
@@ -106,3 +106,31 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert not w.evaluate("chrome.permissions.contains({permissions:['webNavigation']})")
  c.close()
  print('D18 1.1.0 upgrade preserved region, language, protection and privacy choices')
+
+ profile=tmp+'/profile151'
+ folder=tmp+'/ext151'
+ with zipfile.ZipFile(historical(tmp,True,True)) as z:z.extractall(folder)
+ c,w=start()
+ base=w.url.rsplit('/',1)[0]+'/'
+ old_manifest=w.evaluate('chrome.runtime.getManifest()')
+ assert old_manifest['version']=='1.5.1'
+ page=c.new_page();page.goto(base+'settings.html');page.locator('.access').wait_for()
+ seed.update(catalogVersion='1.5.1',useList=True)
+ w.evaluate("x=>chrome.storage.local.set({...x,listAttempt:Date.now()})",dict(prefs=seed,paused=['bank'],onlineLists=True))
+ c.close()
+ unpack(folder)
+ c,w=start();check_worker(w)
+ assert w.url.startswith(base)
+ current=w.evaluate('chrome.runtime.getManifest()')
+ for key in ['permissions','optional_permissions','host_permissions','optional_host_permissions','content_security_policy']:
+  assert current.get(key)==old_manifest.get(key)
+ page=c.new_page();page.goto(base+'settings.html');expect(page.locator('.region')).to_have_value('US')
+ expect(page.locator('header strong')).to_have_text('BlueWall')
+ saved=prefs()['prefs']
+ # Production stores only overrides. Resolve omitted values against the actual packaged defaults.
+ effective={**json.loads((Path(folder)/'defaults.json').read_text()),**saved}
+ assert saved['catalogVersion']==current['version'] and all(effective[k]==v for k,v in seed.items() if k!='catalogVersion')
+ assert prefs()['paused']==['bank']
+ assert prefs()['onlineLists'] is True
+ c.close()
+ print('SafeNOW 1.5.1 to BlueWall upgrade preserved settings and permissions')
