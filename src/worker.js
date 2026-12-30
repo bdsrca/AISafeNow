@@ -1,5 +1,5 @@
 import { possibleRisk } from "./experiment.js";
-import { eligible } from "./indicator.js";
+import { eligible, iconPaths, pulseFrames, pulseStepMs, canPulse } from "./indicator.js";
 import { reminders, checkBlocking } from "./check.js";
 import { level, warnings, waitUntil } from "./levels.js";
 import { groups, plan, regional, setId, countDay } from "./region.js";
@@ -209,12 +209,16 @@ async function context(tab) {
   if (c) await drop(tab);
 }
 const badges = new Map();
-// Chrome retains per-tab badges when the worker goes idle. Reconcile those
-// too, without keeping addresses or requiring the tabs permission.
+const pulses = new Map();
+let indicatorEpoch = 0;
+// Chrome retains per-tab icon state when the worker stops. Reconcile all tabs
+// on startup or configuration change, without reading or storing addresses.
 async function resetIndicators() {
+  indicatorEpoch++;
+  badges.clear();
+  pulses.clear();
   await Promise.allSettled((await tabs.query({})).map(async ({id})=>{
-    if (id != null && (badges.has(id) || ["ON","?"].includes(await chrome.action.getBadgeText({tabId:id}))))
-      await clearBadge(id);
+    if (id != null) await clearBadge(id);
   }));
 }
 function refreshIndicator(tabId) {
@@ -223,6 +227,12 @@ function refreshIndicator(tabId) {
     if (!decide || broken || !(await enabled())) return;
     const frame = await chrome.webNavigation.getFrame({tabId,frameId:0});
     if (!frame || token !== generations.get(tabId)) return;
+    // Keep warning shields on their actual warning page.
+    const c = await context(tabId);
+    if (c?.ref && frame.url === warning(c.ref)) {
+      await showWarningIcon(tabId);
+      return;
+    }
     await clearBadge(tabId);
     await showBadge(tabId,token,frame.url,decide(frame.url));
   });
@@ -234,28 +244,63 @@ async function clearBadge(tabId) {
   await Promise.allSettled([
     chrome.action.setBadgeText({tabId,text:""}),
     chrome.action.setTitle({tabId,title:"BlueWall"}),
+    chrome.action.setIcon({tabId,path:iconPaths("normal")}),
+  ]);
+}
+/** @param {number} tabId @param {string} title */
+async function pulse(tabId,title) {
+  const token = Symbol();
+  badges.set(tabId,token);
+  try {
+    await Promise.all([
+      chrome.action.setBadgeText({tabId,text:""}),
+      chrome.action.setTitle({tabId,title}),
+      chrome.action.setIcon({tabId,path:iconPaths(pulseFrames[0])}),
+    ]);
+  } catch { await clearBadge(tabId); return; }
+  // Queue each bounded static frame. Navigation, settings changes and warnings
+  // invalidate the token before a later frame may overwrite a new state.
+  for (let i=1;i<pulseFrames.length;i++) {
+    setTimeout(()=>inTab(tabId,async()=>{
+      if(badges.get(tabId)!==token) return;
+      if(i===pulseFrames.length-1) await clearBadge(tabId);
+      else await chrome.action.setIcon({tabId,path:iconPaths(pulseFrames[i])});
+    }),i*pulseStepMs);
+  }
+}
+async function showWarningIcon(tabId) {
+  const p = await read();
+  const title = {en:"BlueWall · Safety warning",zh:"BlueWall · 安全提醒",fr:"BlueWall · Alerte de sécurité",es:"BlueWall · Aviso de seguridad"}[p.locale];
+  badges.set(tabId,Symbol());
+  await Promise.allSettled([
+    chrome.action.setIcon({tabId,path:iconPaths("warning")}),
+    chrome.action.setTitle({tabId,title}),
+    chrome.action.setBadgeBackgroundColor({tabId,color:"#a42a32"}),
+    chrome.action.setBadgeText({tabId,text:"!"}),
   ]);
 }
 async function showBadge(tabId, generation, url, decision) {
+  const epoch = indicatorEpoch;
   const [prefs,paused] = await Promise.all([read(),pausedIds()]);
   const hint = experiment && decision.action==="SILENT" && url.startsWith("https:") &&
     possibleRisk(url,prefs,data,paused,experiment);
   if (broken || (!hint && !eligible(url,decision,data,prefs,paused)) ||
-      !(await enabled()) || generations.get(tabId)!==generation) return;
+      !(await enabled()) || generations.get(tabId)!==generation || epoch!==indicatorEpoch) return;
   const title = hint ? {en:"Experimental AI · Check this address before entering details",
     zh:"实验性 AI 提示 · 输入信息前请核实网址",fr:"IA expérimentale · Vérifiez l’adresse",es:"IA experimental · Comprueba la dirección"}[prefs.locale] : {en:"BlueWall protection is on",zh:"BlueWall 防护已开启",
     fr:"Protection BlueWall activée",es:"Protección de BlueWall activa"}[prefs.locale];
-  const instance = Symbol();
-  badges.set(tabId,instance);
-
-  await Promise.all([
-    chrome.action.setBadgeBackgroundColor({tabId,color:hint?"#985000":"#116345"}),
-    chrome.action.setTitle({tabId,title}),
-    chrome.action.setBadgeText({tabId,text:hint?"?":"ON"}),
-  ]);
-  if (!hint) setTimeout(() => inTab(tabId, async () => {
-    if (badges.get(tabId) === instance) await clearBadge(tabId);
-  }), 7000);
+  if (hint) {
+    badges.set(tabId,Symbol());
+    await Promise.allSettled([
+      chrome.action.setIcon({tabId,path:iconPaths("risk")}),
+      chrome.action.setBadgeBackgroundColor({tabId,color:"#985000"}),
+      chrome.action.setTitle({tabId,title}),
+      chrome.action.setBadgeText({tabId,text:"?"}),
+    ]);
+  } else if (canPulse(Date.now(),pulses.get(tabId))) {
+    pulses.set(tabId,Date.now());
+    await pulse(tabId,title);
+  }
 }
 async function revoke() {
   experiment=false;
@@ -270,7 +315,8 @@ const generations = new Map();
 function begin(d) {
   if (d.frameId === 0 && d.tabId >= 0) {
     generations.set(d.tabId, Symbol());
-    void clearBadge(d.tabId);
+    badges.delete(d.tabId);
+    inTab(d.tabId,()=>clearBadge(d.tabId));
   }
 }
 function listen() {
@@ -295,7 +341,7 @@ function navigate(d) {
   inTab(tab, async () => {
     if (!(await enabled())) return;
     const c = await context(tab);
-    if (c?.ref && d.url === warning(c.ref)) return;
+    if (c?.ref && d.url === warning(c.ref)) { await showWarningIcon(tab); return; }
     if (!decide) return;
     const r = decide(d.url),
       key = r.reason + ":" + r.id;
@@ -372,6 +418,7 @@ permissions.onRemoved.addListener(() => {
 });
 tabs.onRemoved.addListener((tab) => {
   badges.delete(tab);
+  pulses.delete(tab);
   generations.set(tab, Symbol());
   inTab(tab, () => {
     generations.delete(tab);
@@ -405,6 +452,7 @@ runtime.onInstalled.addListener((info) => {
 });
 const ready = serial(async () => {
   // Older Chrome only exposes this method on session. We ship no content scripts.
+  await resetIndicators();
   await listState(await read().catch(() => defaults(data, lang)));
   await local.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" });
   const { prefs, paused = [] } = await local.get(["prefs", "paused"]);
@@ -540,6 +588,14 @@ async function handle(m, s) {
     if (!(await enabled())) await local.remove(["hadAccess","accessLost"]);
     return true;
   }
+  if (settings && m.type === "previewShield" && s.tab?.id != null) {
+    const tab = s.tab.id;
+    inTab(tab,async()=>{
+      await clearBadge(tab);
+      await pulse(tab,"BlueWall · Demo");
+    });
+    return true;
+  }
   if (settings && m.type === "selfTest") {
     if (broken || !decide) throw Error();
     const on = await enabled();
@@ -548,7 +604,15 @@ async function handle(m, s) {
       nav.onHistoryStateUpdated.hasListener(navigate) && nav.onBeforeNavigate.hasListener(begin);
     const rows = reminders(decide, on, listening);
     const blocking = await checkBlocking(data, dnr);
-    return [{name:"demoRules", status:blocking}, ...rows];
+    const p = await read(), list = await listState(p);
+    const { onlineLists, listError } = await local.get(["onlineLists","listError"]);
+    const listStatus = !p.useList || onlineLists !== true ? "demoOff" :
+      listError || ["expiredList","invalidList","failedList"].includes(list.status) ? "demoFail" : "demoEnabled";
+    const aiStatus = !(on && p.advanced && experiment) ? "demoOff" :
+      (possibleRisk("https://verify-wallet-729143.net/",p,data,await pausedIds(),true) &&
+      !possibleRisk("https://www.td.com/",p,data,await pausedIds(),true)) ? "demoPass" : "demoSkipped";
+    return [{name:"demoRules", status:blocking}, ...rows,
+      {name:"demoModel",status:aiStatus},{name:"demoList",status:listStatus}];
   }
   if (settings && m.type === "online" && configured && typeof m.on === "boolean") {
     const prefs = await read();

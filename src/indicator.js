@@ -12,3 +12,15 @@ export function eligible(url, decision, data, prefs, paused) {
     (scope(b)==="global" || areas.includes(scope(b))) &&
     b.hostRules.some(rule=>rule.host === u.hostname));
 }
+
+// Use static, locally packaged images, not animated GIFs or network resources.
+export const pulseFrames = ["pulse1","pulse2","pulse3","pulse4","pulse5","normal"];
+export const pulseStepMs = 220;
+export const pulseCooldownMs = 8000;
+/** @param {string} frame */
+export function iconPaths(frame) {
+  return frame === "normal" ? {16:"16.png",32:"32.png"} :
+    {16:"indicator/"+frame+"-16.png",32:"indicator/"+frame+"-32.png"};
+}
+/** @param {number} now @param {number | undefined} last */
+export function canPulse(now,last) { return last === undefined || now-last >= pulseCooldownMs; }

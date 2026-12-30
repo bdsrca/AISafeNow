@@ -697,6 +697,9 @@ function settings(s) {
     const result = el("div", "", about, "selfResults");
     result.setAttribute("role", "status");
     result.setAttribute("aria-live", "polite");
+    button(t.demoPulse, async () => {
+      try { await send("previewShield"); } catch { result.textContent = t.demoFail; }
+    }, about, "pulsePreview");
     test.click();
   }
   if (key === "about") {

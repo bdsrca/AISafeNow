@@ -66,3 +66,21 @@ test("signed combined list respects pause, region, tamper checks and expiry",asy
   assert.equal((await apply(["CA","US"],false,null,m.expires)).count,0);
   assert.equal(rules.length,0);
 });
+
+
+test("research audit is aggregate only, does not mutate candidates or grant publication",async()=>{
+ const {auditCandidates,researchScore,features}=await import("../maintenance/ai-review.js");
+ const model=(await import("../maintenance/round3.json",{with:{type:"json"}})).default;
+ const report=(await import("../maintenance/round3-report.json",{with:{type:"json"}})).default;
+ assert.equal(model.enabled,false);
+ assert.equal(report.eligibleForClient,false);
+ const inputs=[{hosts:["example.org"],extra:["example.net","example.org"]},{hosts:[],extra:[]}];
+ const before=JSON.stringify(inputs);
+ const result=auditCandidates(inputs);
+ assert.equal(result.examined,2);
+ assert.equal(result.publicationEffect,false);
+ assert.equal(JSON.stringify(inputs),before);
+ assert.deepEqual(Object.keys(result),["examined","high","publicationEffect"]);
+ assert(researchScore("example")>=0&&researchScore("example")<=1);
+ assert.equal(new Set(features("example")).size,features("example").length);
+});

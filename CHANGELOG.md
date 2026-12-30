@@ -1,3 +1,7 @@
+# 1.6.2
+
+Brief per-tab shield pulse replaces the green ON badge. Amber and red shields supplement existing risk and warning cues. Test your protection includes a shield preview, optional AI test and list setting. A third classifier is evaluated offline with broader weak-label samples; only a qualified model may replace the existing opt-in classifier. The daily list review includes aggregate research scoring without changing publication criteria. No added permissions or preference schema changes.
+
 # 1.6.1
 
 The welcome page links to the BlueWall website. Basic blocking is shown in green only when all built-in groups are enabled and protection is healthy. No changes to detection rules, permissions or signed updates.

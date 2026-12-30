@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {eligible} from "../src/indicator.js";
+import {eligible, pulseFrames, pulseStepMs, iconPaths, canPulse} from "../src/indicator.js";
 import {defaults} from "../src/core.js";
 import data from "../src/data.json" with {type:"json"};
 test("indicator only on exact HTTPS hosts with active protection",()=>{
@@ -15,4 +15,18 @@ test("indicator only on exact HTTPS hosts with active protection",()=>{
  assert(!ok(td,"SILENT",{...prefs,regions:["US"]}));
  assert(!ok(td,"SILENT",{...prefs,disabledBrandIds:["td"]}));
  assert(!ok(td,"SILENT",prefs,["bank"]));
+});
+
+test("finite pulse uses static packaged frame paths and cooldown",()=>{
+ assert.equal(pulseFrames.length,6);
+ assert.equal(pulseFrames.at(-1),"normal");
+ assert.equal(pulseStepMs*5,1100);
+ for(const frame of [...pulseFrames,"risk","warning"]){
+  const paths=iconPaths(frame);
+  assert.deepEqual(Object.keys(paths),["16","32"]);
+  assert(Object.values(paths).every(x=>x.endsWith(".png")&&!x.includes("://")));
+ }
+ assert(canPulse(0,undefined));
+ assert(!canPulse(7999,0));
+ assert(canPulse(8000,0));
 });

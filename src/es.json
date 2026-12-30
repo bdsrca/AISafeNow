@@ -23,7 +23,7 @@
   "demoSkipped": "Sin aviso",
   "demoEnabled": "Activo, sin probar",
   "demoHint": "Revisa el nivel, las regiones y las excepciones. El nivel recomendado activa los avisos con tu permiso.",
-  "demoNote": "Simulación local sin abrir páginas. Comprueba reglas básicas activas y decisiones de aviso. No prueba la redirección ni las actualizaciones.",
+  "demoNote": "Simulación local sin abrir páginas. Comprueba reglas y avisos, no redirecciones ni actualizaciones en línea. Fija BlueWall para ver el escudo.",
   "level": "Nivel de protección",
   "levelBasic": "Básico",
   "levelRecommended": "Recomendado",
@@ -214,5 +214,8 @@
   "TAX": "No compartas tus datos fiscales aquí.",
   "TAX_HELP": "Esta dirección podría imitar a la agencia tributaria. Comprueba el reembolso o la deuda en el sitio oficial.",
   "TRANSFER": "Revisa la transferencia en la app de tu banco.",
-  "TRANSFER_HELP": "Esta dirección podría imitar a un servicio de pago. No ingreses tu contraseña bancaria ni códigos aquí."
+  "TRANSFER_HELP": "Esta dirección podría imitar a un servicio de pago. No ingreses tu contraseña bancaria ni códigos aquí.",
+  "demoPulse": "Vista previa del escudo",
+  "demoModel": "Protección IA",
+  "demoList": "Ajuste de actualización de lista"
 }

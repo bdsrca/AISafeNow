@@ -140,7 +140,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert p.evaluate("chrome.runtime.sendMessage({type:'continue',url:'https://example.org/'})") is None
  p.locator('.access').click();p.locator('[data-level=Recommended]').click();prompt(p,False);assert not allow()
  menu(p,'demoRun')
- expect(p.locator('.checkRow[data-status=demoOff]')).to_have_count(8)
+ expect(p.locator('.checkRow[data-status=demoOff]')).to_have_count(10)
  expect(p.locator('.checkRow[data-status=demoPass]')).to_have_count(1)
  add(p,4,['demo.example'])
  add(p,3,['demo.example'])
@@ -199,23 +199,37 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert w.evaluate("chrome.storage.local.get(['warningTotal','prefs','listAttempt'])")==before
  assert p.locator('.selfResults').evaluate("el=>getComputedStyle(el).position==='static' && el.getBoundingClientRect().top>=document.querySelector('.selfTest').getBoundingClientRect().bottom")
  shot(p,'self-test')
- q.goto('https://www.td.com/')
+ # Observe actual browser action title and badge, plus packaged frames.
  def badge():
   return w.evaluate("async()=>{const tabs=await chrome.tabs.query({});return Promise.all(tabs.map(t=>chrome.action.getBadgeText({tabId:t.id})))}")
- for _ in range(30):
-  if 'ON' in badge():break
-  p.wait_for_timeout(100)
- assert 'ON' in badge()
- p.bring_to_front();p.wait_for_timeout(5400)
- assert 'ON' in badge()
- q.bring_to_front();q.wait_for_timeout(300)
- assert 'ON' in badge()
- q.wait_for_timeout(7200)
- assert 'ON' not in badge()
- q.reload();q.wait_for_timeout(500)
- assert 'ON' in badge()
- q.goto('https://example.org/');p.wait_for_timeout(300)
- assert 'ON' not in badge()
+ def titles():
+  return w.evaluate("async()=>{const tabs=await chrome.tabs.query({});return Promise.all(tabs.map(t=>chrome.action.getTitle({tabId:t.id})))}")
+ p.locator('.pulsePreview').click()
+ for _ in range(20):
+  if 'BlueWall · Demo' in titles():break
+  p.wait_for_timeout(50)
+ assert 'BlueWall · Demo' in titles() and 'ON' not in badge()
+ p.wait_for_timeout(1400)
+ assert 'BlueWall · Demo' not in titles()
+ q.bring_to_front();q.goto('https://www.td.com/')
+ for _ in range(20):
+  if 'BlueWall protection is on' in titles():break
+  q.wait_for_timeout(50)
+ assert 'BlueWall protection is on' in titles() and 'ON' not in badge()
+ q.wait_for_timeout(1400)
+ assert 'BlueWall protection is on' not in titles()
+ q.reload();q.wait_for_timeout(200)
+ assert 'BlueWall protection is on' not in titles()
+ q.goto('https://example.org/');q.wait_for_timeout(200)
+ assert 'BlueWall protection is on' not in titles()
+ q.wait_for_timeout(7500)
+ q.goto('https://www.td.com/')
+ for _ in range(20):
+  if 'BlueWall protection is on' in titles():break
+  q.wait_for_timeout(50)
+ assert 'BlueWall protection is on' in titles()
+ q.goto('https://example.org/');q.wait_for_timeout(1400)
+ assert 'BlueWall protection is on' not in titles() and 'ON' not in badge()
  home(p)
  p.locator('.access').click();shot(p,'level-picker')
  p.locator('[data-level=Advanced]').click()
@@ -235,6 +249,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert '?' not in badge()
  home(p)
  q.bring_to_front();pause(q,remote)
+ for _ in range(20):
+  if '!' in badge():break
+  q.wait_for_timeout(50)
+ assert '!' in badge() and '?' not in badge()
  btnContinue=btn(q,'I arranged this. Continue once')
  expect(btnContinue).to_be_disabled()
  assert not q.evaluate("chrome.runtime.sendMessage({type:'continue'})")

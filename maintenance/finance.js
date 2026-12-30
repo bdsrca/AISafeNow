@@ -1,3 +1,4 @@
+import { auditCandidates } from "./ai-review.js";
 import { extendedTarget } from "../src/screen.js";
 import { expandedChannel, extraLimit, sizeLimit } from "../src/auto-policy.js";
 // Only fetch fixed GitHub projects. Never resolve or visit an indicator.
@@ -171,6 +172,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log("Source review due in",daysLeft,"days");
     if(daysLeft<=14) console.log("::warning::Review source permissions within "+daysLeft+" days");
     const results = checkedSources(await Promise.allSettled(providers.map(p => collect(p,now))));
+    // Shadow review only: a failed or high score cannot add or remove a host.
+    try { console.log("AI research audit", JSON.stringify(auditCandidates(results))); }
+    catch { console.log("AI research audit unavailable; established review unchanged"); }
     const plan = combine(results,await previousList(),previous,now);
     console.log("Combined exact hosts", plan.count, "expires", new Date(plan.expires).toISOString());
     const priorExpanded = await previousList(3);
