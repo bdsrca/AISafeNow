@@ -974,8 +974,15 @@ async function render() {
       }
       para(t.basicNote, hero);
       const bar = el("nav", "", main, "bar");
-      link(broken ? t.fault : basic, "settings.html", bar).className = "basic";
-      link(t.links, "links.html", bar).className = "official";
+      const basicReady =
+        !broken && !s.degraded && active && s.live.length === groups.length;
+      link(
+        broken ? t.fault : s.degraded ? t.degraded : basic,
+        "settings.html",
+        bar,
+      ).className = basicReady ? "basic basicOn" : "basic";
+      link(t.website, "https://getbluewall.github.io/", bar).className =
+        "official";
       link(t.help, "help.html", bar).className = "emergency";
       if (!active && !s.count) para(t.empty);
       el("footer", "BlueWall " + version + " · " + t.free);

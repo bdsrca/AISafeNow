@@ -111,9 +111,21 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  p=next(p for p in c.pages if p.url==base+'welcome.html')
  assert not allow()
  assert p.locator('.primary').bounding_box()['y']<664
+ expect(p.locator('.bar .basic')).to_have_text('Basic blocking is on')
+ expect(p.locator('.bar .basic')).to_have_class('basic basicOn')
+ assert p.locator('.bar .basic').evaluate('e=>getComputedStyle(e).color')=='rgb(19, 91, 70)'
+ expect(p.locator('.bar .official')).to_have_text('BlueWall website')
+ expect(p.locator('.bar .official')).to_have_attribute('href','https://getbluewall.github.io/')
+ expect(p.locator('.bar .official')).to_have_attribute('rel','noopener noreferrer')
  shot(p,'en-welcome')
  expect(p.locator('header button')).to_have_count(0)
- localeTo(p,'zh');shot(p,'zh-welcome');localeTo(p,'en')
+ localeTo(p,'zh')
+ expect(p.locator('.bar .official')).to_have_text('BlueWall 官网')
+ shot(p,'zh-welcome')
+ for locale,label in [('fr','Site officiel BlueWall'),('es','Sitio oficial de BlueWall')]:
+  localeTo(p,locale)
+  expect(p.locator('.bar .official')).to_have_text(label)
+ localeTo(p,'en')
  p.close()
  p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status div.metric span')).to_have_text(['Active rules','34','Warnings shown','0'])
  expect(p.locator('.status strong')).to_have_text('Protection level')
@@ -162,6 +174,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert len([x for x in hits if '/local/' in x])==len(hosts)+2
  menu(p,'groups');p.locator('.group').first.click();confirm(p)
  expect(p.locator('.group').first).to_have_attribute('aria-checked','false')
+ welcome=c.new_page();welcome.goto(base+'welcome.html')
+ expect(welcome.locator('.bar .basic')).not_to_have_class('basic basicOn')
+ assert welcome.locator('.bar .basic').evaluate('e=>getComputedStyle(e).color')!='rgb(19, 91, 70)'
+ welcome.close()
  q.goto(local('easyweb.td.com.verify.secure-726.org')+'/paused')
  assert len(w.evaluate('chrome.declarativeNetRequest.getDynamicRules()'))==1
  p.locator('.group').first.click()
