@@ -1,7 +1,7 @@
 {
   "aiLabel": "AI protection",
   "aiRequires": "Advanced protection required.",
-  "aiHint": "Checks addresses on this device without using the internet.",
+  "aiHint": "Local Predictive AI model helps protect",
   "aiWarning": "AI protection is experimental and may flag legitimate sites. An orange ? appears in the toolbar. It won’t block pages. Turn it on?",
   "PAYMENT_RISK": "Check before paying",
   "PAYMENT_RISK_HELP": "This address may imitate a familiar service. Confirm the charge or refund in your usual app.",

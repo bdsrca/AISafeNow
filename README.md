@@ -38,7 +38,7 @@ The popup counts days with confirmed protection, active rules and warnings shown
 
 ## The green ON badge
 
-Pin SafeNOW in Chrome to see the per-tab toolbar indicator. With reminders enabled, SafeNOW shows it on selected HTTPS banking, government and account hosts when the corresponding group is active and no warning takes priority. It stays on while the eligible page is open and clears on navigation. It describes SafeNOW’s status. It does not certify the site, a transaction or a message. No badge on other sites is normal.
+Pin SafeNOW in Chrome to see the per-tab toolbar indicator. With reminders enabled, SafeNOW shows it on selected HTTPS banking, government and account hosts when the corresponding group is active and no warning takes priority. It appears for about seven seconds when you visit or return to a matching tab. Protection continues after the badge disappears. It describes SafeNOW’s status. It does not certify the site, a transaction or a message. No badge on other sites is normal.
 
 ## Check your setup
 
@@ -50,7 +50,7 @@ Open **Settings → Test your protection**. SafeNOW runs fixed examples through 
 
 We’re still testing SafeNOW, so it’s not on the Chrome Web Store yet. You’ll need desktop Chrome 121 or newer.
 
-1. Unzip `SafeNOW-Chrome-v1.5.0.zip`.
+1. Unzip `SafeNOW-Chrome-v1.5.1.zip`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder containing `manifest.json`.
 
