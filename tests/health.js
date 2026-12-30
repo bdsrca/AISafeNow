@@ -21,3 +21,17 @@ test("typos need a second action, and never create a blocking rule",()=>{
     assert.equal(f("https://"+h).action,"SILENT",h);
   assert.equal(compile(data,{...p,regions:["US"]})("https://scotibank-refundclaim.net").action,"SILENT");
 });
+
+import {possibleRisk} from "../src/experiment.js";
+test("second model requires explicit consent, Advanced and independent signals",()=>{
+ const prefs={...defaults(data),advanced:true};
+ const url="https://verify-wallet-729143.net/";
+ assert(possibleRisk(url,prefs,data,[],true));
+ assert(!possibleRisk(url,prefs,data,[],false));
+ assert(!possibleRisk(url,{...prefs,advanced:false},data,[],true));
+ assert(!possibleRisk(url,prefs,data,["account"],true));
+ assert(!possibleRisk("https://example.org/?verify-wallet-729143",prefs,data,[],true));
+ assert(!possibleRisk(url,{...prefs,personalLists:{...prefs.personalLists,trust:["verify-wallet-729143.net"]}},data,[],true));
+ for(const b of data.brands) for(const r of b.hostRules)
+   assert(!possibleRisk("https://"+r.host,prefs,data,[],true));
+});

@@ -34,7 +34,7 @@ In 1.3, reminders can also flag a lookalike sign-in address or a suspicious AI i
 
 Open Settings and choose **Basic**, **Recommended** or **Advanced**. Basic uses blocking rules without reading the addresses you open. Recommended adds local reminders with your permission. Advanced adds stricter rules and a five-second wait before continuing from a remote access or device sign-in warning. List updates have a separate switch.
 
-The popup counts days with confirmed protection, active rules and warnings shown. It can’t tell how many scams were stopped. The [offline model experiment](docs/MODEL.md) raised too many false alarms and is excluded from the extension.
+The popup counts days with confirmed protection, active rules and warnings shown. It can’t tell how many scams were stopped. The first model remains excluded. The [second model](docs/1.5.md) is off by default. Select Advanced, open Advanced settings and review the warning to try it. A high score plus independent cues can show an amber ? without blocking or redirecting. Pin the icon to see it.
 
 ## The green ON badge
 

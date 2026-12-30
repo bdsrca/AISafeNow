@@ -201,6 +201,20 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  p.locator('.access').click();shot(p,'level-picker')
  p.locator('[data-level=Advanced]').click()
  expect(p.locator('.access')).to_have_attribute('data-current','levelAdvanced')
+ menu(p,'advanced')
+ opt=p.locator('.aiToggle')
+ expect(opt).to_have_attribute('aria-checked','false')
+ opt.click();p.keyboard.press('Escape')
+ expect(opt).to_have_attribute('aria-checked','false')
+ opt.click();confirm(p);expect(opt).to_have_attribute('aria-checked','true')
+ q.goto('https://verify-wallet-729143.net/')
+ for _ in range(30):
+  if '?' in badge():break
+  p.wait_for_timeout(100)
+ assert '?' in badge() and q.url=='https://verify-wallet-729143.net/'
+ p.bring_to_front();opt.click();expect(opt).to_have_attribute('aria-checked','false')
+ assert '?' not in badge()
+ home(p)
  q.bring_to_front();pause(q,remote)
  btnContinue=btn(q,'I arranged this. Continue once')
  expect(btnContinue).to_be_disabled()

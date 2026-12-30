@@ -609,6 +609,13 @@ function settings(s) {
       },
       t.strictInfo,
     ).classList.add("strict");
+    const modelSwitch = toggle(card,t.aiLabel,!!s.experiment,async()=>{
+      if (!s.experiment && !(await ask(t.aiWarning))) return;
+      await send("ai",{on:!s.experiment});
+      await render();
+    }, s.level==="levelAdvanced" ? t.aiHint : t.aiRequires);
+    modelSwitch.classList.add("aiToggle");
+    modelSwitch.disabled = s.level!=="levelAdvanced" || s.broken;
     route(card, "groups", s.live.length + " / 4");
     toggle(card, t.remoteHelp, remote, async () => {
       if (!s.on) {
