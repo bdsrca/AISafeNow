@@ -1,3 +1,7 @@
+# 1.6.1
+
+The welcome page links to the BlueWall website. Basic blocking is shown in green only when all built-in groups are enabled and protection is healthy. No changes to detection rules, permissions or signed updates.
+
 # 1.6.0
 
 SafeNOW is now BlueWall. Localized names, updated privacy information and a two-tone wordmark. No changes to permissions, storage keys, signed feeds, model or detection rules.

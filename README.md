@@ -56,7 +56,7 @@ BlueWall is available as an unlisted Chrome Web Store extension. [Add to Chrome 
 
 For development or manual testing, you can also load an unpacked copy:
 
-1. Unzip `BlueWall-Chrome-v1.6.0.zip`.
+1. Unzip `BlueWall-Chrome-v1.6.1.zip`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder containing `manifest.json`.
 

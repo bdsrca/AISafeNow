@@ -326,6 +326,13 @@ footer {
   vertical-align: middle;
 }
 .basic:before {
+  content: "ⓘ";
+}
+.welcome .bar a.basicOn {
+  color: #135b46;
+  font-weight: 600;
+}
+.basic.basicOn:before {
   content: "✓";
 }
 .official:before {
