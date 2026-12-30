@@ -14,7 +14,7 @@ def historical(temp,latest=False,rename=False):
   work=Path(temp)/version
   work.mkdir()
   archive=work/'source.zip'
-  subprocess.run(['git','archive','--format=zip','-o',str(archive),pin,'src',*(['maintenance'] if latest else []),'generator.js','build.js','pack.py','package-lock.json','package.json','approved.sha256'],check=True)
+  subprocess.run(['git','archive','--format=zip','-o',str(archive),pin,'src',*(['maintenance'] if latest else []),*(['LICENSE'] if rename else []),'generator.js','build.js','pack.py','package-lock.json','package.json','approved.sha256'],check=True)
   with zipfile.ZipFile(archive) as z:z.extractall(work)
   (work/'node_modules').symlink_to(Path('node_modules').resolve())
   subprocess.run(['npm','run','package'],cwd=work,check=True)
