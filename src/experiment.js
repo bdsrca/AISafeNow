@@ -25,5 +25,5 @@ export function possibleRisk(url, prefs, data, paused, consent) {
       !words.some(x=>["billing","refund","payment","wallet","fraud","suspended"].includes(x))) return false;
   if (data.brands.some(b=>b.hostRules.some(r=>suffix(r.host).domain===s.domain)) ||
       data.sensitive.some(r=>suffix(r.host).domain===s.domain)) return false;
-  return score(label)>=0.98;
+  return score(label)>=0.99;
 }

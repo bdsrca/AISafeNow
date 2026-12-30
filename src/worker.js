@@ -245,13 +245,17 @@ async function showBadge(tabId, generation, url, decision) {
   const title = hint ? {en:"Experimental AI · Check this address before entering details",
     zh:"实验性 AI 提示 · 输入信息前请核实网址",fr:"IA expérimentale · Vérifiez l’adresse",es:"IA experimental · Comprueba la dirección"}[prefs.locale] : {en:"SafeNOW protection is on",zh:"SafeNOW 防护已开启",
     fr:"Protection SafeNOW activée",es:"Protección de SafeNOW activa"}[prefs.locale];
-  badges.set(tabId,generation);
+  const instance = Symbol();
+  badges.set(tabId,instance);
 
   await Promise.all([
     chrome.action.setBadgeBackgroundColor({tabId,color:hint?"#985000":"#116345"}),
     chrome.action.setTitle({tabId,title}),
     chrome.action.setBadgeText({tabId,text:hint?"?":"ON"}),
   ]);
+  if (!hint) setTimeout(() => inTab(tabId, async () => {
+    if (badges.get(tabId) === instance) await clearBadge(tabId);
+  }), 7000);
 }
 async function revoke() {
   experiment=false;

@@ -946,3 +946,56 @@ dialog.levelDialog { width: min(31rem, 94vw); padding: 18px; max-height: 90vh; o
 
 
 .popup .status a.health {display:block;padding:12px 0;color:#834100;line-height:1.45;}
+
+.popup header a {
+  background:#103c50;
+  color:white;
+  font-weight:600;
+  padding:9px 16px;
+  border-radius:12px;
+}
+.popup header a:hover { background:#075e66; }
+.settings header .pick { margin:0; width:auto; }
+.settings header select.language {
+  width:auto;
+  padding:8px 12px;
+  border:1px solid #b8d1d7;
+  border-radius:12px;
+  background:#fff;
+  color:#103c50;
+}
+.shieldArt {
+  position:relative;
+  display:grid;
+  place-items:center;
+  height:88px;
+  margin:6px auto -10px;
+  background:radial-gradient(ellipse 88px 45px,#bdfff1,transparent);
+  overflow:hidden;
+}
+.shieldArt img { width:60px; z-index:1; }
+.shieldArt::before,.shieldArt::after {
+  content:"";
+  position:absolute;
+  width:68px;
+  height:68px;
+  border:1px solid #1ac7af;
+  border-radius:50%;
+  opacity:0;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .shieldArt.reveal img { animation:shieldRise 4s both; }
+  .shieldArt.reveal::before { animation:shieldWave 2.7s .25s; }
+  .shieldArt.reveal::after { animation:shieldWave 2.7s 1.25s; }
+}
+@keyframes shieldRise {
+  0% { transform:translateY(10px) scale(.8);opacity:.15 }
+  24% { transform:translateY(-2px) scale(1.03);opacity:1 }
+  52% { filter:drop-shadow(0 4px 7px #1ac7af77) }
+  100% { transform:none;filter:none }
+}
+@keyframes shieldWave {
+  0% { transform:scale(.78);opacity:0 }
+  26% { opacity:.75 }
+  100% { transform:scale(1.32);opacity:0 }
+}
