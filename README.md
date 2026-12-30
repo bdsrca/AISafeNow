@@ -1,5 +1,7 @@
 # BlueWall – Scam & Phishing Protection
 
+[Official website](https://getbluewall.github.io/) · [Install from Chrome Web Store](https://chromewebstore.google.com/detail/phbnegakgmgnhcgidnnaplgnokhcgmfn) · [Help & feedback](https://getbluewall.github.io/#help)
+
 Previously SafeNOW. To upgrade an unpacked copy, replace the files in the same folder and click **Reload** in Chrome. Keep the existing extension installed. A separate Web Store installation may have a different ID and will not automatically share these settings.
 
 It’s easy to spot a fake delivery text when you’re not expecting a package. It’s a lot harder when you’ve been waiting all week for one.
@@ -50,7 +52,9 @@ Open **Settings → Test your protection**. BlueWall runs fixed examples through
 
 ## Try BlueWall
 
-We’re still testing BlueWall, so it’s not on the Chrome Web Store yet. You’ll need desktop Chrome 121 or newer.
+BlueWall is available as an unlisted Chrome Web Store extension. [Add to Chrome — Free](https://chromewebstore.google.com/detail/phbnegakgmgnhcgidnnaplgnokhcgmfn). You’ll need desktop Chrome 121 or newer.
+
+For development or manual testing, you can also load an unpacked copy:
 
 1. Unzip `BlueWall-Chrome-v1.6.0.zip`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
