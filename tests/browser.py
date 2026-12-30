@@ -85,7 +85,6 @@ def menu(p,id):
  expect(p.locator('.detail')).to_have_attribute("data-view",id)
 def localeTo(p,code):
  settings=p.url.startswith(base+"settings")
- if settings:menu(p,"about")
  p.locator("select.language").select_option(code)
  expect(p.locator("html")).to_have_attribute("lang","zh-CN" if code=="zh" else code)
  if settings:home(p)
@@ -194,6 +193,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  p.bring_to_front();p.wait_for_timeout(5400)
  assert 'ON' in badge()
  q.bring_to_front();q.wait_for_timeout(300)
+ assert 'ON' in badge()
+ q.wait_for_timeout(7200)
+ assert 'ON' not in badge()
+ q.reload();q.wait_for_timeout(500)
  assert 'ON' in badge()
  q.goto('https://example.org/');p.wait_for_timeout(300)
  assert 'ON' not in badge()

@@ -443,6 +443,7 @@ const parents = {
 };
 const offsets = {};
 let returning = "";
+let shieldPlayed = false;
 function settings(s) {
   const key = Object.hasOwn(parents, location.hash.slice(1))
     ? location.hash.slice(1)
@@ -700,7 +701,6 @@ function settings(s) {
   }
   if (key === "about") {
     const about = panel(detail);
-    language(about);
     para("SafeNOW " + version + " · " + t.free, about);
     for (const text of [
       t.license,
@@ -876,10 +876,10 @@ async function render() {
   main.replaceChildren();
   const header = el("header");
   const logo = el("img", "", header);
-  logo.src = "mark.svg";
+  logo.src = "128.png";
   logo.alt = "";
   el("strong", "SafeNOW", header);
-  if (["welcome", "warning"].includes(page)) language(header);
+  if (["welcome", "warning", "settings"].includes(page)) language(header);
   if (page === "warning") return warning(attempt);
   if (page !== "popup")
     title(
@@ -982,6 +982,13 @@ async function render() {
     }
     if (page === "popup") {
       link(t.settings, "settings.html", header);
+      const art = el("div", "", main, "shieldArt");
+      art.setAttribute("aria-hidden","true");
+      const shield = el("img", "", art);
+      shield.src = "128.png";
+      shield.alt = "";
+      if (!shieldPlayed) art.classList.add("reveal");
+      shieldPlayed = true;
       title(
         broken ? t.fault : s.on ? t.on : !active && !s.count && !s.list.count ? t.empty : t.off,
       );
