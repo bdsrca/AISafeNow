@@ -33,3 +33,5 @@ The warning total is a single integer, updated once per visible warning context,
 本地只新增提醒总次数，不记录浏览网址、提醒时间或用户标识。同一次提醒刷新不重复计数。清除个人数据可重置统计。实验模型未打包，训练不使用用户浏览数据。
 
 The 1.5 health check remembers whether reminders were authorized and whether access was lost. Those flags and the tab indicator do not store a browsing log. Clear personal data resets both flags.
+
+Advanced users can separately opt into local model hints. Only a boolean consent flag is saved. Domain labels are scored in memory and never sent to an AI service.

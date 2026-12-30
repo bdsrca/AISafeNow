@@ -1,4 +1,8 @@
 {
+  "aiLabel": "Local AI (experimental)",
+  "aiRequires": "Advanced protection required.",
+  "aiHint": "Optional amber ? on suspicious addresses. No automatic blocking.",
+  "aiWarning": "This model flagged 34 of 214 official domain labels in testing. It can be wrong. With extra checks, it shows an amber ? in the toolbar only. Addresses stay on this device. Enable it?",
   "PAYMENT_RISK": "Check before paying",
   "PAYMENT_RISK_HELP": "This address may imitate a familiar service. Confirm the charge or refund in your usual app.",
   "accessNotice": "Reminders lost access. Review protection level.",

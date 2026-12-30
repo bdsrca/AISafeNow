@@ -1,4 +1,8 @@
 {
+  "aiLabel": "IA local experimental",
+  "aiRequires": "Requiere protección avanzada.",
+  "aiHint": "Aviso con ? naranja, sin bloqueo automático.",
+  "aiWarning": "El modelo solo marcó por error 34 de 214 nombres oficiales. Tras comprobaciones adicionales solo aparece un ? naranja en la barra. Las direcciones se quedan en el dispositivo. ¿Activar?",
   "PAYMENT_RISK": "Verifica antes de pagar",
   "PAYMENT_RISK_HELP": "Esta dirección podría imitar un servicio conocido. Revisa el pago en tu aplicación habitual.",
   "accessNotice": "Acceso retirado. Revisa el nivel de protección.",

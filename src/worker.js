@@ -1,3 +1,4 @@
+import { possibleRisk } from "./experiment.js";
 import { eligible } from "./indicator.js";
 import { reminders, checkBlocking } from "./check.js";
 import { level, warnings, waitUntil } from "./levels.js";
@@ -28,6 +29,7 @@ const page = (name) => runtime.getURL(name + ".html");
 const warning = (ref) => page("warning") + "#" + ref;
 const read = async () =>
   migrate((await local.get("prefs")).prefs, data, chrome.i18n.getUILanguage());
+let experiment = false;
 let decide,
   broken = false;
 const personal = async () =>
@@ -114,6 +116,10 @@ async function save(p, paused = undefined) {
       (await listState(p)).status === "failedList"
     )
       throw Error();
+    if (!p.advanced) {
+      experiment=false;
+      await local.remove("aiOptIn");
+    }
     decide = compile(data, p, paused ?? before);
     broken = false;
     for (const {id} of await tabs.query({active:true})) if (id!=null) refreshIndicator(id);
@@ -207,7 +213,7 @@ const badges = new Map();
 // too, without keeping addresses or requiring the tabs permission.
 async function resetIndicators() {
   await Promise.allSettled((await tabs.query({})).map(async ({id})=>{
-    if (id != null && (badges.has(id) || await chrome.action.getBadgeText({tabId:id}) === "ON"))
+    if (id != null && (badges.has(id) || ["ON","?"].includes(await chrome.action.getBadgeText({tabId:id}))))
       await clearBadge(id);
   }));
 }
@@ -232,19 +238,24 @@ async function clearBadge(tabId) {
 }
 async function showBadge(tabId, generation, url, decision) {
   const [prefs,paused] = await Promise.all([read(),pausedIds()]);
-  if (broken || !eligible(url,decision,data,prefs,paused) ||
+  const hint = experiment && decision.action==="SILENT" && url.startsWith("https:") &&
+    possibleRisk(url,prefs,data,paused,experiment);
+  if (broken || (!hint && !eligible(url,decision,data,prefs,paused)) ||
       !(await enabled()) || generations.get(tabId)!==generation) return;
-  const title = {en:"SafeNOW protection is on",zh:"SafeNOW 防护已开启",
+  const title = hint ? {en:"Experimental AI · Check this address before entering details",
+    zh:"实验性 AI 提示 · 输入信息前请核实网址",fr:"IA expérimentale · Vérifiez l’adresse",es:"IA experimental · Comprueba la dirección"}[prefs.locale] : {en:"SafeNOW protection is on",zh:"SafeNOW 防护已开启",
     fr:"Protection SafeNOW activée",es:"Protección de SafeNOW activa"}[prefs.locale];
   badges.set(tabId,generation);
 
   await Promise.all([
-    chrome.action.setBadgeBackgroundColor({tabId,color:"#116345"}),
+    chrome.action.setBadgeBackgroundColor({tabId,color:hint?"#985000":"#116345"}),
     chrome.action.setTitle({tabId,title}),
-    chrome.action.setBadgeText({tabId,text:"ON"}),
+    chrome.action.setBadgeText({tabId,text:hint?"?":"ON"}),
   ]);
 }
 async function revoke() {
+  experiment=false;
+  await local.remove("aiOptIn");
   await resetIndicators();
   generations.clear();
   await session.clear();
@@ -296,7 +307,7 @@ function navigate(d) {
     if (!["WARN", "PAUSE"].includes(r.action)) {
       if (r.action !== "SILENT" || !d.url.startsWith("https:")) return;
       const hostname = new URL(d.url).hostname;
-      if (data.brands.some(b=>b.hostRules.some(rule=>rule.host===hostname)))
+      if (experiment || data.brands.some(b=>b.hostRules.some(rule=>rule.host===hostname)))
         await showBadge(tab,generation,d.url,r);
       return;
     }
@@ -401,6 +412,7 @@ const ready = serial(async () => {
   decide = compile(data, p, next);
   await syncRules(p);
   if (await enabled()) {
+    experiment = p.advanced && (await local.get("aiOptIn")).aiOptIn === true;
     listen();
     for (const k of Object.keys(await session.get(null))) await context(k);
   } else await revoke();
@@ -477,6 +489,7 @@ async function snapshot() {
     active,
     days: record?.days || 0,
     warningTotal: warnings(warningTotal),
+    experiment: on && experiment && prefs.advanced,
     level: level(on, prefs.advanced),
     rulesTotal: fault || list.count == null ? null :
       basic.length + liveSets.filter(id => id.startsWith("adv_")).length + actual.length + list.count,
@@ -509,6 +522,15 @@ async function handle(m, s) {
   ) {
     refresh();
     return snapshot();
+  }
+  if (settings && m.type === "ai" && typeof m.on==="boolean") {
+    if (m.on && (!(await enabled()) || !(await read()).advanced || broken)) throw Error();
+    if (m.on) await local.set({aiOptIn:true});
+    else await local.remove("aiOptIn");
+    experiment=m.on;
+    await resetIndicators();
+    for(const {id} of await tabs.query({active:true})) if(id!=null) refreshIndicator(id);
+    return true;
   }
   if (settings && m.type === "basicChosen") {
     if (!(await enabled())) await local.remove(["hadAccess","accessLost"]);
