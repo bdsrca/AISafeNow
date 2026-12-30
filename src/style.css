@@ -1002,3 +1002,5 @@ dialog.levelDialog { width: min(31rem, 94vw); padding: 18px; max-height: 90vh; o
 
 header strong {color:#103C50}
 header strong .wall {color:#007970}
+header img {transform:scale(1.25)}
+.shieldArt img {width:80px}

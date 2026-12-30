@@ -115,8 +115,8 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  old_manifest=w.evaluate('chrome.runtime.getManifest()')
  assert old_manifest['version']=='1.5.1'
  page=c.new_page();page.goto(base+'settings.html');page.locator('.access').wait_for()
- seed['catalogVersion']='1.5.1'
- w.evaluate('x=>chrome.storage.local.set(x)',dict(prefs=seed,paused=['bank']))
+ seed.update(catalogVersion='1.5.1',useList=True)
+ w.evaluate("x=>chrome.storage.local.set({...x,listAttempt:Date.now()})",dict(prefs=seed,paused=['bank'],onlineLists=True))
  c.close()
  unpack(folder)
  c,w=start();check_worker(w)
@@ -129,5 +129,6 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  saved=prefs()['prefs']
  assert saved['catalogVersion']==current['version'] and all(saved[k]==v for k,v in seed.items() if k!='catalogVersion')
  assert prefs()['paused']==['bank']
+ assert prefs()['onlineLists'] is True
  c.close()
  print('SafeNOW 1.5.1 to BlueWall upgrade preserved settings and permissions')
