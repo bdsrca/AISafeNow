@@ -136,7 +136,8 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  folder=tmp+'/ext';unpack(folder)
  for path in [Path(folder)/'ui.js',Path(folder)/json.loads((Path(folder)/'manifest.json').read_text())['background']['service_worker']]:
   s=path.read_text()
-  assert s.count('region:"US"')==10
+  expected=sum(b['region']=='US' for b in json.loads(Path('src/data.json').read_text())['brands'])
+  assert expected>=10 and s.count('region:"US"')==expected
   path.write_text(s.replace('region:"US"','region:"unavailable"'))
  launch()
  expect(p.locator('.region')).to_have_value('CA')
