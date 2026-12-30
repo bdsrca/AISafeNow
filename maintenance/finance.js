@@ -25,8 +25,21 @@ const providers = [
       "phishing-domains-ACTIVE2.txt"], min: 300000, max: 520000 },
 ];
 async function read(url, limit = 65536) {
+  for(let attempt=0;attempt<2;attempt++){
+    try { return await request(url,limit); }
+    catch(err) {
+      if(attempt || !["TypeError","TimeoutError","Transient"].includes(err.name)) throw err;
+      await new Promise(resolve=>setTimeout(resolve,1500));
+    }
+  }
+}
+async function request(url,limit) {
   const r = await fetch(url, { redirect: "error", credentials: "omit",
     headers: { "User-Agent": "SafeNOW-list-review" }, signal: AbortSignal.timeout(45000) });
+  if (r.status >= 500) {
+    await r.body?.cancel();
+    throw Object.assign(Error("Upstream temporarily unavailable"),{name:"Transient"});
+  }
   assert(r.status === 200 && r.body && Number(r.headers.get("content-length")) <= limit);
   let bytes = 0;
   const chunks = [];
@@ -133,6 +146,19 @@ export function expand(plan, results, previous) {
   assert(withinScope(m) && Buffer.byteLength(JSON.stringify(m)) <= sizeLimit(m));
   return m;
 }
+export function checkedSources(outcomes) {
+  assert(outcomes.some(x=>x.status==="fulfilled"),"All sources unavailable");
+  return outcomes.map((x,i)=>{
+    if(x.status==="fulfilled") return x.value;
+    // Missing contributions are never carried forward or re-signed.
+    console.log(providers[i].repo,"excluded after failed checks");
+    return {sha:"unavailable",digest:"none",hosts:[],extra:[]};
+  });
+}
+export function checkDrop(previous,next) {
+  if(previous.entries.length>=10)
+    assert(next.entries.length*100 >= previous.entries.length*65,"Unexpected list contraction");
+}
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [, , command, path] = process.argv;
   const previous = await previousList(true);
@@ -141,10 +167,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const policy = registry.find(s => s.id === source);
     assert(licensed(policy) && now >= Date.parse(policy.checkedAt) &&
       now - Date.parse(policy.checkedAt) < 90*day, "Review source terms");
-    const results = await Promise.all(providers.map(p => collect(p,now)));
+    const daysLeft = Math.ceil((Date.parse(policy.checkedAt)+90*day-now)/day);
+    console.log("Source review due in",daysLeft,"days");
+    if(daysLeft<=14) console.log("::warning::Review source permissions within "+daysLeft+" days");
+    const results = checkedSources(await Promise.allSettled(providers.map(p => collect(p,now))));
     const plan = combine(results,await previousList(),previous,now);
     console.log("Combined exact hosts", plan.count, "expires", new Date(plan.expires).toISOString());
-    const expanded = expand(plan,results,await previousList(3));
+    const priorExpanded = await previousList(3);
+    const expanded = expand(plan,results,priorExpanded);
+    checkDrop(previous,plan);
+    checkDrop(priorExpanded,expanded);
+    console.log("Previous combined and expanded totals",previous.entries.length,priorExpanded.entries.length);
     console.log("Expanded exact hosts",expanded.count);
     writeFileSync(path+".v3",JSON.stringify(expanded),{flag:"wx"});
     writeFileSync(path,JSON.stringify(plan),{flag:"wx"});

@@ -51,6 +51,19 @@ for (const word of [...identities.keys(),...tools]) {
     }
   }
 }
+// One missing letter or adjacent transposition, only for long brands.
+// Reject ambiguous spellings. A second, explicit action is mandatory.
+const edits = new Map();
+for (const name of [...identities.keys(), ...tools]) {
+  if (name.length < 8) continue;
+  for (let i=0; i<name.length; i++) {
+    const rest = name.slice(i+1);
+    const variants = [name.slice(0,i)+rest];
+    if(rest) variants.push(name.slice(0,i)+rest[0]+name[i]+rest.slice(1));
+    for(const v of variants) if(!forms.has(v))
+      edits.set(v, edits.has(v) && edits.get(v)!==name ? null : name);
+  }
+}
 const prompt = /^(?:login|signin|verify|verification|securelogin|resetpassword|passwordreset|accountverify|accountrecovery|unlockaccount|secureverify|refund|etransfer|accepttransfer)$/;
 const installer = /^(?:download|desktopdownload|downloadsetup|installer|desktopinstaller|setup|downloadexe|installupdate|securityupdate|browserupdate|updateinstaller|fixerror|supportalert|humanverification|verifyhuman|captchafix)$/;
 export function localRisk(domain, suffix, host, enabled, paused) {
@@ -58,13 +71,15 @@ export function localRisk(domain, suffix, host, enabled, paused) {
   const root = domain.slice(0,-suffix.length-1);
   const left = host === domain ? "" : host.slice(0,-domain.length-1).split(".").pop();
   function match(token, cue) {
-    const word = forms.get(token);
+    const word = forms.get(token) || edits.get(token);
+    if (!forms.has(token) && !/^(?:login|verify|passwordreset|securelogin|accountverify|installupdate|downloadexe|paymentfailed|refundclaim|unpaidtoll|payfine)$/.test(cue)) return null;
     if (!word || !cue) return null;
     const id = identities.get(word);
     if (id && !enabled.has(id)) return null;
     if (!id && paused.includes("account")) return null;
     if (installer.test(cue) && (tools.has(word) || ["microsoft","google","appleid"].includes(word)))
       return {reason:"UNSAFE_INSTALL",id:id || "ai-tools"};
+    if (/^(paymentfailed|refundclaim|unpaidtoll|payfine)$/.test(cue)) return {reason:"PAYMENT_RISK",id:id || "ai-tools"};
     if (prompt.test(cue)) return {reason:"VERIFY_ADDRESS",id:id || "ai-tools"};
     return null;
   }

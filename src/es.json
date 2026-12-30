@@ -1,4 +1,8 @@
 {
+  "PAYMENT_RISK": "Verifica antes de pagar",
+  "PAYMENT_RISK_HELP": "Esta dirección podría imitar un servicio conocido. Revisa el pago en tu aplicación habitual.",
+  "accessNotice": "Acceso retirado. Revisa el nivel de protección.",
+  "listNotice": "Revisa la lista en Ajustes.",
   "demoRun": "Probar tu protección",
   "demoRules": "Bloqueo integrado",
   "demoBank": "Acceso falso a TD",

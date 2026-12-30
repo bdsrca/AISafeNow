@@ -94,7 +94,7 @@ const listState = async (prefs, incoming = null) =>
   );
 async function save(p, paused = undefined) {
   validate(p, data);
-  await Promise.all([...badges.keys()].map(clearBadge));
+  await resetIndicators();
   const old = await read(),
     before = await pausedIds();
   const persist = (prefs, groups) =>
@@ -116,6 +116,7 @@ async function save(p, paused = undefined) {
       throw Error();
     decide = compile(data, p, paused ?? before);
     broken = false;
+    for (const {id} of await tabs.query({active:true})) if (id!=null) refreshIndicator(id);
   } catch {
     broken = true;
     await persist(old, before);
@@ -202,8 +203,28 @@ async function context(tab) {
   if (c) await drop(tab);
 }
 const badges = new Map();
+// Chrome retains per-tab badges when the worker goes idle. Reconcile those
+// too, without keeping addresses or requiring the tabs permission.
+async function resetIndicators() {
+  await Promise.allSettled((await tabs.query({})).map(async ({id})=>{
+    if (id != null && (badges.has(id) || await chrome.action.getBadgeText({tabId:id}) === "ON"))
+      await clearBadge(id);
+  }));
+}
+function refreshIndicator(tabId) {
+  const token = generations.get(tabId);
+  inTab(tabId,async()=>{
+    if (!decide || broken || !(await enabled())) return;
+    const frame = await chrome.webNavigation.getFrame({tabId,frameId:0});
+    if (!frame || token !== generations.get(tabId)) return;
+    await clearBadge(tabId);
+    await showBadge(tabId,token,frame.url,decide(frame.url));
+  });
+}
+tabs.onActivated.addListener(({tabId})=>refreshIndicator(tabId));
+
 async function clearBadge(tabId) {
-  if (!badges.delete(tabId)) return;
+  badges.delete(tabId);
   await Promise.allSettled([
     chrome.action.setBadgeText({tabId,text:""}),
     chrome.action.setTitle({tabId,title:"SafeNOW"}),
@@ -216,9 +237,7 @@ async function showBadge(tabId, generation, url, decision) {
   const title = {en:"SafeNOW protection is on",zh:"SafeNOW 防护已开启",
     fr:"Protection SafeNOW activée",es:"Protección de SafeNOW activa"}[prefs.locale];
   badges.set(tabId,generation);
-  setTimeout(() => {
-    if (badges.get(tabId)===generation) void clearBadge(tabId);
-  },5000);
+
   await Promise.all([
     chrome.action.setBadgeBackgroundColor({tabId,color:"#116345"}),
     chrome.action.setTitle({tabId,title}),
@@ -226,7 +245,7 @@ async function showBadge(tabId, generation, url, decision) {
   ]);
 }
 async function revoke() {
-  await Promise.all([...badges.keys()].map(clearBadge));
+  await resetIndicators();
   generations.clear();
   await session.clear();
   await chrome.action.setBadgeText({ text: "" });
@@ -324,12 +343,15 @@ function navigate(d) {
 listen();
 permissions.onAdded.addListener(() => {
   listen();
+  void local.remove("accessLost");
   serial(snapshot).catch(() => {});
 });
 permissions.onRemoved.addListener(() => {
   generations.clear();
   serial(async () => {
     await Promise.all([...jobs.values()]);
+    if (!(await enabled()) && (await local.get("hadAccess")).hadAccess)
+      await local.set({accessLost:true});
     await revoke();
   });
 });
@@ -416,8 +438,13 @@ async function snapshot() {
   );
   const live = groups.filter((g) => basic.some((r) => r.group === g));
   const on = await enabled();
+  const {hadAccess,accessLost} = await local.get(["hadAccess","accessLost"]);
+  if (on && (!hadAccess || accessLost)) await local.set({hadAccess:true,accessLost:false});
+  const nav = chrome.webNavigation;
+  const listening = !on || (nav?.onCommitted.hasListener(navigate) &&
+    nav.onBeforeNavigate.hasListener(begin) && nav.onHistoryStateUpdated.hasListener(navigate));
   const fault =
-    broken ||
+    broken || !listening ||
     !valid ||
     !consistent ||
     !decide ||
@@ -459,6 +486,9 @@ async function snapshot() {
       online: configured && onlineLists === true && prefs.useList,
       error: configured && onlineLists === true && prefs.useList && listError === true,
     },
+    health: fault ? "fault" : !on && (accessLost || hadAccess) ? "accessNotice" :
+      (prefs.useList && (["expiredList","invalidList","fallback","failedList"].includes(list.status) ||
+        (onlineLists === true && listError))) ? "listNotice" : "",
     broken: fault,
     degraded: regional(data, prefs).length !== prefs.regions.length,
   };
@@ -479,6 +509,10 @@ async function handle(m, s) {
   ) {
     refresh();
     return snapshot();
+  }
+  if (settings && m.type === "basicChosen") {
+    if (!(await enabled())) await local.remove(["hadAccess","accessLost"]);
+    return true;
   }
   if (settings && m.type === "selfTest") {
     if (broken || !decide) throw Error();
@@ -540,12 +574,13 @@ async function handle(m, s) {
     return true;
   }
   if (m.type === "clear" && settings) {
+    await local.remove(["hadAccess","accessLost"]);
     await permissions.remove({ permissions: ["webNavigation"] });
     await revoke();
     await syncRules({ personalLists: { block: [] } });
     await reconcileGroups([], defaults(data, lang));
     cancelDownload();
-    await local.remove(["paused", "prefs", "protection", "warningTotal", "onlineLists", "listError"]);
+    await local.remove(["paused", "prefs", "protection", "warningTotal", "hadAccess", "accessLost", "onlineLists", "listError"]);
     await listState(defaults(data, lang));
     await local.set({ installed: true });
     decide = compile(data, await read());

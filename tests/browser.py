@@ -123,7 +123,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  with open('src/data.json') as source: packaged=json.load(source)['release']['packagedAt']
  expect(p.locator('footer')).to_have_text(f'SafeNOW {VERSION} · {packaged}')
  assert p.locator('footer').evaluate('e=>{const r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length===1}')
- expect(p.locator('.quickCheck')).to_have_attribute('href','settings.html#demoRun')
+ expect(p.locator('.quickCheck')).to_have_count(0)
  shot(p,'en-basic')
  p.goto(base+'settings.html');p.on('dialog',lambda d:d.accept())
  assert p.evaluate("chrome.runtime.sendMessage({type:'continue',url:'https://example.org/'})") is None
@@ -190,6 +190,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  for _ in range(30):
   if 'ON' in badge():break
   p.wait_for_timeout(100)
+ assert 'ON' in badge()
+ p.bring_to_front();p.wait_for_timeout(5400)
+ assert 'ON' in badge()
+ q.bring_to_front();q.wait_for_timeout(300)
  assert 'ON' in badge()
  q.goto('https://example.org/');p.wait_for_timeout(300)
  assert 'ON' not in badge()

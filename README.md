@@ -38,17 +38,19 @@ The popup counts days with confirmed protection, active rules and warnings shown
 
 ## The green ON badge
 
-Pin SafeNOW in Chrome to see the five-second toolbar indicator. With reminders enabled, SafeNOW shows it on selected HTTPS banking, government and account hosts when the corresponding group is active and no warning takes priority. It describes SafeNOW’s status. It does not certify the site, a transaction or a message. No badge on other sites is normal.
+Pin SafeNOW in Chrome to see the per-tab toolbar indicator. With reminders enabled, SafeNOW shows it on selected HTTPS banking, government and account hosts when the corresponding group is active and no warning takes priority. It stays on while the eligible page is open and clears on navigation. It describes SafeNOW’s status. It does not certify the site, a transaction or a message. No badge on other sites is normal.
 
 ## Check your setup
 
-Open **Test your protection** in the popup or on the **Settings home screen**. SafeNOW runs fixed examples through the current reminder engine, checks the navigation listeners and asks Chrome to simulate enabled basic rules where supported. “Enabled, untested” means Chrome did not provide a match result. No test site is opened. Sample subdomains under example.org may return a DNS error if typed into a browser. This check does not test live redirection, advanced rules or the online feed.
+Open **Settings → Test your protection**. SafeNOW runs fixed examples through the current reminder engine, checks the navigation listeners and asks Chrome to simulate enabled basic rules where supported. “Enabled, untested” means Chrome did not provide a match result. No test site is opened. Sample subdomains under example.org may return a DNS error if typed into a browser. This check does not test live redirection, advanced rules or the online feed.
+
+[1.5 coverage, health checks and evaluation](docs/1.5.md)
 
 ## Try SafeNOW
 
 We’re still testing SafeNOW, so it’s not on the Chrome Web Store yet. You’ll need desktop Chrome 121 or newer.
 
-1. Unzip `SafeNOW-Chrome-v1.4.2.zip`.
+1. Unzip `SafeNOW-Chrome-v1.5.0.zip`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder containing `manifest.json`.
 

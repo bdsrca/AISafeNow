@@ -1,4 +1,8 @@
 {
+  "PAYMENT_RISK": "付款前请核实",
+  "PAYMENT_RISK_HELP": "此网址可能冒充常用服务。请打开平时使用的官方应用核实费用或退款。",
+  "accessNotice": "提醒权限已撤销，请检查防护等级。",
+  "listNotice": "请在设置中检查风险名单。",
   "demoRun": "测试防护效果",
   "demoRules": "内置拦截",
   "demoBank": "假冒 TD 银行登录",

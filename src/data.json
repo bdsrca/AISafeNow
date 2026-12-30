@@ -1,5 +1,5 @@
 {
-  "version": "1.4.2",
+  "version": "1.5.0",
   "brands": [
     {
       "id": "td",
@@ -2482,6 +2482,3300 @@
       "aliases": [
         "Zelle"
       ]
+    },
+    {
+      "id": "dir-www-eqbank-ca",
+      "names": [
+        "EQ Bank"
+      ],
+      "region": "CA",
+      "group": "bank",
+      "aliases": [
+        "EQ Bank"
+      ],
+      "hostRules": [
+        {
+          "host": "www.eqbank.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-eqbank-ca",
+          "url": "https://www.eqbank.ca/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-eqbank-ca"
+      ]
+    },
+    {
+      "id": "dir-www-manulife-ca",
+      "names": [
+        "Manulife"
+      ],
+      "region": "CA",
+      "group": "bank",
+      "aliases": [
+        "Manulife"
+      ],
+      "hostRules": [
+        {
+          "host": "www.manulife.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-manulife-ca",
+          "url": "https://www.manulife.ca/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-manulife-ca"
+      ]
+    },
+    {
+      "id": "dir-www-sunlife-ca",
+      "names": [
+        "Sun Life"
+      ],
+      "region": "CA",
+      "group": "bank",
+      "aliases": [
+        "Sun Life"
+      ],
+      "hostRules": [
+        {
+          "host": "www.sunlife.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-sunlife-ca",
+          "url": "https://www.sunlife.ca/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-sunlife-ca"
+      ]
+    },
+    {
+      "id": "dir-www-canadalife-com",
+      "names": [
+        "Canada Life"
+      ],
+      "region": "CA",
+      "group": "bank",
+      "aliases": [
+        "Canada Life"
+      ],
+      "hostRules": [
+        {
+          "host": "www.canadalife.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-canadalife-com",
+          "url": "https://www.canadalife.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-canadalife-com"
+      ]
+    },
+    {
+      "id": "dir-www-enbridgegas-com",
+      "names": [
+        "Enbridge Gas"
+      ],
+      "region": "CA",
+      "group": "life",
+      "aliases": [
+        "Enbridge Gas"
+      ],
+      "hostRules": [
+        {
+          "host": "www.enbridgegas.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-enbridgegas-com",
+          "url": "https://www.enbridgegas.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-enbridgegas-com"
+      ]
+    },
+    {
+      "id": "dir-alectrautilities-com",
+      "names": [
+        "Alectra Utilities"
+      ],
+      "region": "CA",
+      "group": "life",
+      "aliases": [
+        "Alectra Utilities"
+      ],
+      "hostRules": [
+        {
+          "host": "alectrautilities.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-alectrautilities-com",
+          "url": "https://alectrautilities.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-alectrautilities-com"
+      ]
+    },
+    {
+      "id": "dir-www-prestocard-ca",
+      "names": [
+        "PRESTO Card"
+      ],
+      "region": "CA",
+      "group": "life",
+      "aliases": [
+        "PRESTO Card"
+      ],
+      "hostRules": [
+        {
+          "host": "www.prestocard.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-prestocard-ca",
+          "url": "https://www.prestocard.ca/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-prestocard-ca"
+      ]
+    },
+    {
+      "id": "dir-www-lifelabs-com",
+      "names": [
+        "LifeLabs"
+      ],
+      "region": "CA",
+      "group": "life",
+      "aliases": [
+        "LifeLabs"
+      ],
+      "hostRules": [
+        {
+          "host": "www.lifelabs.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-lifelabs-com",
+          "url": "https://www.lifelabs.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-lifelabs-com"
+      ]
+    },
+    {
+      "id": "dir-www-ontario-ca",
+      "names": [
+        "Ontario"
+      ],
+      "region": "CA",
+      "group": "gov",
+      "aliases": [
+        "Ontario"
+      ],
+      "hostRules": [
+        {
+          "host": "www.ontario.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-ontario-ca",
+          "url": "https://www.ontario.ca/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-ontario-ca"
+      ]
+    },
+    {
+      "id": "dir-www-walmart-ca",
+      "names": [
+        "Walmart Canada"
+      ],
+      "region": "CA",
+      "group": "life",
+      "aliases": [
+        "Walmart Canada"
+      ],
+      "hostRules": [
+        {
+          "host": "www.walmart.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-walmart-ca",
+          "url": "https://www.walmart.ca/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-walmart-ca"
+      ]
+    },
+    {
+      "id": "dir-www-canadiantire-ca",
+      "names": [
+        "Canadian Tire"
+      ],
+      "region": "CA",
+      "group": "life",
+      "aliases": [
+        "Canadian Tire"
+      ],
+      "hostRules": [
+        {
+          "host": "www.canadiantire.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-canadiantire-ca",
+          "url": "https://www.canadiantire.ca/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-canadiantire-ca"
+      ]
+    },
+    {
+      "id": "dir-www-cibcmellon-com",
+      "names": [
+        "CIBC Mellon"
+      ],
+      "region": "CA",
+      "group": "bank",
+      "aliases": [
+        "CIBC Mellon"
+      ],
+      "hostRules": [
+        {
+          "host": "www.cibcmellon.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-cibcmellon-com",
+          "url": "https://www.cibcmellon.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-cibcmellon-com"
+      ]
+    },
+    {
+      "id": "dir-www-pcfinancial-ca",
+      "names": [
+        "PC Financial"
+      ],
+      "region": "CA",
+      "group": "bank",
+      "aliases": [
+        "PC Financial"
+      ],
+      "hostRules": [
+        {
+          "host": "www.pcfinancial.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-pcfinancial-ca",
+          "url": "https://www.pcfinancial.ca/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-pcfinancial-ca"
+      ]
+    },
+    {
+      "id": "dir-www-meridiancu-ca",
+      "names": [
+        "Meridian Credit Union"
+      ],
+      "region": "CA",
+      "group": "bank",
+      "aliases": [
+        "Meridian Credit Union"
+      ],
+      "hostRules": [
+        {
+          "host": "www.meridiancu.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-meridiancu-ca",
+          "url": "https://www.meridiancu.ca/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-meridiancu-ca"
+      ]
+    },
+    {
+      "id": "dir-www-conexus-ca",
+      "names": [
+        "Conexus"
+      ],
+      "region": "CA",
+      "group": "bank",
+      "aliases": [
+        "Conexus"
+      ],
+      "hostRules": [
+        {
+          "host": "www.conexus.ca",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-conexus-ca",
+          "url": "https://www.conexus.ca/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-conexus-ca"
+      ]
+    },
+    {
+      "id": "dir-www-citibank-com",
+      "names": [
+        "Citibank"
+      ],
+      "region": "US",
+      "group": "bank",
+      "aliases": [
+        "Citibank"
+      ],
+      "hostRules": [
+        {
+          "host": "www.citibank.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-citibank-com",
+          "url": "https://www.citibank.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-citibank-com"
+      ]
+    },
+    {
+      "id": "dir-www-capitalone-com",
+      "names": [
+        "Capital One"
+      ],
+      "region": "US",
+      "group": "bank",
+      "aliases": [
+        "Capital One"
+      ],
+      "hostRules": [
+        {
+          "host": "www.capitalone.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-capitalone-com",
+          "url": "https://www.capitalone.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-capitalone-com"
+      ]
+    },
+    {
+      "id": "dir-www-pnc-com",
+      "names": [
+        "PNC Bank"
+      ],
+      "region": "US",
+      "group": "bank",
+      "aliases": [
+        "PNC Bank"
+      ],
+      "hostRules": [
+        {
+          "host": "www.pnc.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-pnc-com",
+          "url": "https://www.pnc.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-pnc-com"
+      ]
+    },
+    {
+      "id": "dir-www-usbank-com",
+      "names": [
+        "US Bank"
+      ],
+      "region": "US",
+      "group": "bank",
+      "aliases": [
+        "US Bank"
+      ],
+      "hostRules": [
+        {
+          "host": "www.usbank.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-usbank-com",
+          "url": "https://www.usbank.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-usbank-com"
+      ]
+    },
+    {
+      "id": "dir-www-truist-com",
+      "names": [
+        "Truist Bank"
+      ],
+      "region": "US",
+      "group": "bank",
+      "aliases": [
+        "Truist Bank"
+      ],
+      "hostRules": [
+        {
+          "host": "www.truist.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-truist-com",
+          "url": "https://www.truist.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-truist-com"
+      ]
+    },
+    {
+      "id": "dir-www-navyfederal-org",
+      "names": [
+        "Navy Federal"
+      ],
+      "region": "US",
+      "group": "bank",
+      "aliases": [
+        "Navy Federal"
+      ],
+      "hostRules": [
+        {
+          "host": "www.navyfederal.org",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-navyfederal-org",
+          "url": "https://www.navyfederal.org/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-navyfederal-org"
+      ]
+    },
+    {
+      "id": "dir-www-fidelity-com",
+      "names": [
+        "Fidelity"
+      ],
+      "region": "US",
+      "group": "bank",
+      "aliases": [
+        "Fidelity"
+      ],
+      "hostRules": [
+        {
+          "host": "www.fidelity.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-fidelity-com",
+          "url": "https://www.fidelity.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-fidelity-com"
+      ]
+    },
+    {
+      "id": "dir-www-schwab-com",
+      "names": [
+        "Charles Schwab"
+      ],
+      "region": "US",
+      "group": "bank",
+      "aliases": [
+        "Charles Schwab"
+      ],
+      "hostRules": [
+        {
+          "host": "www.schwab.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-schwab-com",
+          "url": "https://www.schwab.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-schwab-com"
+      ]
+    },
+    {
+      "id": "dir-www-discover-com",
+      "names": [
+        "Discover Card"
+      ],
+      "region": "US",
+      "group": "bank",
+      "aliases": [
+        "Discover Card"
+      ],
+      "hostRules": [
+        {
+          "host": "www.discover.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-discover-com",
+          "url": "https://www.discover.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-discover-com"
+      ]
+    },
+    {
+      "id": "dir-www-americanexpress-com",
+      "names": [
+        "American Express"
+      ],
+      "region": "US",
+      "group": "bank",
+      "aliases": [
+        "American Express"
+      ],
+      "hostRules": [
+        {
+          "host": "www.americanexpress.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-americanexpress-com",
+          "url": "https://www.americanexpress.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-americanexpress-com"
+      ]
+    },
+    {
+      "id": "dir-www-paypal-com",
+      "names": [
+        "PayPal"
+      ],
+      "region": "US",
+      "group": "bank",
+      "aliases": [
+        "PayPal"
+      ],
+      "hostRules": [
+        {
+          "host": "www.paypal.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-paypal-com",
+          "url": "https://www.paypal.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-paypal-com"
+      ]
+    },
+    {
+      "id": "dir-venmo-com",
+      "names": [
+        "Venmo"
+      ],
+      "region": "US",
+      "group": "bank",
+      "aliases": [
+        "Venmo"
+      ],
+      "hostRules": [
+        {
+          "host": "venmo.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-venmo-com",
+          "url": "https://venmo.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-venmo-com"
+      ]
+    },
+    {
+      "id": "dir-cash-app",
+      "names": [
+        "Cash App"
+      ],
+      "region": "US",
+      "group": "bank",
+      "aliases": [
+        "Cash App"
+      ],
+      "hostRules": [
+        {
+          "host": "cash.app",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-cash-app",
+          "url": "https://cash.app/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-cash-app"
+      ]
+    },
+    {
+      "id": "dir-www-walmart-com",
+      "names": [
+        "Walmart"
+      ],
+      "region": "US",
+      "group": "life",
+      "aliases": [
+        "Walmart"
+      ],
+      "hostRules": [
+        {
+          "host": "www.walmart.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-walmart-com",
+          "url": "https://www.walmart.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-walmart-com"
+      ]
+    },
+    {
+      "id": "dir-www-target-com",
+      "names": [
+        "Target Stores"
+      ],
+      "region": "US",
+      "group": "life",
+      "aliases": [
+        "Target Stores"
+      ],
+      "hostRules": [
+        {
+          "host": "www.target.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-target-com",
+          "url": "https://www.target.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-target-com"
+      ]
+    },
+    {
+      "id": "dir-www-ups-com",
+      "names": [
+        "United Parcel Service"
+      ],
+      "region": "US",
+      "group": "life",
+      "aliases": [
+        "United Parcel Service"
+      ],
+      "hostRules": [
+        {
+          "host": "www.ups.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-ups-com",
+          "url": "https://www.ups.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-ups-com"
+      ]
+    },
+    {
+      "id": "dir-www-whatsapp-com",
+      "names": [
+        "WhatsApp"
+      ],
+      "region": "US",
+      "group": "account",
+      "aliases": [
+        "WhatsApp"
+      ],
+      "hostRules": [
+        {
+          "host": "www.whatsapp.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-whatsapp-com",
+          "url": "https://www.whatsapp.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-whatsapp-com"
+      ]
+    },
+    {
+      "id": "dir-www-linkedin-com",
+      "names": [
+        "LinkedIn"
+      ],
+      "region": "US",
+      "group": "account",
+      "aliases": [
+        "LinkedIn"
+      ],
+      "hostRules": [
+        {
+          "host": "www.linkedin.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-linkedin-com",
+          "url": "https://www.linkedin.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-linkedin-com"
+      ]
+    },
+    {
+      "id": "dir-chatgpt-com",
+      "names": [
+        "ChatGPT"
+      ],
+      "region": "US",
+      "group": "account",
+      "aliases": [
+        "ChatGPT"
+      ],
+      "hostRules": [
+        {
+          "host": "chatgpt.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-chatgpt-com",
+          "url": "https://chatgpt.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-chatgpt-com"
+      ]
+    },
+    {
+      "id": "dir-openai-com",
+      "names": [
+        "OpenAI"
+      ],
+      "region": "US",
+      "group": "account",
+      "aliases": [
+        "OpenAI"
+      ],
+      "hostRules": [
+        {
+          "host": "openai.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-openai-com",
+          "url": "https://openai.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-openai-com"
+      ]
+    },
+    {
+      "id": "dir-www-anthropic-com",
+      "names": [
+        "Anthropic"
+      ],
+      "region": "US",
+      "group": "account",
+      "aliases": [
+        "Anthropic"
+      ],
+      "hostRules": [
+        {
+          "host": "www.anthropic.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-anthropic-com",
+          "url": "https://www.anthropic.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-anthropic-com"
+      ]
+    },
+    {
+      "id": "dir-cursor-com",
+      "names": [
+        "Cursor AI"
+      ],
+      "region": "US",
+      "group": "account",
+      "aliases": [
+        "Cursor AI"
+      ],
+      "hostRules": [
+        {
+          "host": "cursor.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-cursor-com",
+          "url": "https://cursor.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-cursor-com"
+      ]
+    },
+    {
+      "id": "dir-www-booking-com",
+      "names": [
+        "Booking.com"
+      ],
+      "region": "US",
+      "group": "account",
+      "aliases": [
+        "Booking com"
+      ],
+      "hostRules": [
+        {
+          "host": "www.booking.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-booking-com",
+          "url": "https://www.booking.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-booking-com"
+      ]
+    },
+    {
+      "id": "dir-www-expedia-com",
+      "names": [
+        "Expedia"
+      ],
+      "region": "US",
+      "group": "account",
+      "aliases": [
+        "Expedia"
+      ],
+      "hostRules": [
+        {
+          "host": "www.expedia.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-expedia-com",
+          "url": "https://www.expedia.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-expedia-com"
+      ]
+    },
+    {
+      "id": "dir-www-airbnb-com",
+      "names": [
+        "Airbnb"
+      ],
+      "region": "US",
+      "group": "account",
+      "aliases": [
+        "Airbnb"
+      ],
+      "hostRules": [
+        {
+          "host": "www.airbnb.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-airbnb-com",
+          "url": "https://www.airbnb.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-airbnb-com"
+      ]
+    },
+    {
+      "id": "dir-www-netflix-com",
+      "names": [
+        "Netflix"
+      ],
+      "region": "US",
+      "group": "account",
+      "aliases": [
+        "Netflix"
+      ],
+      "hostRules": [
+        {
+          "host": "www.netflix.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-netflix-com",
+          "url": "https://www.netflix.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-netflix-com"
+      ]
+    },
+    {
+      "id": "dir-www-ebay-com",
+      "names": [
+        "eBay"
+      ],
+      "region": "US",
+      "group": "account",
+      "aliases": [
+        "eBay"
+      ],
+      "hostRules": [
+        {
+          "host": "www.ebay.com",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-www-ebay-com",
+          "url": "https://www.ebay.com/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-www-ebay-com"
+      ]
+    },
+    {
+      "id": "dir-consumerfinance-gov",
+      "names": [
+        "consumerfinance.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "consumerfinance gov"
+      ],
+      "hostRules": [
+        {
+          "host": "consumerfinance.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-consumerfinance-gov",
+          "url": "https://consumerfinance.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-consumerfinance-gov"
+      ]
+    },
+    {
+      "id": "dir-studentaid-gov",
+      "names": [
+        "studentaid.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "studentaid gov"
+      ],
+      "hostRules": [
+        {
+          "host": "studentaid.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-studentaid-gov",
+          "url": "https://studentaid.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-studentaid-gov"
+      ]
+    },
+    {
+      "id": "dir-studentloans-gov",
+      "names": [
+        "studentloans.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "studentloans gov"
+      ],
+      "hostRules": [
+        {
+          "host": "studentloans.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-studentloans-gov",
+          "url": "https://studentloans.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-studentloans-gov"
+      ]
+    },
+    {
+      "id": "dir-childcare-gov",
+      "names": [
+        "childcare.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "childcare gov"
+      ],
+      "hostRules": [
+        {
+          "host": "childcare.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-childcare-gov",
+          "url": "https://childcare.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-childcare-gov"
+      ]
+    },
+    {
+      "id": "dir-childwelfare-gov",
+      "names": [
+        "childwelfare.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "childwelfare gov"
+      ],
+      "hostRules": [
+        {
+          "host": "childwelfare.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-childwelfare-gov",
+          "url": "https://childwelfare.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-childwelfare-gov"
+      ]
+    },
+    {
+      "id": "dir-clinicaltrials-gov",
+      "names": [
+        "clinicaltrials.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "clinicaltrials gov"
+      ],
+      "hostRules": [
+        {
+          "host": "clinicaltrials.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-clinicaltrials-gov",
+          "url": "https://clinicaltrials.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-clinicaltrials-gov"
+      ]
+    },
+    {
+      "id": "dir-eldercare-gov",
+      "names": [
+        "eldercare.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "eldercare gov"
+      ],
+      "hostRules": [
+        {
+          "host": "eldercare.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-eldercare-gov",
+          "url": "https://eldercare.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-eldercare-gov"
+      ]
+    },
+    {
+      "id": "dir-foodsafety-gov",
+      "names": [
+        "foodsafety.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "foodsafety gov"
+      ],
+      "hostRules": [
+        {
+          "host": "foodsafety.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-foodsafety-gov",
+          "url": "https://foodsafety.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-foodsafety-gov"
+      ]
+    },
+    {
+      "id": "dir-grants-gov",
+      "names": [
+        "grants.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "grants gov"
+      ],
+      "hostRules": [
+        {
+          "host": "grants.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-grants-gov",
+          "url": "https://grants.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-grants-gov"
+      ]
+    },
+    {
+      "id": "dir-healthcare-gov",
+      "names": [
+        "healthcare.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "healthcare gov"
+      ],
+      "hostRules": [
+        {
+          "host": "healthcare.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-healthcare-gov",
+          "url": "https://healthcare.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-healthcare-gov"
+      ]
+    },
+    {
+      "id": "dir-healthdata-gov",
+      "names": [
+        "healthdata.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "healthdata gov"
+      ],
+      "hostRules": [
+        {
+          "host": "healthdata.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-healthdata-gov",
+          "url": "https://healthdata.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-healthdata-gov"
+      ]
+    },
+    {
+      "id": "dir-medicaid-gov",
+      "names": [
+        "medicaid.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "medicaid gov"
+      ],
+      "hostRules": [
+        {
+          "host": "medicaid.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-medicaid-gov",
+          "url": "https://medicaid.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-medicaid-gov"
+      ]
+    },
+    {
+      "id": "dir-medicare-gov",
+      "names": [
+        "medicare.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "medicare gov"
+      ],
+      "hostRules": [
+        {
+          "host": "medicare.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-medicare-gov",
+          "url": "https://medicare.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-medicare-gov"
+      ]
+    },
+    {
+      "id": "dir-medlineplus-gov",
+      "names": [
+        "medlineplus.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "medlineplus gov"
+      ],
+      "hostRules": [
+        {
+          "host": "medlineplus.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-medlineplus-gov",
+          "url": "https://medlineplus.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-medlineplus-gov"
+      ]
+    },
+    {
+      "id": "dir-mentalhealth-gov",
+      "names": [
+        "mentalhealth.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "mentalhealth gov"
+      ],
+      "hostRules": [
+        {
+          "host": "mentalhealth.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-mentalhealth-gov",
+          "url": "https://mentalhealth.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-mentalhealth-gov"
+      ]
+    },
+    {
+      "id": "dir-womenshealth-gov",
+      "names": [
+        "womenshealth.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "womenshealth gov"
+      ],
+      "hostRules": [
+        {
+          "host": "womenshealth.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-womenshealth-gov",
+          "url": "https://womenshealth.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-womenshealth-gov"
+      ]
+    },
+    {
+      "id": "dir-disasterassistance-gov",
+      "names": [
+        "disasterassistance.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "disasterassistance gov"
+      ],
+      "hostRules": [
+        {
+          "host": "disasterassistance.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-disasterassistance-gov",
+          "url": "https://disasterassistance.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-disasterassistance-gov"
+      ]
+    },
+    {
+      "id": "dir-schoolsafety-gov",
+      "names": [
+        "schoolsafety.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "schoolsafety gov"
+      ],
+      "hostRules": [
+        {
+          "host": "schoolsafety.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-schoolsafety-gov",
+          "url": "https://schoolsafety.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-schoolsafety-gov"
+      ]
+    },
+    {
+      "id": "dir-hudhomestore-gov",
+      "names": [
+        "hudhomestore.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "hudhomestore gov"
+      ],
+      "hostRules": [
+        {
+          "host": "hudhomestore.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-hudhomestore-gov",
+          "url": "https://hudhomestore.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-hudhomestore-gov"
+      ]
+    },
+    {
+      "id": "dir-amberalert-gov",
+      "names": [
+        "amberalert.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "amberalert gov"
+      ],
+      "hostRules": [
+        {
+          "host": "amberalert.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-amberalert-gov",
+          "url": "https://amberalert.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-amberalert-gov"
+      ]
+    },
+    {
+      "id": "dir-veterans-gov",
+      "names": [
+        "veterans.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "veterans gov"
+      ],
+      "hostRules": [
+        {
+          "host": "veterans.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-veterans-gov",
+          "url": "https://veterans.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-veterans-gov"
+      ]
+    },
+    {
+      "id": "dir-passport-gov",
+      "names": [
+        "passport.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "passport gov"
+      ],
+      "hostRules": [
+        {
+          "host": "passport.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-passport-gov",
+          "url": "https://passport.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-passport-gov"
+      ]
+    },
+    {
+      "id": "dir-passports-gov",
+      "names": [
+        "passports.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "passports gov"
+      ],
+      "hostRules": [
+        {
+          "host": "passports.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-passports-gov",
+          "url": "https://passports.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-passports-gov"
+      ]
+    },
+    {
+      "id": "dir-helpwithmybank-gov",
+      "names": [
+        "helpwithmybank.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "helpwithmybank gov"
+      ],
+      "hostRules": [
+        {
+          "host": "helpwithmybank.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-helpwithmybank-gov",
+          "url": "https://helpwithmybank.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-helpwithmybank-gov"
+      ]
+    },
+    {
+      "id": "dir-helpwithmycreditcard-gov",
+      "names": [
+        "helpwithmycreditcard.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "helpwithmycreditcard gov"
+      ],
+      "hostRules": [
+        {
+          "host": "helpwithmycreditcard.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-helpwithmycreditcard-gov",
+          "url": "https://helpwithmycreditcard.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-helpwithmycreditcard-gov"
+      ]
+    },
+    {
+      "id": "dir-helpwithmymortgage-gov",
+      "names": [
+        "helpwithmymortgage.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "helpwithmymortgage gov"
+      ],
+      "hostRules": [
+        {
+          "host": "helpwithmymortgage.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-helpwithmymortgage-gov",
+          "url": "https://helpwithmymortgage.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-helpwithmymortgage-gov"
+      ]
+    },
+    {
+      "id": "dir-mymoney-gov",
+      "names": [
+        "mymoney.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "mymoney gov"
+      ],
+      "hostRules": [
+        {
+          "host": "mymoney.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-mymoney-gov",
+          "url": "https://mymoney.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-mymoney-gov"
+      ]
+    },
+    {
+      "id": "dir-safercar-gov",
+      "names": [
+        "safercar.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "safercar gov"
+      ],
+      "hostRules": [
+        {
+          "host": "safercar.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-safercar-gov",
+          "url": "https://safercar.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-safercar-gov"
+      ]
+    },
+    {
+      "id": "dir-energystar-gov",
+      "names": [
+        "energystar.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "energystar gov"
+      ],
+      "hostRules": [
+        {
+          "host": "energystar.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-energystar-gov",
+          "url": "https://energystar.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-energystar-gov"
+      ]
+    },
+    {
+      "id": "dir-identitytheft-gov",
+      "names": [
+        "identitytheft.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "identitytheft gov"
+      ],
+      "hostRules": [
+        {
+          "host": "identitytheft.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-identitytheft-gov",
+          "url": "https://identitytheft.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-identitytheft-gov"
+      ]
+    },
+    {
+      "id": "dir-benefits-gov",
+      "names": [
+        "benefits.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "benefits gov"
+      ],
+      "hostRules": [
+        {
+          "host": "benefits.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-benefits-gov",
+          "url": "https://benefits.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-benefits-gov"
+      ]
+    },
+    {
+      "id": "dir-govloans-gov",
+      "names": [
+        "govloans.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "govloans gov"
+      ],
+      "hostRules": [
+        {
+          "host": "govloans.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-govloans-gov",
+          "url": "https://govloans.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-govloans-gov"
+      ]
+    },
+    {
+      "id": "dir-mycreditunion-gov",
+      "names": [
+        "mycreditunion.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "mycreditunion gov"
+      ],
+      "hostRules": [
+        {
+          "host": "mycreditunion.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-mycreditunion-gov",
+          "url": "https://mycreditunion.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-mycreditunion-gov"
+      ]
+    },
+    {
+      "id": "dir-investor-gov",
+      "names": [
+        "investor.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "investor gov"
+      ],
+      "hostRules": [
+        {
+          "host": "investor.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-investor-gov",
+          "url": "https://investor.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-investor-gov"
+      ]
+    },
+    {
+      "id": "dir-socialsecurity-gov",
+      "names": [
+        "socialsecurity.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "socialsecurity gov"
+      ],
+      "hostRules": [
+        {
+          "host": "socialsecurity.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-socialsecurity-gov",
+          "url": "https://socialsecurity.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-socialsecurity-gov"
+      ]
+    },
+    {
+      "id": "dir-uspsinformeddelivery-gov",
+      "names": [
+        "uspsinformeddelivery.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "uspsinformeddelivery gov"
+      ],
+      "hostRules": [
+        {
+          "host": "uspsinformeddelivery.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-uspsinformeddelivery-gov",
+          "url": "https://uspsinformeddelivery.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-uspsinformeddelivery-gov"
+      ]
+    },
+    {
+      "id": "dir-bankruptcy-gov",
+      "names": [
+        "bankruptcy.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "bankruptcy gov"
+      ],
+      "hostRules": [
+        {
+          "host": "bankruptcy.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-bankruptcy-gov",
+          "url": "https://bankruptcy.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-bankruptcy-gov"
+      ]
+    },
+    {
+      "id": "dir-ustaxcourt-gov",
+      "names": [
+        "ustaxcourt.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "ustaxcourt gov"
+      ],
+      "hostRules": [
+        {
+          "host": "ustaxcourt.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-ustaxcourt-gov",
+          "url": "https://ustaxcourt.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-ustaxcourt-gov"
+      ]
+    },
+    {
+      "id": "dir-recalls-gov",
+      "names": [
+        "recalls.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "recalls gov"
+      ],
+      "hostRules": [
+        {
+          "host": "recalls.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-recalls-gov",
+          "url": "https://recalls.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-recalls-gov"
+      ]
+    },
+    {
+      "id": "dir-saferproducts-gov",
+      "names": [
+        "saferproducts.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "saferproducts gov"
+      ],
+      "hostRules": [
+        {
+          "host": "saferproducts.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-saferproducts-gov",
+          "url": "https://saferproducts.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-saferproducts-gov"
+      ]
+    },
+    {
+      "id": "dir-farmers-gov",
+      "names": [
+        "farmers.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "farmers gov"
+      ],
+      "hostRules": [
+        {
+          "host": "farmers.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-farmers-gov",
+          "url": "https://farmers.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-farmers-gov"
+      ]
+    },
+    {
+      "id": "dir-recreation-gov",
+      "names": [
+        "recreation.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "recreation gov"
+      ],
+      "hostRules": [
+        {
+          "host": "recreation.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-recreation-gov",
+          "url": "https://recreation.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-recreation-gov"
+      ]
+    },
+    {
+      "id": "dir-nutrition-gov",
+      "names": [
+        "nutrition.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "nutrition gov"
+      ],
+      "hostRules": [
+        {
+          "host": "nutrition.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-nutrition-gov",
+          "url": "https://nutrition.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-nutrition-gov"
+      ]
+    },
+    {
+      "id": "dir-collegenavigator-gov",
+      "names": [
+        "collegenavigator.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "collegenavigator gov"
+      ],
+      "hostRules": [
+        {
+          "host": "collegenavigator.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-collegenavigator-gov",
+          "url": "https://collegenavigator.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-collegenavigator-gov"
+      ]
+    },
+    {
+      "id": "dir-nationsreportcard-gov",
+      "names": [
+        "nationsreportcard.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "nationsreportcard gov"
+      ],
+      "hostRules": [
+        {
+          "host": "nationsreportcard.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-nationsreportcard-gov",
+          "url": "https://nationsreportcard.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-nationsreportcard-gov"
+      ]
+    },
+    {
+      "id": "dir-energy-gov",
+      "names": [
+        "energy.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "energy gov"
+      ],
+      "hostRules": [
+        {
+          "host": "energy.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-energy-gov",
+          "url": "https://energy.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-energy-gov"
+      ]
+    },
+    {
+      "id": "dir-energysaver-gov",
+      "names": [
+        "energysaver.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "energysaver gov"
+      ],
+      "hostRules": [
+        {
+          "host": "energysaver.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-energysaver-gov",
+          "url": "https://energysaver.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-energysaver-gov"
+      ]
+    },
+    {
+      "id": "dir-familyplanning-gov",
+      "names": [
+        "familyplanning.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "familyplanning gov"
+      ],
+      "hostRules": [
+        {
+          "host": "familyplanning.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-familyplanning-gov",
+          "url": "https://familyplanning.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-familyplanning-gov"
+      ]
+    },
+    {
+      "id": "dir-healthfinder-gov",
+      "names": [
+        "healthfinder.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "healthfinder gov"
+      ],
+      "hostRules": [
+        {
+          "host": "healthfinder.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-healthfinder-gov",
+          "url": "https://healthfinder.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-healthfinder-gov"
+      ]
+    },
+    {
+      "id": "dir-health-gov",
+      "names": [
+        "health.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "health gov"
+      ],
+      "hostRules": [
+        {
+          "host": "health.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-health-gov",
+          "url": "https://health.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-health-gov"
+      ]
+    },
+    {
+      "id": "dir-healthit-gov",
+      "names": [
+        "healthit.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "healthit gov"
+      ],
+      "hostRules": [
+        {
+          "host": "healthit.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-healthit-gov",
+          "url": "https://healthit.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-healthit-gov"
+      ]
+    },
+    {
+      "id": "dir-healthypeople-gov",
+      "names": [
+        "healthypeople.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "healthypeople gov"
+      ],
+      "hostRules": [
+        {
+          "host": "healthypeople.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-healthypeople-gov",
+          "url": "https://healthypeople.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-healthypeople-gov"
+      ]
+    },
+    {
+      "id": "dir-insurekidsnow-gov",
+      "names": [
+        "insurekidsnow.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "insurekidsnow gov"
+      ],
+      "hostRules": [
+        {
+          "host": "insurekidsnow.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-insurekidsnow-gov",
+          "url": "https://insurekidsnow.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-insurekidsnow-gov"
+      ]
+    },
+    {
+      "id": "dir-longtermcare-gov",
+      "names": [
+        "longtermcare.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "longtermcare gov"
+      ],
+      "hostRules": [
+        {
+          "host": "longtermcare.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-longtermcare-gov",
+          "url": "https://longtermcare.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-longtermcare-gov"
+      ]
+    },
+    {
+      "id": "dir-pubmed-gov",
+      "names": [
+        "pubmed.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "pubmed gov"
+      ],
+      "hostRules": [
+        {
+          "host": "pubmed.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-pubmed-gov",
+          "url": "https://pubmed.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-pubmed-gov"
+      ]
+    },
+    {
+      "id": "dir-homelandsecurity-gov",
+      "names": [
+        "homelandsecurity.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "homelandsecurity gov"
+      ],
+      "hostRules": [
+        {
+          "host": "homelandsecurity.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-homelandsecurity-gov",
+          "url": "https://homelandsecurity.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-homelandsecurity-gov"
+      ]
+    },
+    {
+      "id": "dir-vote-gov",
+      "names": [
+        "vote.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "vote gov"
+      ],
+      "hostRules": [
+        {
+          "host": "vote.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-vote-gov",
+          "url": "https://vote.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-vote-gov"
+      ]
+    },
+    {
+      "id": "dir-consumer-gov",
+      "names": [
+        "consumer.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "consumer gov"
+      ],
+      "hostRules": [
+        {
+          "host": "consumer.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-consumer-gov",
+          "url": "https://consumer.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-consumer-gov"
+      ]
+    },
+    {
+      "id": "dir-econsumer-gov",
+      "names": [
+        "econsumer.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "econsumer gov"
+      ],
+      "hostRules": [
+        {
+          "host": "econsumer.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-econsumer-gov",
+          "url": "https://econsumer.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-econsumer-gov"
+      ]
+    },
+    {
+      "id": "dir-militaryconsumer-gov",
+      "names": [
+        "militaryconsumer.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "militaryconsumer gov"
+      ],
+      "hostRules": [
+        {
+          "host": "militaryconsumer.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-militaryconsumer-gov",
+          "url": "https://militaryconsumer.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-militaryconsumer-gov"
+      ]
+    },
+    {
+      "id": "dir-paymentaccuracy-gov",
+      "names": [
+        "paymentaccuracy.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "paymentaccuracy gov"
+      ],
+      "hostRules": [
+        {
+          "host": "paymentaccuracy.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-paymentaccuracy-gov",
+          "url": "https://paymentaccuracy.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-paymentaccuracy-gov"
+      ]
+    },
+    {
+      "id": "dir-usbankruptcy-gov",
+      "names": [
+        "usbankruptcy.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "usbankruptcy gov"
+      ],
+      "hostRules": [
+        {
+          "host": "usbankruptcy.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-usbankruptcy-gov",
+          "url": "https://usbankruptcy.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-usbankruptcy-gov"
+      ]
+    },
+    {
+      "id": "dir-login-gov",
+      "names": [
+        "login.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "login gov"
+      ],
+      "hostRules": [
+        {
+          "host": "login.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-login-gov",
+          "url": "https://login.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-login-gov"
+      ]
+    },
+    {
+      "id": "dir-tsa-gov",
+      "names": [
+        "tsa.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "tsa gov"
+      ],
+      "hostRules": [
+        {
+          "host": "tsa.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-tsa-gov",
+          "url": "https://tsa.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-tsa-gov"
+      ]
+    },
+    {
+      "id": "dir-cbp-gov",
+      "names": [
+        "cbp.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "cbp gov"
+      ],
+      "hostRules": [
+        {
+          "host": "cbp.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-cbp-gov",
+          "url": "https://cbp.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-cbp-gov"
+      ]
+    },
+    {
+      "id": "dir-uscis-gov",
+      "names": [
+        "uscis.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "uscis gov"
+      ],
+      "hostRules": [
+        {
+          "host": "uscis.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-uscis-gov",
+          "url": "https://uscis.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-uscis-gov"
+      ]
+    },
+    {
+      "id": "dir-state-gov",
+      "names": [
+        "state.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "state gov"
+      ],
+      "hostRules": [
+        {
+          "host": "state.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-state-gov",
+          "url": "https://state.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-state-gov"
+      ]
+    },
+    {
+      "id": "dir-fema-gov",
+      "names": [
+        "fema.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "fema gov"
+      ],
+      "hostRules": [
+        {
+          "host": "fema.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-fema-gov",
+          "url": "https://fema.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-fema-gov"
+      ]
+    },
+    {
+      "id": "dir-sba-gov",
+      "names": [
+        "sba.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "sba gov"
+      ],
+      "hostRules": [
+        {
+          "host": "sba.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-sba-gov",
+          "url": "https://sba.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-sba-gov"
+      ]
+    },
+    {
+      "id": "dir-fdic-gov",
+      "names": [
+        "fdic.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "fdic gov"
+      ],
+      "hostRules": [
+        {
+          "host": "fdic.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-fdic-gov",
+          "url": "https://fdic.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-fdic-gov"
+      ]
+    },
+    {
+      "id": "dir-usajobs-gov",
+      "names": [
+        "usajobs.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "usajobs gov"
+      ],
+      "hostRules": [
+        {
+          "host": "usajobs.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-usajobs-gov",
+          "url": "https://usajobs.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-usajobs-gov"
+      ]
+    },
+    {
+      "id": "dir-sam-gov",
+      "names": [
+        "sam.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "sam gov"
+      ],
+      "hostRules": [
+        {
+          "host": "sam.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-sam-gov",
+          "url": "https://sam.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-sam-gov"
+      ]
+    },
+    {
+      "id": "dir-ftc-gov",
+      "names": [
+        "ftc.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "ftc gov"
+      ],
+      "hostRules": [
+        {
+          "host": "ftc.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-ftc-gov",
+          "url": "https://ftc.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-ftc-gov"
+      ]
+    },
+    {
+      "id": "dir-copyright-gov",
+      "names": [
+        "copyright.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "copyright gov"
+      ],
+      "hostRules": [
+        {
+          "host": "copyright.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-copyright-gov",
+          "url": "https://copyright.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-copyright-gov"
+      ]
+    },
+    {
+      "id": "dir-census-gov",
+      "names": [
+        "census.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "census gov"
+      ],
+      "hostRules": [
+        {
+          "host": "census.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-census-gov",
+          "url": "https://census.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-census-gov"
+      ]
+    },
+    {
+      "id": "dir-weather-gov",
+      "names": [
+        "weather.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "weather gov"
+      ],
+      "hostRules": [
+        {
+          "host": "weather.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-weather-gov",
+          "url": "https://weather.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-weather-gov"
+      ]
+    },
+    {
+      "id": "dir-airnow-gov",
+      "names": [
+        "airnow.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "airnow gov"
+      ],
+      "hostRules": [
+        {
+          "host": "airnow.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-airnow-gov",
+          "url": "https://airnow.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-airnow-gov"
+      ]
+    },
+    {
+      "id": "dir-va-gov",
+      "names": [
+        "va.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "va gov"
+      ],
+      "hostRules": [
+        {
+          "host": "va.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-va-gov",
+          "url": "https://va.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-va-gov"
+      ]
+    },
+    {
+      "id": "dir-fafsa-gov",
+      "names": [
+        "fafsa.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "fafsa gov"
+      ],
+      "hostRules": [
+        {
+          "host": "fafsa.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-fafsa-gov",
+          "url": "https://fafsa.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-fafsa-gov"
+      ]
+    },
+    {
+      "id": "dir-nhtsa-gov",
+      "names": [
+        "nhtsa.gov"
+      ],
+      "region": "US",
+      "group": "gov",
+      "aliases": [
+        "nhtsa gov"
+      ],
+      "hostRules": [
+        {
+          "host": "nhtsa.gov",
+          "scope": "exact"
+        }
+      ],
+      "officialStarts": [
+        {
+          "id": "dir-nhtsa-gov",
+          "url": "https://nhtsa.gov/"
+        }
+      ],
+      "reviewedAt": "2026-12-29",
+      "sourceRefs": [
+        "dir-nhtsa-gov"
+      ]
     }
   ],
   "sources": [
@@ -3546,6 +6840,1104 @@
       "rights": "verification-only",
       "checkedAt": "2026-12-29",
       "attribution": "Zelle"
+    },
+    {
+      "id": "dir-www-eqbank-ca",
+      "publisher": "EQ Bank",
+      "referenceUrl": "https://www.eqbank.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "EQ Bank"
+    },
+    {
+      "id": "dir-www-manulife-ca",
+      "publisher": "Manulife",
+      "referenceUrl": "https://www.manulife.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Manulife"
+    },
+    {
+      "id": "dir-www-sunlife-ca",
+      "publisher": "Sun Life",
+      "referenceUrl": "https://www.sunlife.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Sun Life"
+    },
+    {
+      "id": "dir-www-canadalife-com",
+      "publisher": "Canada Life",
+      "referenceUrl": "https://www.canadalife.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Canada Life"
+    },
+    {
+      "id": "dir-www-enbridgegas-com",
+      "publisher": "Enbridge Gas",
+      "referenceUrl": "https://www.enbridgegas.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Enbridge Gas"
+    },
+    {
+      "id": "dir-alectrautilities-com",
+      "publisher": "Alectra Utilities",
+      "referenceUrl": "https://alectrautilities.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Alectra Utilities"
+    },
+    {
+      "id": "dir-www-prestocard-ca",
+      "publisher": "PRESTO Card",
+      "referenceUrl": "https://www.prestocard.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "PRESTO Card"
+    },
+    {
+      "id": "dir-www-lifelabs-com",
+      "publisher": "LifeLabs",
+      "referenceUrl": "https://www.lifelabs.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "LifeLabs"
+    },
+    {
+      "id": "dir-www-ontario-ca",
+      "publisher": "Ontario",
+      "referenceUrl": "https://www.ontario.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Ontario"
+    },
+    {
+      "id": "dir-www-walmart-ca",
+      "publisher": "Walmart Canada",
+      "referenceUrl": "https://www.walmart.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Walmart Canada"
+    },
+    {
+      "id": "dir-www-canadiantire-ca",
+      "publisher": "Canadian Tire",
+      "referenceUrl": "https://www.canadiantire.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Canadian Tire"
+    },
+    {
+      "id": "dir-www-cibcmellon-com",
+      "publisher": "CIBC Mellon",
+      "referenceUrl": "https://www.cibcmellon.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "CIBC Mellon"
+    },
+    {
+      "id": "dir-www-pcfinancial-ca",
+      "publisher": "PC Financial",
+      "referenceUrl": "https://www.pcfinancial.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "PC Financial"
+    },
+    {
+      "id": "dir-www-meridiancu-ca",
+      "publisher": "Meridian Credit Union",
+      "referenceUrl": "https://www.meridiancu.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Meridian Credit Union"
+    },
+    {
+      "id": "dir-www-conexus-ca",
+      "publisher": "Conexus",
+      "referenceUrl": "https://www.conexus.ca/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Conexus"
+    },
+    {
+      "id": "dir-www-citibank-com",
+      "publisher": "Citibank",
+      "referenceUrl": "https://www.citibank.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Citibank"
+    },
+    {
+      "id": "dir-www-capitalone-com",
+      "publisher": "Capital One",
+      "referenceUrl": "https://www.capitalone.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Capital One"
+    },
+    {
+      "id": "dir-www-pnc-com",
+      "publisher": "PNC Bank",
+      "referenceUrl": "https://www.pnc.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "PNC Bank"
+    },
+    {
+      "id": "dir-www-usbank-com",
+      "publisher": "US Bank",
+      "referenceUrl": "https://www.usbank.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "US Bank"
+    },
+    {
+      "id": "dir-www-truist-com",
+      "publisher": "Truist Bank",
+      "referenceUrl": "https://www.truist.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Truist Bank"
+    },
+    {
+      "id": "dir-www-navyfederal-org",
+      "publisher": "Navy Federal",
+      "referenceUrl": "https://www.navyfederal.org/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Navy Federal"
+    },
+    {
+      "id": "dir-www-fidelity-com",
+      "publisher": "Fidelity",
+      "referenceUrl": "https://www.fidelity.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Fidelity"
+    },
+    {
+      "id": "dir-www-schwab-com",
+      "publisher": "Charles Schwab",
+      "referenceUrl": "https://www.schwab.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Charles Schwab"
+    },
+    {
+      "id": "dir-www-discover-com",
+      "publisher": "Discover Card",
+      "referenceUrl": "https://www.discover.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Discover Card"
+    },
+    {
+      "id": "dir-www-americanexpress-com",
+      "publisher": "American Express",
+      "referenceUrl": "https://www.americanexpress.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "American Express"
+    },
+    {
+      "id": "dir-www-paypal-com",
+      "publisher": "PayPal",
+      "referenceUrl": "https://www.paypal.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "PayPal"
+    },
+    {
+      "id": "dir-venmo-com",
+      "publisher": "Venmo",
+      "referenceUrl": "https://venmo.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Venmo"
+    },
+    {
+      "id": "dir-cash-app",
+      "publisher": "Cash App",
+      "referenceUrl": "https://cash.app/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Cash App"
+    },
+    {
+      "id": "dir-www-walmart-com",
+      "publisher": "Walmart",
+      "referenceUrl": "https://www.walmart.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Walmart"
+    },
+    {
+      "id": "dir-www-target-com",
+      "publisher": "Target Stores",
+      "referenceUrl": "https://www.target.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Target Stores"
+    },
+    {
+      "id": "dir-www-ups-com",
+      "publisher": "United Parcel Service",
+      "referenceUrl": "https://www.ups.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "United Parcel Service"
+    },
+    {
+      "id": "dir-www-whatsapp-com",
+      "publisher": "WhatsApp",
+      "referenceUrl": "https://www.whatsapp.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "WhatsApp"
+    },
+    {
+      "id": "dir-www-linkedin-com",
+      "publisher": "LinkedIn",
+      "referenceUrl": "https://www.linkedin.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "LinkedIn"
+    },
+    {
+      "id": "dir-chatgpt-com",
+      "publisher": "ChatGPT",
+      "referenceUrl": "https://chatgpt.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "ChatGPT"
+    },
+    {
+      "id": "dir-openai-com",
+      "publisher": "OpenAI",
+      "referenceUrl": "https://openai.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "OpenAI"
+    },
+    {
+      "id": "dir-www-anthropic-com",
+      "publisher": "Anthropic",
+      "referenceUrl": "https://www.anthropic.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Anthropic"
+    },
+    {
+      "id": "dir-cursor-com",
+      "publisher": "Cursor AI",
+      "referenceUrl": "https://cursor.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Cursor AI"
+    },
+    {
+      "id": "dir-www-booking-com",
+      "publisher": "Booking.com",
+      "referenceUrl": "https://www.booking.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Booking.com"
+    },
+    {
+      "id": "dir-www-expedia-com",
+      "publisher": "Expedia",
+      "referenceUrl": "https://www.expedia.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Expedia"
+    },
+    {
+      "id": "dir-www-airbnb-com",
+      "publisher": "Airbnb",
+      "referenceUrl": "https://www.airbnb.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Airbnb"
+    },
+    {
+      "id": "dir-www-netflix-com",
+      "publisher": "Netflix",
+      "referenceUrl": "https://www.netflix.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "Netflix"
+    },
+    {
+      "id": "dir-www-ebay-com",
+      "publisher": "eBay",
+      "referenceUrl": "https://www.ebay.com/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "eBay"
+    },
+    {
+      "id": "dir-consumerfinance-gov",
+      "publisher": "consumerfinance.gov",
+      "referenceUrl": "https://consumerfinance.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "consumerfinance.gov"
+    },
+    {
+      "id": "dir-studentaid-gov",
+      "publisher": "studentaid.gov",
+      "referenceUrl": "https://studentaid.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "studentaid.gov"
+    },
+    {
+      "id": "dir-studentloans-gov",
+      "publisher": "studentloans.gov",
+      "referenceUrl": "https://studentloans.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "studentloans.gov"
+    },
+    {
+      "id": "dir-childcare-gov",
+      "publisher": "childcare.gov",
+      "referenceUrl": "https://childcare.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "childcare.gov"
+    },
+    {
+      "id": "dir-childwelfare-gov",
+      "publisher": "childwelfare.gov",
+      "referenceUrl": "https://childwelfare.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "childwelfare.gov"
+    },
+    {
+      "id": "dir-clinicaltrials-gov",
+      "publisher": "clinicaltrials.gov",
+      "referenceUrl": "https://clinicaltrials.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "clinicaltrials.gov"
+    },
+    {
+      "id": "dir-eldercare-gov",
+      "publisher": "eldercare.gov",
+      "referenceUrl": "https://eldercare.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "eldercare.gov"
+    },
+    {
+      "id": "dir-foodsafety-gov",
+      "publisher": "foodsafety.gov",
+      "referenceUrl": "https://foodsafety.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "foodsafety.gov"
+    },
+    {
+      "id": "dir-grants-gov",
+      "publisher": "grants.gov",
+      "referenceUrl": "https://grants.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "grants.gov"
+    },
+    {
+      "id": "dir-healthcare-gov",
+      "publisher": "healthcare.gov",
+      "referenceUrl": "https://healthcare.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "healthcare.gov"
+    },
+    {
+      "id": "dir-healthdata-gov",
+      "publisher": "healthdata.gov",
+      "referenceUrl": "https://healthdata.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "healthdata.gov"
+    },
+    {
+      "id": "dir-medicaid-gov",
+      "publisher": "medicaid.gov",
+      "referenceUrl": "https://medicaid.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "medicaid.gov"
+    },
+    {
+      "id": "dir-medicare-gov",
+      "publisher": "medicare.gov",
+      "referenceUrl": "https://medicare.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "medicare.gov"
+    },
+    {
+      "id": "dir-medlineplus-gov",
+      "publisher": "medlineplus.gov",
+      "referenceUrl": "https://medlineplus.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "medlineplus.gov"
+    },
+    {
+      "id": "dir-mentalhealth-gov",
+      "publisher": "mentalhealth.gov",
+      "referenceUrl": "https://mentalhealth.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "mentalhealth.gov"
+    },
+    {
+      "id": "dir-womenshealth-gov",
+      "publisher": "womenshealth.gov",
+      "referenceUrl": "https://womenshealth.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "womenshealth.gov"
+    },
+    {
+      "id": "dir-disasterassistance-gov",
+      "publisher": "disasterassistance.gov",
+      "referenceUrl": "https://disasterassistance.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "disasterassistance.gov"
+    },
+    {
+      "id": "dir-schoolsafety-gov",
+      "publisher": "schoolsafety.gov",
+      "referenceUrl": "https://schoolsafety.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "schoolsafety.gov"
+    },
+    {
+      "id": "dir-hudhomestore-gov",
+      "publisher": "hudhomestore.gov",
+      "referenceUrl": "https://hudhomestore.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "hudhomestore.gov"
+    },
+    {
+      "id": "dir-amberalert-gov",
+      "publisher": "amberalert.gov",
+      "referenceUrl": "https://amberalert.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "amberalert.gov"
+    },
+    {
+      "id": "dir-veterans-gov",
+      "publisher": "veterans.gov",
+      "referenceUrl": "https://veterans.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "veterans.gov"
+    },
+    {
+      "id": "dir-passport-gov",
+      "publisher": "passport.gov",
+      "referenceUrl": "https://passport.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "passport.gov"
+    },
+    {
+      "id": "dir-passports-gov",
+      "publisher": "passports.gov",
+      "referenceUrl": "https://passports.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "passports.gov"
+    },
+    {
+      "id": "dir-helpwithmybank-gov",
+      "publisher": "helpwithmybank.gov",
+      "referenceUrl": "https://helpwithmybank.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "helpwithmybank.gov"
+    },
+    {
+      "id": "dir-helpwithmycreditcard-gov",
+      "publisher": "helpwithmycreditcard.gov",
+      "referenceUrl": "https://helpwithmycreditcard.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "helpwithmycreditcard.gov"
+    },
+    {
+      "id": "dir-helpwithmymortgage-gov",
+      "publisher": "helpwithmymortgage.gov",
+      "referenceUrl": "https://helpwithmymortgage.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "helpwithmymortgage.gov"
+    },
+    {
+      "id": "dir-mymoney-gov",
+      "publisher": "mymoney.gov",
+      "referenceUrl": "https://mymoney.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "mymoney.gov"
+    },
+    {
+      "id": "dir-safercar-gov",
+      "publisher": "safercar.gov",
+      "referenceUrl": "https://safercar.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "safercar.gov"
+    },
+    {
+      "id": "dir-energystar-gov",
+      "publisher": "energystar.gov",
+      "referenceUrl": "https://energystar.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "energystar.gov"
+    },
+    {
+      "id": "dir-identitytheft-gov",
+      "publisher": "identitytheft.gov",
+      "referenceUrl": "https://identitytheft.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "identitytheft.gov"
+    },
+    {
+      "id": "dir-benefits-gov",
+      "publisher": "benefits.gov",
+      "referenceUrl": "https://benefits.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "benefits.gov"
+    },
+    {
+      "id": "dir-govloans-gov",
+      "publisher": "govloans.gov",
+      "referenceUrl": "https://govloans.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "govloans.gov"
+    },
+    {
+      "id": "dir-mycreditunion-gov",
+      "publisher": "mycreditunion.gov",
+      "referenceUrl": "https://mycreditunion.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "mycreditunion.gov"
+    },
+    {
+      "id": "dir-investor-gov",
+      "publisher": "investor.gov",
+      "referenceUrl": "https://investor.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "investor.gov"
+    },
+    {
+      "id": "dir-socialsecurity-gov",
+      "publisher": "socialsecurity.gov",
+      "referenceUrl": "https://socialsecurity.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "socialsecurity.gov"
+    },
+    {
+      "id": "dir-uspsinformeddelivery-gov",
+      "publisher": "uspsinformeddelivery.gov",
+      "referenceUrl": "https://uspsinformeddelivery.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "uspsinformeddelivery.gov"
+    },
+    {
+      "id": "dir-bankruptcy-gov",
+      "publisher": "bankruptcy.gov",
+      "referenceUrl": "https://bankruptcy.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "bankruptcy.gov"
+    },
+    {
+      "id": "dir-ustaxcourt-gov",
+      "publisher": "ustaxcourt.gov",
+      "referenceUrl": "https://ustaxcourt.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "ustaxcourt.gov"
+    },
+    {
+      "id": "dir-recalls-gov",
+      "publisher": "recalls.gov",
+      "referenceUrl": "https://recalls.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "recalls.gov"
+    },
+    {
+      "id": "dir-saferproducts-gov",
+      "publisher": "saferproducts.gov",
+      "referenceUrl": "https://saferproducts.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "saferproducts.gov"
+    },
+    {
+      "id": "dir-farmers-gov",
+      "publisher": "farmers.gov",
+      "referenceUrl": "https://farmers.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "farmers.gov"
+    },
+    {
+      "id": "dir-recreation-gov",
+      "publisher": "recreation.gov",
+      "referenceUrl": "https://recreation.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "recreation.gov"
+    },
+    {
+      "id": "dir-nutrition-gov",
+      "publisher": "nutrition.gov",
+      "referenceUrl": "https://nutrition.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "nutrition.gov"
+    },
+    {
+      "id": "dir-collegenavigator-gov",
+      "publisher": "collegenavigator.gov",
+      "referenceUrl": "https://collegenavigator.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "collegenavigator.gov"
+    },
+    {
+      "id": "dir-nationsreportcard-gov",
+      "publisher": "nationsreportcard.gov",
+      "referenceUrl": "https://nationsreportcard.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "nationsreportcard.gov"
+    },
+    {
+      "id": "dir-energy-gov",
+      "publisher": "energy.gov",
+      "referenceUrl": "https://energy.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "energy.gov"
+    },
+    {
+      "id": "dir-energysaver-gov",
+      "publisher": "energysaver.gov",
+      "referenceUrl": "https://energysaver.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "energysaver.gov"
+    },
+    {
+      "id": "dir-familyplanning-gov",
+      "publisher": "familyplanning.gov",
+      "referenceUrl": "https://familyplanning.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "familyplanning.gov"
+    },
+    {
+      "id": "dir-healthfinder-gov",
+      "publisher": "healthfinder.gov",
+      "referenceUrl": "https://healthfinder.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "healthfinder.gov"
+    },
+    {
+      "id": "dir-health-gov",
+      "publisher": "health.gov",
+      "referenceUrl": "https://health.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "health.gov"
+    },
+    {
+      "id": "dir-healthit-gov",
+      "publisher": "healthit.gov",
+      "referenceUrl": "https://healthit.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "healthit.gov"
+    },
+    {
+      "id": "dir-healthypeople-gov",
+      "publisher": "healthypeople.gov",
+      "referenceUrl": "https://healthypeople.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "healthypeople.gov"
+    },
+    {
+      "id": "dir-insurekidsnow-gov",
+      "publisher": "insurekidsnow.gov",
+      "referenceUrl": "https://insurekidsnow.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "insurekidsnow.gov"
+    },
+    {
+      "id": "dir-longtermcare-gov",
+      "publisher": "longtermcare.gov",
+      "referenceUrl": "https://longtermcare.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "longtermcare.gov"
+    },
+    {
+      "id": "dir-pubmed-gov",
+      "publisher": "pubmed.gov",
+      "referenceUrl": "https://pubmed.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "pubmed.gov"
+    },
+    {
+      "id": "dir-homelandsecurity-gov",
+      "publisher": "homelandsecurity.gov",
+      "referenceUrl": "https://homelandsecurity.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "homelandsecurity.gov"
+    },
+    {
+      "id": "dir-vote-gov",
+      "publisher": "vote.gov",
+      "referenceUrl": "https://vote.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "vote.gov"
+    },
+    {
+      "id": "dir-consumer-gov",
+      "publisher": "consumer.gov",
+      "referenceUrl": "https://consumer.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "consumer.gov"
+    },
+    {
+      "id": "dir-econsumer-gov",
+      "publisher": "econsumer.gov",
+      "referenceUrl": "https://econsumer.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "econsumer.gov"
+    },
+    {
+      "id": "dir-militaryconsumer-gov",
+      "publisher": "militaryconsumer.gov",
+      "referenceUrl": "https://militaryconsumer.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "militaryconsumer.gov"
+    },
+    {
+      "id": "dir-paymentaccuracy-gov",
+      "publisher": "paymentaccuracy.gov",
+      "referenceUrl": "https://paymentaccuracy.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "paymentaccuracy.gov"
+    },
+    {
+      "id": "dir-usbankruptcy-gov",
+      "publisher": "usbankruptcy.gov",
+      "referenceUrl": "https://usbankruptcy.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "usbankruptcy.gov"
+    },
+    {
+      "id": "dir-login-gov",
+      "publisher": "login.gov",
+      "referenceUrl": "https://login.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "login.gov"
+    },
+    {
+      "id": "dir-tsa-gov",
+      "publisher": "tsa.gov",
+      "referenceUrl": "https://tsa.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "tsa.gov"
+    },
+    {
+      "id": "dir-cbp-gov",
+      "publisher": "cbp.gov",
+      "referenceUrl": "https://cbp.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "cbp.gov"
+    },
+    {
+      "id": "dir-uscis-gov",
+      "publisher": "uscis.gov",
+      "referenceUrl": "https://uscis.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "uscis.gov"
+    },
+    {
+      "id": "dir-state-gov",
+      "publisher": "state.gov",
+      "referenceUrl": "https://state.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "state.gov"
+    },
+    {
+      "id": "dir-fema-gov",
+      "publisher": "fema.gov",
+      "referenceUrl": "https://fema.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "fema.gov"
+    },
+    {
+      "id": "dir-sba-gov",
+      "publisher": "sba.gov",
+      "referenceUrl": "https://sba.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "sba.gov"
+    },
+    {
+      "id": "dir-fdic-gov",
+      "publisher": "fdic.gov",
+      "referenceUrl": "https://fdic.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "fdic.gov"
+    },
+    {
+      "id": "dir-usajobs-gov",
+      "publisher": "usajobs.gov",
+      "referenceUrl": "https://usajobs.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "usajobs.gov"
+    },
+    {
+      "id": "dir-sam-gov",
+      "publisher": "sam.gov",
+      "referenceUrl": "https://sam.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "sam.gov"
+    },
+    {
+      "id": "dir-ftc-gov",
+      "publisher": "ftc.gov",
+      "referenceUrl": "https://ftc.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "ftc.gov"
+    },
+    {
+      "id": "dir-copyright-gov",
+      "publisher": "copyright.gov",
+      "referenceUrl": "https://copyright.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "copyright.gov"
+    },
+    {
+      "id": "dir-census-gov",
+      "publisher": "census.gov",
+      "referenceUrl": "https://census.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "census.gov"
+    },
+    {
+      "id": "dir-weather-gov",
+      "publisher": "weather.gov",
+      "referenceUrl": "https://weather.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "weather.gov"
+    },
+    {
+      "id": "dir-airnow-gov",
+      "publisher": "airnow.gov",
+      "referenceUrl": "https://airnow.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "airnow.gov"
+    },
+    {
+      "id": "dir-va-gov",
+      "publisher": "va.gov",
+      "referenceUrl": "https://va.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "va.gov"
+    },
+    {
+      "id": "dir-fafsa-gov",
+      "publisher": "fafsa.gov",
+      "referenceUrl": "https://fafsa.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "fafsa.gov"
+    },
+    {
+      "id": "dir-nhtsa-gov",
+      "publisher": "nhtsa.gov",
+      "referenceUrl": "https://nhtsa.gov/",
+      "licenseUrl": null,
+      "rights": "verification-only",
+      "checkedAt": "2026-12-29",
+      "attribution": "nhtsa.gov"
     }
   ],
   "sensitive": [
