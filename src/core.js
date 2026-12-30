@@ -379,6 +379,7 @@ export function compile(data, p, paused = []) {
       if (
         bait ||
         (match &&
+          (!b.id.startsWith("dir-") || (!s.isPrivate && !tokens.some(x => ["help","guide","news","tutorial","review","training","docs"].includes(x)))) &&
           b.words.some((w) =>
             cues.some(
               (c) =>

@@ -1,3 +1,7 @@
+# 1.5.0
+
+Persistent per-tab ON, self-test on Settings home, local health checks, 200 directory entries, typo reminders and bounded retries for signed lists. Second experimental classifier remains offline. See [details](docs/1.5.md).
+
 # 1.4.2
 
 Run the protection check from the popup or Settings home. A brief green ON badge on selected HTTPS sites indicates active reminders. No new permissions.

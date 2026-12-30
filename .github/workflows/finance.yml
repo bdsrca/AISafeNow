@@ -29,7 +29,7 @@ jobs:
       - name: Test screening offline
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
-          node --test tests/dragline.js tests/auto.js tests/finance.js tests/screen.js
+          node --test tests/dragline.js tests/auto.js tests/finance.js tests/screen.js tests/health.js
       - name: Check source and prepare a bounded update
         id: plan
         run: |
@@ -58,5 +58,11 @@ jobs:
           test "$(git diff --name-only --cached)" = "$expected"
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh signed SafeNOW combined list'
           test "$(git diff --name-only HEAD^ HEAD)" = "$expected"
-          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
-          echo "Published verified list" >> "$GITHUB_STEP_SUMMARY"
+          for delay in 0 5 15; do
+            sleep "$delay"
+            if git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main; then
+              echo "Published verified list" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          exit 1

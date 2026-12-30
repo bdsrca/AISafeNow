@@ -1,4 +1,8 @@
 {
+  "PAYMENT_RISK": "Check before paying",
+  "PAYMENT_RISK_HELP": "This address may imitate a familiar service. Confirm the charge or refund in your usual app.",
+  "accessNotice": "Reminders lost access. Review protection level.",
+  "listNotice": "Check your blocklist in Settings.",
   "demoRun": "Test your protection",
   "demoRules": "Built-in blocking",
   "demoBank": "Fake TD sign-in",

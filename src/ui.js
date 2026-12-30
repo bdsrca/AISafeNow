@@ -144,6 +144,7 @@ function chooseLevel(s) {
       if (id === "Basic") {
         if (!(await ask(t.disable + "?"))) return;
         if (s.on) await chrome.permissions.remove(access);
+        await send('basicChosen');
       } else if (!s.on) {
         document.body.dataset.consent = "pending";
         try {
@@ -502,6 +503,7 @@ function settings(s) {
     const top = el("div", "", detail, "card summary");
     top.setAttribute("role", "status");
     days(top, s);
+    if (s.health && !s.broken) para(t[s.health], top);
     el(
       "small",
       [
@@ -739,7 +741,7 @@ async function warning(attempt) {
   if (attempt !== renderId) return;
   const pause = r?.action === "PAUSE";
   el("div", "⚠", main, "warningSign").setAttribute("aria-label", t.warning);
-  const scene = ["PARCEL", "TAX", "TRANSFER", "UNSAFE_INSTALL", "VERIFY_ADDRESS"].includes(r?.reason);
+  const scene = ["PARCEL", "TAX", "TRANSFER", "UNSAFE_INSTALL", "VERIFY_ADDRESS", "PAYMENT_RISK"].includes(r?.reason);
   title(!r ? t.expired : pause || scene ? t[r.reason] : t.warn);
   if (r)
     para(
@@ -834,6 +836,7 @@ async function warning(attempt) {
         TRANSFER: "M01",
         UNSAFE_INSTALL: "A01",
         VERIFY_ADDRESS: "H03",
+        PAYMENT_RISK: "P02",
         REMOTE_SUPPORT: "R01",
         DEVICE_CODE: "D01",
         DECEPTIVE_HOST: "H01",
@@ -986,6 +989,7 @@ async function render() {
       const totals = el("div", "", box, "metric totals");
       el("span", t.warningTotal, totals);
       el("span", String(s.warningTotal), totals, "value");
+      if (s.health && !broken) link(t[s.health], "settings.html", box).className = "health";
       if (s.degraded) para(t.degraded, box);
       if (!broken && s.live.length < groups.length) para(basic, box);
       if (s.live.length < groups.length)
@@ -1016,7 +1020,7 @@ async function render() {
         el("small", t.listPaused, row);
       else if (s.list.online && status === "active" && count)
         el("small", t.auto, row);
-      link(t.demoRun, "settings.html#demoRun").className = "quickCheck";
+
       if (broken) link(t.repair, "settings.html").className = "primary";
       else if (s.on) link(t.help, "help.html").className = "primary";
       else link(t.enable, "settings.html").className = "primary";
