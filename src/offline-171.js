@@ -63,7 +63,8 @@ export function extra171(excluded) {
  // Separate exact access label (or compound) must be present after the
  // impersonated hostname; no generic URL-path scanning.
  const label="[a-z0-9-]+";
- const access="(login|verify|signin)";
+ // The standalone signin label is used by the opt-in structural rules.
+ const access="(login|verify)";
  const tlds="(com|net|org|ru|co)";
  for(const [set,names] of Object.entries(embedded))for(const identity of names.split(" ")){
   if(identity.length<6)continue; // very short identities are ambiguous
