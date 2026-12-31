@@ -144,6 +144,14 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  p.goto(base+'settings.html');p.on('dialog',lambda d:d.accept())
  assert p.evaluate("chrome.runtime.sendMessage({type:'continue',url:'https://example.org/'})") is None
  p.locator('.access').click();p.locator('[data-level=Recommended]').click();prompt(p,False);assert not allow()
+ # Diagnose actual native support before checking the aggregated self-test.
+ extra=json.loads(subprocess.check_output(['node','--input-type=module','-e',"import {defaultProtection} from './src/default-protection.js';import d from './src/data.json' with {type:'json'};console.log(JSON.stringify(defaultProtection(d)))"],text=True))
+ for row in extra:
+  supported=w.evaluate('regex=>chrome.declarativeNetRequest.isRegexSupported({regex})',row['rule']['condition']['regexFilter'])
+  match=w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})',row['example'])
+  if not supported['isSupported'] or dict(ruleId=row['rule']['id'],rulesetId=row['set']) not in match['matchedRules']:
+   print('D20 rule',row['rule']['id'],'supported',supported,'match',match,flush=True)
+   raise AssertionError('native static rule failure')
  menu(p,'demoRun')
  expect(p.locator('.checkRow[data-status=demoOff]')).to_have_count(10)
  expect(p.locator('.checkRow[data-status=demoPass]')).to_have_count(1)

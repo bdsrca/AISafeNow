@@ -12,7 +12,7 @@ const families = [
   ["US_delivery","usps"],
   ["global_account","microsoft office365 outlook appleid icloud paypal coinbase netflix amazon whatsapp instagram facebook dropbox googledrive gmail telegram metamask chatgpt openai claudeai anthropic geminiai copilotai"],
 ];
-const credentials = "secure-?login|account-?verify|account-?verification|password-?reset|account-?recovery|account-?locked|security-?alert|billing-?update|payment-?failed";
+const credentials = "secure-login|account-verification|password-reset|account-recovery|billing-update";
 const sector = {
   CA_bank:"online-?banking-?login|fraud-?alert-?verify|pending-?fund-?verify|e-?transfer-?confirm",
   US_bank:"online-?banking-?login|fraud-?alert-?verify|pending-?fund-?verify|transfer-?confirm",
@@ -41,9 +41,9 @@ export function defaultProtection(data) {
   }
   for (const [set, names] of families) {
     for (const brand of names.split(" ")) {
-      const action="("+credentials+"|"+sector[set]+")";
-      // Both orders; all material is anchored to the final registrable label.
-      add(set,"("+brand+"-?"+action+"|"+action+"-?"+brand+")[0-9]{0,8}",
+      const action="("+credentials+"|"+sector[set].replaceAll("-?","-")+")";
+      // One distinctive brand prefix and a compound action, anchored to the final registrable label.
+      add(set,brand+"-"+action+"[0-9]{0,8}",
         "https://"+brand+"-account-verification.net/");
     }
   }
