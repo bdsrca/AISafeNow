@@ -198,7 +198,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   q.wait_for_timeout(220)
  assert not hits
  print('34 structural blocks, server requests',len(hits))
- for h in [x+'.verify.company.org' for x in hosts]+['easyweb.td.com','other.easyweb.td.com.verify.secure-726.org']:
+ # Embedded-domain rules now cover some of the old .verify neighbors.
+ # Use a non-access label to exercise the allowed neighbor boundary.
+ for h in [x+'.docs.company.org' for x in hosts]+['easyweb.td.com','other.easyweb.td.com.verify.secure-726.org']:
   q.goto(local(h)+'/easyweb.td.com.verify.secure-726.org')
  assert len([x for x in hits if '/local/' in x])==len(hosts)+2
  menu(p,'groups');p.locator('.group').first.click();confirm(p)
