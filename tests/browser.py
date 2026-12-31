@@ -36,7 +36,8 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 def local(h):return 'http://'+h+':'+str(server.server_port)+'/local'
 remote='https://anydesk.com/en/downloads/windows'
 device='https://login.microsoftonline.com/common/oauth2/deviceauth'
-bait='https://www.td.com.verify.example.org/'
+# This deeper fixture exercises the navigation warning without a static block.
+bait='https://www.td.com.verify.fixture.example.org/'
 def route(r):
  u=r.request.url
  if delay and u==remote:
