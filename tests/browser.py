@@ -51,7 +51,7 @@ def launch():
  c.set_default_timeout(15000)
  c.route('https://**/*',route)
  def audit(req):
-  if req.url.startswith(('https://','http://')) and (req.service_worker or req.resource_type!='document'):
+  if req.url.startswith(('https://','http://')) and (req.service_worker or req.resource_type!='document') and req.url!='https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v4.json':
    external.append('unexpected runtime network')
  c.on('request',audit)
  w=c.service_workers[0] if c.service_workers else c.wait_for_event('serviceworker')
@@ -110,6 +110,11 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   c.pages[0].wait_for_timeout(100)
  p=next(p for p in c.pages if p.url==base+'welcome.html')
  assert not allow()
+ assert w.evaluate("chrome.storage.local.get('onlineLists').then(x=>x.onlineLists===true)")
+ expect(p.get_by_text('Automatic blocklist updates are on.',exact=False)).to_be_visible()
+ # The online suite separately checks default requests, signature and opt-out.
+ # Disable network updates in this fixture before checking the offline UI.
+ w.evaluate("chrome.storage.local.set({onlineLists:false,listError:false})")
  assert p.locator('.primary').bounding_box()['y']<664
  expect(p.locator('.bar .basic')).to_have_text('Basic blocking is on')
  expect(p.locator('.bar .basic')).to_have_class('basic basicOn')
@@ -127,7 +132,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   expect(p.locator('.bar .official')).to_have_text(label)
  localeTo(p,'en')
  p.close()
- p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status div.metric span')).to_have_text(['Active rules','34','Warnings shown','0'])
+ p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status div.metric span')).to_have_text(['Active rules','95','Warnings shown','0'])
  expect(p.locator('.status strong')).to_have_text('Protection level')
  expect(p.locator('.status a span')).to_have_text(['Blocklist','Not available yet'])
  expect(p.locator('details')).to_have_count(0)
@@ -160,7 +165,12 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   assert w.evaluate('regex=>chrome.declarativeNetRequest.isRegexSupported({regex})',rule['condition']['regexFilter'])['isSupported']
   match=w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})',local(row['host']+'.verify.secure-726.org'))
   assert match['matchedRules']==[dict(ruleId=row['ruleId'],rulesetId=group)]
- print('All 34 production rules supported and matched in Chrome')
+ extra=json.loads(subprocess.check_output(['node','--input-type=module','-e',"import {defaultProtection} from './src/default-protection.js';import d from './src/data.json' with {type:'json'};console.log(JSON.stringify(defaultProtection(d)))"],text=True))
+ for row in extra:
+  assert w.evaluate('regex=>chrome.declarativeNetRequest.isRegexSupported({regex})',row['rule']['condition']['regexFilter'])['isSupported']
+  match=w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})',row['example'])
+  assert dict(ruleId=row['rule']['id'],rulesetId=row['set']) in match['matchedRules']
+ print('D20 All 95 production rules supported and matched in Chrome')
  hosts=[r['host'] for r in json.load(open('src/data.json'))['structuralRules']]
  for h in hosts:
   u=local(h+'.verify.secure-726.org')

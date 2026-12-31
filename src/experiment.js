@@ -1,4 +1,5 @@
 import model from "./round2.json" with {type:"json"};
+import {protectedPopular} from "./popular-guard.js";
 import {suffix} from "./core.js";
 export function score(label) {
   if (!/^[a-z0-9-]{1,63}$/.test(label)) throw Error("Expected one ASCII label");
@@ -17,7 +18,7 @@ export function possibleRisk(url, prefs, data, paused, consent) {
   if (consent !== true || !prefs.advanced || paused.includes("account")) return false;
   const h = new URL(url).hostname.replace(/\.$/,"");
   const s = suffix(h);
-  if (s.isPrivate || !s.isIcann || !s.domain || prefs.personalLists.trust.includes(h)) return false;
+  if (s.isPrivate || !s.isIcann || !s.domain || prefs.personalLists.trust.includes(h) || protectedPopular(s.domain)) return false;
   const label = s.domainWithoutSuffix;
   if (!label || !/^[a-z0-9-]{8,63}$/.test(label)) return false;
   const words = label.split("-");

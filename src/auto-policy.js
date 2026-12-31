@@ -1,7 +1,10 @@
 import { extendedTarget } from "./screen.js";
 export const expandedChannel = "safenow-expanded-v1";
 export const extraLimit = 500;
-export const sizeLimit = (m) => m.channel === expandedChannel ? 95000 : 16000;
+export const consensusChannel = "safenow-consensus-v1";
+export const consensusLimit = 900;
+export const sizeLimit = (m) => m.channel === consensusChannel ? 230000 : m.channel === expandedChannel ? 95000 : 16000;
+import { protectedPopular } from "./popular-guard.js";
 import { bankRegion } from "./bank-policy.js";
 import notices from "../maintenance/bank-notices.json" with { type: "json" };
 // Shared by the publisher and the extension. The automation key is not
@@ -19,6 +22,22 @@ export function deliveryRegion(host) {
 export const financeChannel = "safenow-finance-v1";
 export const bankLimit = 80;
 export function withinScope(m) {
+  if (m.channel === consensusChannel) {
+    if (m.schema !== 4 || !Array.isArray(m.consensus) ||
+        m.consensus.length > consensusLimit || m.entries.length > 1500) return false;
+    const dual = new Set(m.consensus);
+    if (dual.size !== m.consensus.length || m.consensus.some((h,i)=>typeof h !== "string" ||
+        h.length > 74 || (i && h <= m.consensus[i-1]) || protectedPopular(h))) return false;
+    const base = [];
+    let seen = 0;
+    for (const e of m.entries) {
+      if (!dual.has(e.host)) base.push(e);
+      else if (e.region !== "global" || deliveryRegion(e.host) || bankRegion(e.host) ||
+          extendedTarget(e.host)) return false;
+      else seen++;
+    }
+    return seen === dual.size && withinScope({...m,schema:3,channel:expandedChannel,entries:base});
+  }
   if (m.channel === expandedChannel) {
     if (m.schema !== 3 || m.entries.length > scopeLimit + bankLimit + extraLimit) return false;
     const base = [];

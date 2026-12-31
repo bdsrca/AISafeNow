@@ -125,7 +125,7 @@ put(
       .join("\n") +
     "\nPublic Suffix List · Mozilla Public License 2.0 · https://publicsuffix.org/list/\n" +
     Object.values(json("maintenance/bank-notices.json")).join("\n") + "\n" +
-    data.sources.map((s) => s.attribution + " · " + s.referenceUrl).join("\n"),
+    data.sources.map((s) => s.attribution + " · " + s.referenceUrl).join("\n") + "\nMajestic Million · CC BY 3.0 · https://majestic.com/reports/majestic-million · https://creativecommons.org/licenses/by/3.0/ · Modified into a popularity veto filter.\n",
 );
 put("release.json", {
   schemaVersion: 2,

@@ -1,0 +1,36 @@
+{
+  "oldRules": 34,
+  "newRules": 95,
+  "positiveFeed": {
+    "total": 24944,
+    "before": 0,
+    "after": 0,
+    "added": 0,
+    "normalizedGroups": 22139,
+    "groupBefore": 0,
+    "groupAfter": 0
+  },
+  "popularProxy": {
+    "total": 99983,
+    "before": 0,
+    "after": 0,
+    "added": 0,
+    "normalizedGroups": 95729,
+    "groupBefore": 0,
+    "groupAfter": 0
+  },
+  "official": {
+    "total": 289,
+    "before": 0,
+    "after": 0,
+    "added": 0,
+    "normalizedGroups": 214,
+    "groupBefore": 0,
+    "groupAfter": 0
+  },
+  "inputSHA256": [
+    "6e10473121415e885109a80dedae7110c8b006458b045cb720923f3a0644f562",
+    "8592d062e29ac368bc11d34685546b090a6ec9efad94bcc5db669adaf4478600"
+  ],
+  "note": "Offline weak labels; not population false-positive rate. Domain overlap removed from negative test, normalized groups not verified campaigns."
+}

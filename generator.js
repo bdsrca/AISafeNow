@@ -1,3 +1,4 @@
+import { defaultProtection } from "./src/default-protection.js";
 import { setId } from "./src/region.js";
 import { host, rule, suffix, entry } from "./src/core.js";
 import { createHash } from "node:crypto";
@@ -254,6 +255,10 @@ export function packagedSets(data) {
       host.replaceAll(".", "\\.") +
       String.raw`\.signin\.verify-(account|identity)-[0-9]{3,8}\.(com|net|org)\.?(:[0-9]+)?/`;
     sets["adv_" + id] = [first];
+  }
+  for (const {set,rule} of defaultProtection(data)) {
+    check(Object.hasOwn(sets,set));
+    sets[set].push(rule);
   }
   return sets;
 }

@@ -3,6 +3,8 @@
 import { generateKeyPairSync, sign } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { build } from "esbuild";
+import {autoKey} from "../src/auto-policy.js";
+import {combine,expand,consensus} from "../maintenance/finance.js";
 import { verifyList } from "../src/threat.js";
 import data from "../src/data.json" with { type: "json" };
 const out = process.argv[2];
@@ -46,6 +48,15 @@ function bundle(version, hosts) {
     }).toString("base64"),
   };
 }
+// A real v4 envelope, signed by the disposable key, exercises grouped rules.
+const synthetic=Array.from({length:8},(_,i)=>"fixture-dual-qa-"+i+"-182761.net");
+const sources=[0,1].map(()=>({hosts:[],extra:[],exact:new Set(synthetic)}));
+const empty={version:0,entries:[]};
+const m=consensus(expand(combine(sources,empty,empty,now),sources,empty),sources,empty);
+const raw=Buffer.from(JSON.stringify(m));
+const signedConsensus={keyId:autoKey,bytes:raw.toString("base64"),signature:sign("sha256",raw,{key:privateKey,dsaEncoding:"ieee-p1363"}).toString("base64")};
+const consensusTrust={...trust,keys:{...trust.keys,[autoKey]:trust.keys.qa},sources:[...trust.sources,"safenow-finance"]};
+await verifyList(signedConsensus,consensusTrust,data);
 const first = bundle(1, ["sample-qa-only.org"]);
 await verifyList(first, trust, data);
 writeFileSync(
@@ -55,6 +66,9 @@ writeFileSync(
     first,
     next: bundle(2, ["next-qa-only.org"]),
     removed: bundle(3, []),
+    consensus:signedConsensus,
+    consensusVersion:now,
+    synthetic,
   }),
 );
 await build({
@@ -80,7 +94,7 @@ if (process.argv[3]) {
       name: "fixture-trust",
       setup(builder) {
         builder.onLoad({ filter: /trust\.json$/ }, () => ({
-          contents: JSON.stringify({ ...trust, bundle: null }), loader: "json",
+          contents: JSON.stringify({ ...consensusTrust, bundle: null }), loader: "json",
         }));
       },
     }],

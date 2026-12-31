@@ -1,3 +1,4 @@
+import { defaultProtection } from "./default-protection.js";
 import { possibleRisk } from "./experiment.js";
 import { eligible, iconPaths, pulseFrames, pulseStepMs, canPulse } from "./indicator.js";
 import { reminders, checkBlocking } from "./check.js";
@@ -144,8 +145,8 @@ function serial(job) {
   queue = task.then(() => {}, () => {});
   return task;
 }
-// Consent is local to this profile. A legacy bundled-list preference, a
-// settings import or a remote response cannot authorize network access.
+// New profiles enable updates at installation. Existing choices and legacy
+// profiles are preserved; imports and remote responses cannot enable updates.
 const configured = trust.sources.length > 0 && Object.keys(trust.keys).length > 0;
 let pendingDownload;
 function cancelDownload() {
@@ -425,7 +426,12 @@ tabs.onRemoved.addListener((tab) => {
     return drop(tab);
   });
 });
+let lastActivityCheck = 0;
 tabs.onUpdated.addListener((tab, change) => {
+  if (change.status === "complete" && Date.now()-lastActivityCheck>=60000) {
+    lastActivityCheck=Date.now();
+    serial(async()=>listState(await read())).then(refresh).catch(()=>{});
+  }
   if (change.status === "complete")
     inTab(tab, async () => {
       const c = await context(tab);
@@ -444,11 +450,15 @@ tabs.onUpdated.addListener((tab, change) => {
 runtime.onInstalled.addListener((info) => {
   if (info.reason === "install")
     serial(async () => {
-      if (!(await local.get("installed")).installed) {
-        await local.set({ installed: true });
+      const existing = await local.get(["installed","prefs","onlineLists"]);
+      if (!existing.installed) {
+        // An install event with retained data is not a new profile.
+        const first = !Object.hasOwn(existing,"prefs") && !Object.hasOwn(existing,"onlineLists");
+        const initial={installed:true,...(first?{onlineLists:true}:{})};
+        await local.set(initial);
         await tabs.create({ url: page("welcome") });
       }
-    });
+    }).then(refresh).catch(()=>{});
 });
 const ready = serial(async () => {
   // Older Chrome only exposes this method on session. We ship no content scripts.
@@ -500,6 +510,7 @@ async function snapshot() {
   const basic = data.structuralRules.filter((r) =>
     liveSets.includes(setId(data, r)),
   );
+  const extraBasic = defaultProtection(data).filter(r=>liveSets.includes(r.set)).length;
   const live = groups.filter((g) => basic.some((r) => r.group === g));
   const on = await enabled();
   const {hadAccess,accessLost} = await local.get(["hadAccess","accessLost"]);
@@ -518,7 +529,7 @@ async function snapshot() {
       (id) => !declared.some((r) => r.id === id),
     );
   const active = !!(
-    basic.length ||
+    basic.length || extraBasic ||
     actual.length ||
     list.count ||
     (on &&
@@ -536,7 +547,7 @@ async function snapshot() {
     paused,
     on,
     count: actual.length,
-    basic: basic.length,
+    basic: basic.length + extraBasic,
     advanced: liveSets.filter((id) => id.startsWith("adv_")).length,
     active,
     days: record?.days || 0,
@@ -544,7 +555,7 @@ async function snapshot() {
     experiment: on && experiment && prefs.advanced,
     level: level(on, prefs.advanced),
     rulesTotal: fault || list.count == null ? null :
-      basic.length + liveSets.filter(id => id.startsWith("adv_")).length + actual.length + list.count,
+      basic.length + extraBasic + liveSets.filter(id => id.startsWith("adv_")).length + actual.length + ("installed" in list ? list.installed : list.count),
     list: {
       ...list,
       configured,

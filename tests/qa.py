@@ -92,13 +92,13 @@ try:
    with tempfile.TemporaryDirectory() as previous:
     root=Path(previous)
     archive=root/'previous.tar'
-    subprocess.run(['git','archive','--format=tar','-o',str(archive),'901147dec852c48f6d243bc7c71d91f9f82f15a6'],check=True)
+    subprocess.run(['git','archive','--format=tar','-o',str(archive),'d2494ae9ba2dd3f517b42036ca0c883279a78459'],check=True)
     with tarfile.open(archive) as tar:tar.extractall(root,filter='data')
     (root/'node_modules').symlink_to(Path('node_modules').resolve(),target_is_directory=True)
     subprocess.run(['npm','run','package'],cwd=root,check=True,stdout=subprocess.DEVNULL)
-    env['SAFENOW_PREVIOUS_ZIP']=str(root/'BlueWall-Chrome-v1.6.1.zip')
+    env['SAFENOW_PREVIOUS_ZIP']=str(root/'BlueWall-Chrome-v1.6.2.zip')
     browser=command('browser','python3','tests/display.py',*suites,'upgrade162')
-   require('D19 1.6.1 upgrade' in browser,'1.6.1 migration missing')
+   require('D19 1.6.2 upgrade' in browser,'1.6.2 migration missing')
   else:browser=command('browser','python3','tests/display.py',*suites)
   if full:require(browser.count('Fault message verified')==2,'fault checks incomplete')
   require('Browser assertions passed' in browser and 'upgrade, migration' in browser,'browser checks incomplete')
