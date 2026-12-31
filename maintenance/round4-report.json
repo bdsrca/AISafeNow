@@ -1,0 +1,48 @@
+{
+  "schema": 4,
+  "training": [
+    250000,
+    74381
+  ],
+  "development": [
+    60000,
+    12200
+  ],
+  "logitThreshold": 6.846154000000003,
+  "converged": true,
+  "validation": {
+    "catalog": {
+      "flagged": 0,
+      "total": 214,
+      "rate": 0.0,
+      "upper95": 0.013901222070988156
+    },
+    "popularHoldout": {
+      "flagged": 0,
+      "total": 60000,
+      "rate": 0.0,
+      "upper95": 4.992762480055318e-05
+    },
+    "suspectHoldout": {
+      "flagged": 165,
+      "total": 12338,
+      "rate": 0.01337331820392284,
+      "upper95": 0.015202791876493472
+    },
+    "otherFeed": {
+      "flagged": 26,
+      "total": 18159,
+      "rate": 0.0014317969051159205,
+      "upper95": 0.001986155457620632
+    }
+  },
+  "eligibleForClient": false,
+  "temporalHoldout": false,
+  "representativeFieldSample": false,
+  "inputs": {
+    "majestic": "293e86433974f03a09b054ab6313c2d5733c7b015b04bedaa78f375f8a19bd60",
+    "gov": "aad0449bc724ed82bfb89938b6dfc777a2d80b9fbd1a6e8c5a7e61da4b3da869",
+    "pdb": "65bfc63736504d295c2d888577a651dcbc98b7b84c41b055920fbf11ef27755c",
+    "external": "6e10473121415e885109a80dedae7110c8b006458b045cb720923f3a0644f562"
+  }
+}

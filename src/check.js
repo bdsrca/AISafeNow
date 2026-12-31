@@ -1,3 +1,4 @@
+import { defaultProtection } from "./default-protection.js";
 import { setId } from "./region.js";
 
 // Strings go only to the live classifier. Never navigate or resolve them.
@@ -32,6 +33,10 @@ export async function checkBlocking(data, dnr) {
       });
       if (!result.matchedRules.some(x=>x.ruleId===row.ruleId && x.rulesetId===setId(data,row)))
         return "demoFail";
+    }
+    for (const {set,example,rule} of defaultProtection(data).filter(r=>ids.includes(r.set))) {
+      const result = await dnr.testMatchOutcome({type:"main_frame",url:example});
+      if (!result.matchedRules.some(x=>x.ruleId===rule.id && x.rulesetId===set)) return "demoFail";
     }
     return "demoPass";
   } catch {

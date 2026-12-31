@@ -1,10 +1,10 @@
 import { deliveryRegion, expandedChannel } from "./auto-policy.js";
 import { extendedTarget } from "./screen.js";
-import { autoKey, withinScope, financeChannel } from "./auto-policy.js";
+import { autoKey, withinScope, financeChannel, consensusChannel, sizeLimit } from "./auto-policy.js";
 import { bankRegion } from "./bank-policy.js";
 import { host, rule, suffix } from "./core.js";
 const offset = 1100000000;
-export const capacity = 850;
+export const capacity = 1500;
 const check = (ok, code = "invalidList") => {
   if (!ok) throw Error(code);
 };
@@ -94,15 +94,16 @@ export async function verifyList(
   ).join("");
   const text = new TextDecoder("utf-8", { fatal: true }).decode(raw),
     m = JSON.parse(text);
-  const expanded = m.channel === expandedChannel;
+  const consensus = m.channel === consensusChannel;
+  const expanded = consensus || m.channel === expandedChannel;
   const combined = expanded || m.channel === financeChannel;
   exact(
     m,
-    "schema channel version keyId issued expires count source sourceVersion entries revoke" + (combined ? " notices" : ""),
+    "schema channel version keyId issued expires count source sourceVersion entries revoke" + (combined ? " notices" : "") + (consensus ? " consensus" : ""),
   );
   check(
     text === JSON.stringify(m) &&
-      (combined ? m.schema === (expanded ? 3 : 2) && keyId === autoKey :
+      (combined ? m.schema === (consensus ? 4 : expanded ? 3 : 2) && keyId === autoKey :
         m.schema === 1 && m.channel === "safenow-na-v2" && m.source !== "safenow-finance") &&
       keyId === m.keyId &&
       Number.isSafeInteger(m.version) &&
@@ -127,8 +128,8 @@ export async function verifyList(
       m.entries.length === m.count &&
       m.revoke === (m.count === 0),
   );
-  if (keyId === autoKey) check(withinScope(m));
-  check(m.count <= capacity, "failedList");
+  if (keyId === autoKey) check(raw.length <= sizeLimit(m) && withinScope(m));
+  check(m.count <= (consensus ? capacity : 850), "failedList");
   let prev = "";
   const rules = m.entries.map((e, i) => {
     exact(e, "host expires region");
@@ -146,13 +147,27 @@ export async function verifyList(
   return {
     rules,
     groups: m.entries.map((e) => bankRegion(e.host) ? "bank" :
-      deliveryRegion(e.host) ? "delivery" : expanded ? extendedTarget(e.host)?.group : null),
+      deliveryRegion(e.host) ? "delivery" : consensus && m.consensus.includes(e.host) ? "account" : expanded ? extendedTarget(e.host)?.group : null),
     regions: m.entries.map((e) => e.region),
     digest,
     version: m.version,
     issued: m.issued,
+    expires: m.expires,
+    consensus,
+    hosts: m.entries.map(e=>e.host),
     bundle,
   };
+}
+export function groupedRules(hosts) {
+  const groups = [];
+  for (let i=0;i<hosts.length;i+=2) {
+    const chunk=hosts.slice(i,i+2);
+    const r=rule(chunk[0],offset+groups.length);
+    r.condition.regexFilter = "^https?://([^/@?#]*@)?(" +
+      chunk.map(h=>h.replaceAll(".","\\.")).join("|") + ")\\.?(:[0-9]+)?(/|$)";
+    groups.push(r);
+  }
+  return groups;
 }
 const owned = (r) => r.id >= offset && r.id < offset + capacity;
 const same = (a, b) =>
@@ -248,7 +263,11 @@ export async function reconcileList(
           !paused.includes(chosen.groups[i]) &&
           (chosen.regions[i] === "global" || regions.includes(chosen.regions[i])),
       );
-      await apply(dnr, selected);
+      const wanted = chosen.consensus ? groupedRules(chosen.hosts.filter((_,i)=>
+        !(bankPaused && chosen.groups[i] === "bank") &&
+        !paused.includes(chosen.groups[i]) &&
+        (chosen.regions[i] === "global" || regions.includes(chosen.regions[i])))) : selected;
+      await apply(dnr, wanted);
       if (changed) {
         await store.set({
           listActive: bundle,
@@ -260,6 +279,8 @@ export async function reconcileList(
       return {
         status: chosen.rules.length ? status : "unavailable",
         count: selected.length,
+        installed: wanted.length,
+        expires: chosen.expires,
         digest,
         issued: chosen.issued,
         checked: changed ? now : checked,

@@ -13,4 +13,4 @@ Chrome 121 or newer is required. No coverage for private windows, other browsers
 
 [Permissions and local data](docs/PRIVACY.md) · [Coverage and limits](docs/DATA.md)
 
-Default scope is Canada and the US with 34 basic patterns and 7 optional extra patterns. Canada alone includes 25 basic patterns and the US alone 11. Two global account patterns overlap. Turning off a category also disables its extra checks. A trusted exception never overrides blocking. No production risk list is present.
+Default scope is Canada and the US with 95 basic patterns and 7 optional extra patterns. New installations automatically download signed exact-host updates; existing installation choices remain unchanged. A verified list is needed before the expanded protection applies. The global consensus list contains domains reported by both monitored sources, not proven malicious sites. Protected official, popular and shared hosting domains are vetoed. The list may miss malicious subdomains and is not a verdict on site safety. Turning off a category also disables its extra checks. A trusted exception never overrides blocking. See [1.7 coverage and measurement](docs/1.7.md).

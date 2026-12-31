@@ -819,7 +819,7 @@ test("public update requests are bounded, anonymous and rate limited", async (t)
   const signal = new AbortController().signal;
   a.deepEqual(await download(signal), {});
   const [url, options] = request.mock.calls[0].arguments;
-  a.equal(url, "https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v3.json");
+  a.equal(url, "https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v4.json");
   a.deepEqual(options, { method: "GET", mode: "cors", credentials: "omit",
     referrerPolicy: "no-referrer", redirect: "error", cache: "no-store", signal });
   for (const response of [

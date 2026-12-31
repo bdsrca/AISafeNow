@@ -1,5 +1,5 @@
 {
-  "version": "1.6.2",
+  "version": "1.7.0",
   "brands": [
     {
       "id": "td",
@@ -8485,8 +8485,8 @@
   "threats": [],
   "report": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm",
   "release": {
-    "packagedAt": "2026-12-30",
-    "rulesPublishedAt": "2026-12-28"
+    "packagedAt": "2026-12-31",
+    "rulesPublishedAt": "2026-12-31"
   },
   "government": {
     "members": [

@@ -1,6 +1,6 @@
 import { auditCandidates } from "./ai-review.js";
 import { extendedTarget } from "../src/screen.js";
-import { expandedChannel, extraLimit, sizeLimit } from "../src/auto-policy.js";
+import { expandedChannel, extraLimit, sizeLimit, consensusChannel, consensusLimit } from "../src/auto-policy.js";
 // Only fetch fixed GitHub projects. Never resolve or visit an indicator.
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -12,6 +12,8 @@ import registry from "./sources.json" with { type: "json" };
 import notices from "./bank-notices.json" with { type: "json" };
 import { safeTarget, verifyList } from "../src/threat.js";
 import { autoKey, bankLimit, day, financeChannel, withinScope } from "../src/auto-policy.js";
+import { protectedPopular } from "../src/popular-guard.js";
+import { deliveryRegion } from "../src/auto-policy.js";
 import { bankRegion } from "../src/bank-policy.js";
 import data from "../src/data.json" with { type: "json" };
 import trust from "../src/trust.json" with { type: "json" };
@@ -100,7 +102,7 @@ async function collect({repo,branch,license,files,min,max}, now) {
     extra.push(host);
     if (extra.length > extraLimit) break;
   }
-  return {sha, digest:hash(text), hosts, extra};
+  return {sha, digest:hash(text), hosts, extra, exact: new Set(text.split(/\r?\n/))};
 }
 export function combine(results, delivery, previous, now) {
   assert(results.length === 2 && now > previous.version);
@@ -147,6 +149,27 @@ export function expand(plan, results, previous) {
   assert(withinScope(m) && Buffer.byteLength(JSON.stringify(m)) <= sizeLimit(m));
   return m;
 }
+// Require exact agreement from both current source snapshots, not two
+// copies of a stale entry. Sources may share reports; this is not proof.
+export function consensus(plan,results,previous) {
+  assert(plan.version > previous.version && withinScope(plan));
+  const [a,b]=results;
+  const dual=[];
+  if (a.exact && b.exact) for (const h of a.exact) {
+    if (!b.exact.has(h) || h.length>74 || !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(h) ||
+        bankRegion(h) || deliveryRegion(h) || extendedTarget(h) || protectedPopular(h)) continue;
+    try { safeTarget(h,data); } catch { continue; }
+    dual.push(h);
+  }
+  dual.sort();
+  assert(dual.length<=consensusLimit,"Consensus candidate cap");
+  const prior=new Set(previous.consensus||[]);
+  assert(!previous.version || dual.filter(h=>!prior.has(h)).length<=300,"Unexpected consensus growth");
+  const entries=[...plan.entries,...dual.map(host=>({host,region:"global",expires:plan.expires}))].sort((a,b)=>a.host<b.host?-1:1);
+  const m={...plan,schema:4,channel:consensusChannel,consensus:dual,entries,count:entries.length,revoke:!entries.length};
+  assert(withinScope(m) && Buffer.byteLength(JSON.stringify(m))<=sizeLimit(m));
+  return m;
+}
 export function checkedSources(outcomes) {
   assert(outcomes.some(x=>x.status==="fulfilled"),"All sources unavailable");
   return outcomes.map((x,i)=>{
@@ -183,6 +206,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     checkDrop(priorExpanded,expanded);
     console.log("Previous combined and expanded totals",previous.entries.length,priorExpanded.entries.length);
     console.log("Expanded exact hosts",expanded.count);
+    const priorConsensus=await previousList(4);
+    const dual=consensus(expanded,results,priorConsensus);
+    console.log("Consensus exact hosts",dual.consensus.length,"total",dual.count);
+    writeFileSync(path+".v4",JSON.stringify(dual),{flag:"wx"});
     writeFileSync(path+".v3",JSON.stringify(expanded),{flag:"wx"});
     writeFileSync(path,JSON.stringify(plan),{flag:"wx"});
   } else {
@@ -195,6 +222,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const check = await verifyList(next,trust,data);
     assert(check.version > (await previousList(3)).version && check.version === verified.version &&
       JSON.parse(Buffer.from(next.bytes,"base64")).channel === expandedChannel);
+    const latest=JSON.parse(readFileSync(path+".v4","utf8"));
+    const checked=await verifyList(latest,trust,data);
+    assert(checked.version > (await previousList(4)).version && checked.version === verified.version &&
+      JSON.parse(Buffer.from(latest.bytes,"base64")).channel === consensusChannel);
+    writeFileSync("feeds/v4.json",JSON.stringify(latest)+"\n");
     writeFileSync("feeds/v3.json",JSON.stringify(next)+"\n");
     writeFileSync("feeds/v2.json",JSON.stringify(bundle)+"\n");
   }

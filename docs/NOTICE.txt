@@ -190,3 +190,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Majestic Million (https://majestic.com/reports/majestic-million), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Modified into a non-reversible approximate membership filter of the top 100,000 rows to veto automated blocks; it does not certify safety.

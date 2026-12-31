@@ -6,7 +6,7 @@ isolated()
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  d=Path(tmp)/'ext'
  with zipfile.ZipFile(os.environ['SAFENOW_PREVIOUS_ZIP']) as z:
-  assert z.testzip() is None and json.loads(z.read('manifest.json'))['version']=='1.6.1'
+  assert z.testzip() is None and json.loads(z.read('manifest.json'))['version']=='1.6.2'
   z.extractall(d)
  def launch():
   c=pw.chromium.launch_persistent_context(tmp+'/profile',channel='chromium',headless=False,ignore_default_args=['--disable-extensions'],args=['--disable-gpu','--ozone-platform=x11','--disable-background-networking','--no-proxy-server','--host-resolver-rules=MAP * 127.0.0.1','--disable-extensions-except='+str(d),'--load-extension='+str(d)])
@@ -16,8 +16,8 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  c,w=launch()
  base=w.url.rsplit('/',1)[0]+'/'
  stamp=int(time.time()*1000)
- prefs=dict(schemaVersion=3,catalogVersion='1.6.1',locale='fr',regions=['CA'],useList=True,disabledBrandIds=['td'],personalLists=dict(block=['local.example'],trust=['private.example'],watch=[]),contacts=[dict(name='A',phone='555-0100')])
- seed=dict(prefs=prefs,paused=['delivery'],onlineLists=True,listAttempt=stamp,installed=True,warningTotal=19)
+ prefs=dict(schemaVersion=3,catalogVersion='1.6.2',locale='fr',regions=['CA'],useList=True,disabledBrandIds=['td'],personalLists=dict(block=['local.example'],trust=['private.example'],watch=[]),contacts=[dict(name='A',phone='555-0100')])
+ seed=dict(prefs=prefs,paused=['delivery'],onlineLists=False,listAttempt=stamp,installed=True,warningTotal=19)
  w.evaluate('seed=>chrome.storage.local.set(seed)',seed)
  c.close()
  # Replace files in the same directory, preserving Chromium extension ID and profile.
@@ -29,10 +29,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  p=c.new_page();p.goto(base+'settings.html');p.locator('.summary').wait_for()
  state=w.evaluate('chrome.storage.local.get(null)')
  for k in ('paused','onlineLists','listAttempt','warningTotal','installed'):assert state[k]==seed[k],k
- assert state['prefs']['catalogVersion']=='1.6.2'
+ assert state['prefs']['catalogVersion']=='1.7.0'
  for k in ('locale','regions','disabledBrandIds','personalLists','contacts'):assert state['prefs'][k]==prefs[k],k
  assert len(w.evaluate('chrome.declarativeNetRequest.getDynamicRules()'))==1
  assert 'CA_delivery' not in w.evaluate('chrome.declarativeNetRequest.getEnabledRulesets()')
  assert not w.evaluate("chrome.permissions.contains({permissions:['webNavigation']})")
- print('D19 1.6.1 upgrade, saved preferences, list consent and cooldown retained')
+ print('D19 1.6.2 upgrade, saved preferences, list consent and cooldown retained')
  c.close()

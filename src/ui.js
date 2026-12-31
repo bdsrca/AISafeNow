@@ -976,6 +976,7 @@ async function render() {
         para(t.done, hero);
       }
       para(t.basicNote, hero);
+      if (s.list.online) para(t.defaultUpdates, hero);
       const bar = el("nav", "", main, "bar");
       const basicReady =
         !broken && !s.degraded && active && s.live.length === groups.length;
