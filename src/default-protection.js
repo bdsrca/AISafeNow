@@ -2,6 +2,7 @@
 // can modify this policy. Root-label matching never inspects page content.
 // Only distinctive identities and compound lures are used; no broad brand,
 // TLD, IP, keyword, URL path or shared-host block.
+import { extra171 } from "./offline-171.js";
 import { suffix } from "./core.js";
 const families = [
   ["CA_bank","rbcroyalbank tdcanadatrust tdeasyweb scotiabank cibc desjardins wealthsimple simplii tangerinebank interac nationalbankofcanada atbfinancial vancity pcfinancial"],
@@ -45,5 +46,5 @@ export function defaultProtection(data) {
     add("global_account",brand+"-verify-issue-meta[0-9]{3,8}",
       "https://"+brand+"-verify-issue-meta123.tk/");
   }
-  return result;
+  return result.concat(extra171(excludedRequestDomains));
 }

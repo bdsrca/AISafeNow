@@ -30,7 +30,7 @@ BlueWall only works in regular Chrome windows on your computer. It can’t read 
 
 ## Blocklist updates
 
-The built-in rules work offline. New installations automatically check for [signed blocklist updates](docs/1.7.md), including exact domain matches reported by both monitored threat feeds. Existing installations retain their update choice. Turn updates off in Settings at any time. GitHub sees your IP address when BlueWall checks for updates. We never send the addresses you visit.
+The [331 built-in rules](docs/1.7.1.md) work offline and target specific impersonation patterns. New installations automatically check for [signed blocklist updates](docs/1.7.md), including exact domain matches reported by both monitored threat feeds. Existing installations retain their update choice. Turn updates off in Settings at any time. GitHub sees your IP address when BlueWall checks for updates. We never send the addresses you visit.
 
 In 1.3, reminders can also flag a lookalike sign-in address or a suspicious AI installer link. They use the address alone. BlueWall can’t see a fake CAPTCHA on a page or check what you run on your computer. [How we limit false alarms](docs/SCREENING.md).
 
@@ -56,7 +56,7 @@ BlueWall is available as an unlisted Chrome Web Store extension. [Add to Chrome 
 
 For development or manual testing, you can also load an unpacked copy:
 
-1. Unzip `BlueWall-Chrome-v1.7.0.zip`.
+1. Unzip `BlueWall-Chrome-v1.7.1.zip`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder containing `manifest.json`.
 

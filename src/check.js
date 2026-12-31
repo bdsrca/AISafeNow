@@ -3,7 +3,7 @@ import { setId } from "./region.js";
 
 // Strings go only to the live classifier. Never navigate or resolve them.
 const cases = [
-  ["demoBank","www.td.com.verify.example.org/","WARN","DECEPTIVE_HOST"],
+  ["demoBank","www.td.com.verify.fixture.example.org/","WARN","DECEPTIVE_HOST"],
   ["demoMail","usps-redelivery.example.org/","WARN","PARCEL"],
   ["demoTax","cra.example.org/refund","WARN","TAX"],
   ["demoMoney","zelle-accept-transfer.example.org/","WARN","TRANSFER"],

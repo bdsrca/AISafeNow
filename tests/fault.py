@@ -34,7 +34,7 @@ with sync_playwright() as pw:
                         worker.evaluate("chrome.storage.local.set({paused:['unknown-group']})")
                     else:
                         state = page.evaluate("chrome.runtime.sendMessage({type:'state'})")
-                        assert state["broken"] and state["basic"] == (95-removed_count if scenario=="missing group" else 95)
+                        assert state["broken"] and state["basic"] == (331-removed_count if scenario=="missing group" else 331)
                         expect(page.locator("h1")).to_contain_text("attention")
                         expect(page.locator(".primary")).to_have_text("See what’s wrong")
                         print("Fault message verified", scenario)

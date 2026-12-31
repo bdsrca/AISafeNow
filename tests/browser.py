@@ -36,7 +36,8 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 def local(h):return 'http://'+h+':'+str(server.server_port)+'/local'
 remote='https://anydesk.com/en/downloads/windows'
 device='https://login.microsoftonline.com/common/oauth2/deviceauth'
-bait='https://www.td.com.verify.example.org/'
+# This deeper fixture exercises the navigation warning without a static block.
+bait='https://www.td.com.verify.fixture.example.org/'
 def route(r):
  u=r.request.url
  if delay and u==remote:
@@ -132,7 +133,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   expect(p.locator('.bar .official')).to_have_text(label)
  localeTo(p,'en')
  p.close()
- p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status div.metric span')).to_have_text(['Active rules','95','Warnings shown','0'])
+ p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status div.metric span')).to_have_text(['Active rules','331','Warnings shown','0'])
  expect(p.locator('.status strong')).to_have_text('Protection level')
  expect(p.locator('.status a span')).to_have_text(['Blocklist','Not available yet'])
  expect(p.locator('details')).to_have_count(0)
@@ -152,6 +153,15 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   if not supported['isSupported'] or dict(ruleId=row['rule']['id'],rulesetId=row['set']) not in match['matchedRules']:
    print('D20 rule',row['rule']['id'],'supported',supported,'match',match,flush=True)
    raise AssertionError('native static rule failure')
+ compound_rule=next(row for row in extra if 'requestDomains' in row['rule']['condition'])
+ fixture_host=compound_rule['example'].split('/')[2].removesuffix('.net')
+ rule_match=dict(ruleId=compound_rule['rule']['id'],rulesetId=compound_rule['set'])
+ for suffix in compound_rule['rule']['condition']['requestDomains']:
+  url=f'https://{fixture_host}.{suffix}:8443/'
+  assert rule_match in w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})',url)['matchedRules']
+ for url in [f'https://{fixture_host}.ca/',f'https://{fixture_host}.net./',
+             f'https://{fixture_host}.net:8443@example.net/',f'https://{fixture_host}.net.example.org/']:
+  assert rule_match not in w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})',url)['matchedRules']
  menu(p,'demoRun')
  expect(p.locator('.checkRow[data-status=demoOff]')).to_have_count(10)
  expect(p.locator('.checkRow[data-status=demoPass]')).to_have_count(1)
@@ -178,7 +188,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   assert w.evaluate('regex=>chrome.declarativeNetRequest.isRegexSupported({regex})',row['rule']['condition']['regexFilter'])['isSupported']
   match=w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})',row['example'])
   assert dict(ruleId=row['rule']['id'],rulesetId=row['set']) in match['matchedRules']
- print('D20 All 95 production rules supported and matched in Chrome')
+ for h in ['login.microsoftonline.com','www.canada.ca','www.td.com','paypal.com','chatgpt.com','claude.ai','perplexity.ai','deepseek.com','x.ai','grok.com','mistral.ai','midjourney.com','cursor.com','translate.goog','github.io']:
+  assert not w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})','https://'+h+'/')['matchedRules']
+ print('D20 All 331 production rules supported and matched in Chrome')
  hosts=[r['host'] for r in json.load(open('src/data.json'))['structuralRules']]
  for h in hosts:
   u=local(h+'.verify.secure-726.org')
@@ -187,7 +199,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   q.wait_for_timeout(220)
  assert not hits
  print('34 structural blocks, server requests',len(hits))
- for h in [x+'.verify.company.org' for x in hosts]+['easyweb.td.com','other.easyweb.td.com.verify.secure-726.org']:
+ # Embedded-domain rules now cover some of the old .verify neighbors.
+ # Use a non-access label to exercise the allowed neighbor boundary.
+ for h in [x+'.docs.company.org' for x in hosts]+['easyweb.td.com','other.easyweb.td.com.verify.secure-726.org']:
   q.goto(local(h)+'/easyweb.td.com.verify.secure-726.org')
  assert len([x for x in hits if '/local/' in x])==len(hosts)+2
  menu(p,'groups');p.locator('.group').first.click();confirm(p)

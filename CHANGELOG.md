@@ -1,3 +1,11 @@
+# 1.7.1
+
+Expand 95 built-in patterns to 331, focusing on banking, government and AI account impersonation. Keep the existing signed feed, permissions and optional AI. Historical test results and limitations: [1.7.1](docs/1.7.1.md).
+
+# 1.7.0
+
+Default coverage expanded to 95 patterns; new installs enable signed list updates, while existing choices remain unchanged.
+
 # 1.6.2
 
 Brief per-tab shield pulse replaces the green ON badge. Amber and red shields supplement existing risk and warning cues. Test your protection includes a shield preview, optional AI test and list setting. A third classifier is evaluated offline with broader weak-label samples; only a qualified model may replace the existing opt-in classifier. The daily list review includes aggregate research scoring without changing publication criteria. No added permissions or preference schema changes.
