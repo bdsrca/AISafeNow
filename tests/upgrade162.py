@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  p=c.new_page();p.goto(base+'settings.html');p.locator('.summary').wait_for()
  state=w.evaluate('chrome.storage.local.get(null)')
  for k in ('paused','onlineLists','listAttempt','warningTotal','installed'):assert state[k]==seed[k],k
- assert state['prefs']['catalogVersion']=='1.7.0'
+ assert state['prefs']['catalogVersion']=='1.7.1'
  for k in ('locale','regions','disabledBrandIds','personalLists','contacts'):assert state['prefs'][k]==prefs[k],k
  assert len(w.evaluate('chrome.declarativeNetRequest.getDynamicRules()'))==1
  assert 'CA_delivery' not in w.evaluate('chrome.declarativeNetRequest.getEnabledRulesets()')

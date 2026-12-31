@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { generateKeyPairSync, sign } from "node:crypto";
+import {newOfficialRoots} from "../src/offline-171.js";
 import {defaultProtection} from "../src/default-protection.js";
 import {protectedPopular} from "../src/popular-guard.js";
 import {combine,expand,consensus} from "../maintenance/finance.js";
@@ -12,11 +13,18 @@ const now=Date.UTC(2026,11,31);
 const empty={version:0,entries:[]};
 test("narrow default rules match positive fixtures, not official roots or ordinary words",()=>{
  const rows=defaultProtection(data);
- assert.equal(rows.length,61);assert.equal(new Set(rows.map(x=>x.rule.id)).size,61);
+ assert.equal(rows.length,297);assert.equal(new Set(rows.map(x=>x.rule.id)).size,297);
  for(const {example,rule} of rows)assert.match(example,new RegExp(rule.condition.regexFilter,"i"));
  for(const h of ["scotiabank.ca","amazon.com","chatgpt.com","appleid-news.com","canadapost-tracking.com","irsusa-news.org",
-   ...data.brands.flatMap(b=>b.hostRules.map(r=>r.host)),...data.sensitive.map(r=>r.host)])
+   ...data.brands.flatMap(b=>b.hostRules.map(r=>r.host)),...data.sensitive.map(r=>r.host),...newOfficialRoots])
    assert(!rows.some(r=>new RegExp(r.rule.condition.regexFilter,"i").test("https://"+h+"/")));
+ for(const {rule,example} of rows.filter(r=>r.rule.id>=92000)){
+   const re=new RegExp(rule.condition.regexFilter,"i");
+   assert(!re.test("https://safe.example.org/"+new URL(example).hostname+"/"));
+   assert(!re.test("https://"+new URL(example).hostname+".example.org/"));
+   assert(rule.condition.excludedRequestDomains.includes("google.com"));
+   for(const h of newOfficialRoots)assert(rule.condition.excludedRequestDomains.includes(h));
+ }
  for(const h of ["google.com","github.com","microsoft.com","amazon.com","apple.com"])assert(protectedPopular(h),h);
 });
 test("exact consensus requires both feeds and excludes popular and official roots, no subdomains",async()=>{

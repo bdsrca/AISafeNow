@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "previousRules": 95,
+  "newRules": 236,
+  "normalProxy": {
+    "total": 999822,
+    "previous": 0,
+    "additional": 0,
+    "combined": 0
+  },
+  "official": {
+    "total": 298,
+    "previous": 0,
+    "additional": 0,
+    "combined": 0
+  },
+  "recentReported": {
+    "total": 24944,
+    "previous": 0,
+    "additional": 0,
+    "combined": 0
+  },
+  "pdbLabelShapeOnly": {
+    "total": 106794,
+    "previous": 0,
+    "additional": 0,
+    "combined": 0
+  },
+  "uciNormal": {
+    "total": 134850,
+    "previous": 0,
+    "additional": 0,
+    "combined": 0
+  },
+  "uciPhishing": {
+    "total": 100945,
+    "previous": 0,
+    "additional": 3,
+    "combined": 3
+  },
+  "inputs": {
+    "majestic.csv": "293e86433974f03a09b054ab6313c2d5733c7b015b04bedaa78f375f8a19bd60",
+    "phishdestroy.txt": "6e10473121415e885109a80dedae7110c8b006458b045cb720923f3a0644f562",
+    "pdb-labels.txt": "65bfc63736504d295c2d888577a651dcbc98b7b84c41b055920fbf11ef27755c",
+    "bw171-uci.tsv": "f000f0df2ccf2b22409da4ea12b53ed93354a269bedced0592c34764d3beb298"
+  },
+  "note": "Weak labels, historical samples, and synthetic .com reconstruction for PDB label shapes; not field FPR or proof of novel attacks. No addresses are written in this report."
+}

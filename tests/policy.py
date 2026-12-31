@@ -52,6 +52,10 @@ def verify(path,expected=None):
   for group,count in [('CA_bank',14),('US_bank',10),('CA_gov',3),('US_gov',2),('CA_delivery',6),('US_delivery',1),('global_account',25)]:
    expected[group].update(range(start,start+count))
    start+=count
+  start=92000
+  for group,count in [('CA_bank',64),('US_bank',28),('CA_gov',32),('US_gov',28),('global_account',30),('CA_bank',17),('US_bank',14),('CA_gov',5),('US_gov',8),('global_account',10)]:
+   expected[group].update(range(start,start+count))
+   start+=count
   require(sorted(x['id'] for x in groups)==sorted(expected),'group mismatch')
   for group in groups:
    file='rules/'+group['id']+'.json'

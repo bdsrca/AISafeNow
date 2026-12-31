@@ -132,7 +132,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   expect(p.locator('.bar .official')).to_have_text(label)
  localeTo(p,'en')
  p.close()
- p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status div.metric span')).to_have_text(['Active rules','95','Warnings shown','0'])
+ p=c.new_page();p.goto(base+'popup.html');expect(p.locator('.status div.metric span')).to_have_text(['Active rules','331','Warnings shown','0'])
  expect(p.locator('.status strong')).to_have_text('Protection level')
  expect(p.locator('.status a span')).to_have_text(['Blocklist','Not available yet'])
  expect(p.locator('details')).to_have_count(0)
@@ -178,7 +178,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   assert w.evaluate('regex=>chrome.declarativeNetRequest.isRegexSupported({regex})',row['rule']['condition']['regexFilter'])['isSupported']
   match=w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})',row['example'])
   assert dict(ruleId=row['rule']['id'],rulesetId=row['set']) in match['matchedRules']
- print('D20 All 95 production rules supported and matched in Chrome')
+ for h in ['login.microsoftonline.com','www.canada.ca','www.td.com','paypal.com','chatgpt.com','claude.ai','perplexity.ai','deepseek.com','x.ai','grok.com','mistral.ai','midjourney.com','cursor.com','translate.goog','github.io']:
+  assert not w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})','https://'+h+'/')['matchedRules']
+ print('D20 All 331 production rules supported and matched in Chrome')
  hosts=[r['host'] for r in json.load(open('src/data.json'))['structuralRules']]
  for h in hosts:
   u=local(h+'.verify.secure-726.org')
