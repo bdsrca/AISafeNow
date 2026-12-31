@@ -41,7 +41,7 @@ def route(r):
  u=r.request.url
  if delay and u==remote:
   held.append(r);return
- if r.request.resource_type!='document':external.append(u)
+ if r.request.resource_type!='document' and u!='https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v4.json':external.append(u)
  if u=='https://example.org/start':r.fulfill(status=302,headers={'location':device})
  else:r.fulfill(content_type='text/html',body='<iframe src="'+remote+'"></iframe>' if u.endswith('/frame') else 'fixture')
 def launch():
@@ -432,7 +432,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   assert allow()
  menu(p,'clear');p.locator('.danger').click();confirm(p);confirm(p);p.wait_for_timeout(400)
  assert not allow()
- assert set(w.evaluate('chrome.storage.local.get(null)'))<= {'installed','protection'}
+ # The signed-list request cooldown is not browsing data; it survives a reset.
+ cleared=w.evaluate('chrome.storage.local.get(null)')
+ assert set(cleared)<= {'installed','protection','listAttempt'}
+ assert cleared.get('listAttempt')==before.get('listAttempt')
  assert not w.evaluate('chrome.declarativeNetRequest.getDynamicRules()')
  q.goto(base+'popup.html')
  menu(p,'groups')
