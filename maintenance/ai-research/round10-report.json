@@ -1,0 +1,66 @@
+{
+  "schema": 10,
+  "enabled": false,
+  "eligibleForClient": false,
+  "prospectiveHoldout": false,
+  "representativeFieldSample": false,
+  "training": {
+    "lexical": [
+      161448,
+      51646
+    ],
+    "stacker": [
+      70000,
+      20541
+    ],
+    "hardNegatives": 1448
+  },
+  "cutoff": 5.696024683938837,
+  "developmentNegatives": 90000,
+  "validation": {
+    "catalog": {
+      "flagged": 0,
+      "n": 214,
+      "rate": 0.0,
+      "upper95": 0.013901222070988156
+    },
+    "normalHoldout": {
+      "flagged": 0,
+      "n": 90000,
+      "rate": 0.0,
+      "upper95": 3.328536018070595e-05
+    },
+    "pdbHoldout": {
+      "flagged": 235,
+      "n": 15474,
+      "rate": 0.015186764895954503,
+      "upper95": 0.01690556313840476
+    },
+    "uciHoldout": {
+      "flagged": 8,
+      "n": 1144,
+      "rate": 0.006993006993006993,
+      "upper95": 0.012582226277891191
+    },
+    "phishdestroyExternal": {
+      "flagged": 35,
+      "n": 18161,
+      "rate": 0.0019272066516161004,
+      "upper95": 0.002554350639948155
+    },
+    "draglineExternal": {
+      "flagged": 2,
+      "n": 436,
+      "rate": 0.0045871559633027525,
+      "upper95": 0.014368921775049146
+    }
+  },
+  "inputs": {
+    "majestic": "293e86433974f03a09b054ab6313c2d5733c7b015b04bedaa78f375f8a19bd60",
+    "pdb": "65bfc63736504d295c2d888577a651dcbc98b7b84c41b055920fbf11ef27755c",
+    "uci": "f000f0df2ccf2b22409da4ea12b53ed93354a269bedced0592c34764d3beb298",
+    "phishdestroy": "6e10473121415e885109a80dedae7110c8b006458b045cb720923f3a0644f562",
+    "dragline": "f6cbb2530d34d25cf9e30dec0e925c3516e719c4e69999eac6b4017b2e28677d"
+  },
+  "elapsedSeconds": 34.5
+}
