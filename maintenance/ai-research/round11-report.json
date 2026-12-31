@@ -1,0 +1,84 @@
+{
+  "schema": 11,
+  "enabled": false,
+  "eligibleForClient": false,
+  "prospectiveHoldout": false,
+  "representativeFieldSample": false,
+  "training": {
+    "lexical": [
+      161412,
+      52181
+    ],
+    "stacker": [
+      70000,
+      20327
+    ],
+    "hardNegatives": 1412
+  },
+  "cutoff": 5.689730786854595,
+  "stratumCutoffs": {
+    "brand-action": 5.689730786854595,
+    "action": 4.478055558861189,
+    "structured": 5.689730786854595,
+    "other": 5.530730461070465
+  },
+  "stratumDevCounts": {
+    "brand-action": 2,
+    "action": 1036,
+    "structured": 2649,
+    "other": 86313
+  },
+  "developmentNegatives": 90000,
+  "validation": {
+    "catalog": {
+      "flagged": 0,
+      "globalThresholdFlagged": 0,
+      "n": 214,
+      "rate": 0.0,
+      "upper95": 0.013901222070988156
+    },
+    "normalHoldout": {
+      "flagged": 0,
+      "globalThresholdFlagged": 0,
+      "n": 90000,
+      "rate": 0.0,
+      "upper95": 3.328536018070595e-05
+    },
+    "pdbHoldout": {
+      "flagged": 412,
+      "globalThresholdFlagged": 91,
+      "n": 15440,
+      "rate": 0.026683937823834197,
+      "upper95": 0.02891688911845478
+    },
+    "uciHoldout": {
+      "flagged": 13,
+      "globalThresholdFlagged": 2,
+      "n": 1105,
+      "rate": 0.011764705882352941,
+      "upper95": 0.018639658910539324
+    },
+    "phishdestroyExternal": {
+      "flagged": 46,
+      "globalThresholdFlagged": 8,
+      "n": 18161,
+      "rate": 0.0025329001706954463,
+      "upper95": 0.003237435463643713
+    },
+    "draglineExternal": {
+      "flagged": 2,
+      "globalThresholdFlagged": 1,
+      "n": 436,
+      "rate": 0.0045871559633027525,
+      "upper95": 0.014368921775049146
+    }
+  },
+  "inputs": {
+    "majestic": "293e86433974f03a09b054ab6313c2d5733c7b015b04bedaa78f375f8a19bd60",
+    "pdb": "65bfc63736504d295c2d888577a651dcbc98b7b84c41b055920fbf11ef27755c",
+    "uci": "f000f0df2ccf2b22409da4ea12b53ed93354a269bedced0592c34764d3beb298",
+    "phishdestroy": "6e10473121415e885109a80dedae7110c8b006458b045cb720923f3a0644f562",
+    "dragline": "f6cbb2530d34d25cf9e30dec0e925c3516e719c4e69999eac6b4017b2e28677d"
+  },
+  "elapsedSeconds": 33.5
+}

@@ -1,0 +1,3 @@
+## V11 research only
+
+Same source-balanced family with a fresh disjoint partition and four predefined lexical risk strata. Per-stratum calibration is permitted only with at least 1000 development negatives; no selection on the holdout. Normal holdout 0/90,000, official 0/214. PDB holdout 412/15,440 (vs 91 with global threshold), UCI holdout 13/1,105 (vs 2), PhishDestroy external 46/18,161 (vs 8), Dragline external 2/436 (vs 1). The repeated external datasets are diagnostics, not a new prospective holdout. Still far below release gate; candidate and numeric weights remain disabled. See V10 for sources and data preparation. Not runtime or Chrome validated.
