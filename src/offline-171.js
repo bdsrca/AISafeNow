@@ -30,7 +30,10 @@ export const newOfficialRoots = [
 export function extra171(excluded) {
  const out=[];let id=92000;
  const excludedRequestDomains=[...new Set([...excluded,...newOfficialRoots])].sort();
- const end="\\.(com|net|org|info|top|xyz|tk)(:[0-9]+)?(/|$)";
+ // Chrome's domain condition keeps the suffix alternatives out of RE2.
+ // The anchored regex still requires one host label and a complete authority.
+ const requestDomains=["com","net","org","info","top","xyz","tk"];
+ const end="\\.[a-z]+(:[0-9]+)?(/|$)";
  for(const [set,names] of Object.entries(identities)) {
   for(const brand of names.split(" ")) {
    for(const [expr,lure] of [[compound[set],compound[set].slice(1,-1).split("|")[0]],[second[set],second[set].slice(1,-1).split("|")[0]]]) {
@@ -40,7 +43,7 @@ export function extra171(excluded) {
       ? "(verify-subscription|subscription-verification)" : expr;
     const sample=clean===expr?lure:"verify-subscription";
     out.push({set,example:"https://"+brand+"-"+sample+".net/",rule:{id:id++,priority:1,action:{type:"block"},condition:{
-     regexFilter:"^https?://"+brand+"-"+clean+end,excludedRequestDomains,resourceTypes:["main_frame"]
+     regexFilter:"^https?://"+brand+"-"+clean+end,requestDomains,excludedRequestDomains,resourceTypes:["main_frame"]
     }}});
    }
   }

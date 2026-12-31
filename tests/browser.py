@@ -152,6 +152,15 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   if not supported['isSupported'] or dict(ruleId=row['rule']['id'],rulesetId=row['set']) not in match['matchedRules']:
    print('D20 rule',row['rule']['id'],'supported',supported,'match',match,flush=True)
    raise AssertionError('native static rule failure')
+ compound_rule=next(row for row in extra if 'requestDomains' in row['rule']['condition'])
+ fixture_host=compound_rule['example'].split('/')[2].removesuffix('.net')
+ rule_match=dict(ruleId=compound_rule['rule']['id'],rulesetId=compound_rule['set'])
+ for suffix in compound_rule['rule']['condition']['requestDomains']:
+  url=f'https://{fixture_host}.{suffix}:8443/'
+  assert rule_match in w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})',url)['matchedRules']
+ for url in [f'https://{fixture_host}.ca/',f'https://{fixture_host}.net./',
+             f'https://{fixture_host}.net:8443@example.net/',f'https://{fixture_host}.net.example.org/']:
+  assert rule_match not in w.evaluate('url=>chrome.declarativeNetRequest.testMatchOutcome({url,type:"main_frame"})',url)['matchedRules']
  menu(p,'demoRun')
  expect(p.locator('.checkRow[data-status=demoOff]')).to_have_count(10)
  expect(p.locator('.checkRow[data-status=demoPass]')).to_have_count(1)

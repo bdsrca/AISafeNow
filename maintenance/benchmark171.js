@@ -11,8 +11,17 @@ const rows=Object.entries(packagedSets(data)).filter(([k])=>!k.startsWith("adv_"
 const old=rows.filter(r=>r.id<92000),next=rows.filter(r=>r.id>=92000);
 function compile(rows){
  const any=new RegExp(rows.map(r=>"(?:"+r.condition.regexFilter+")").join("|"),"i");
- const regex=rows.map(r=>[new RegExp(r.condition.regexFilter,"i"),r.condition.excludedRequestDomains]);
- return (url,host)=>any.test(url)&&regex.some(([r,ex])=>r.test(url)&&!ex.some(d=>host===d||host.endsWith("."+d)));
+ const regex=rows.map(({condition})=>({
+  pattern:new RegExp(condition.regexFilter,"i"),
+  include:condition.requestDomains,
+  exclude:condition.excludedRequestDomains,
+ }));
+ return (url,host)=>{
+  if(!any.test(url))return false;
+  const matchesDomain=d=>host===d||host.endsWith("."+d);
+  return regex.some(({pattern,include,exclude})=>pattern.test(url)&&
+   (!include||include.some(matchesDomain))&&!exclude.some(matchesDomain));
+ };
 }
 const a=compile(old),b=compile(next);
 function check(list){
