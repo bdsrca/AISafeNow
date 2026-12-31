@@ -1,0 +1,65 @@
+{
+  "schema": 5,
+  "enabled": false,
+  "eligibleForClient": false,
+  "temporalHoldout": false,
+  "representativeFieldSample": false,
+  "training": {
+    "lexical": [
+      220000,
+      55436
+    ],
+    "stacker": [
+      85000,
+      18616
+    ]
+  },
+  "development": [
+    60000,
+    12281
+  ],
+  "cutoff": 5.543911098058575,
+  "diagnosticOneDevFalsePositiveCutoff": 5.3203963243514005,
+  "lexicalCutoff": 7.696185305213706,
+  "inputs": {
+    "majestic": "293e86433974f03a09b054ab6313c2d5733c7b015b04bedaa78f375f8a19bd60",
+    "gov": "aad0449bc724ed82bfb89938b6dfc777a2d80b9fbd1a6e8c5a7e61da4b3da869",
+    "pdb": "65bfc63736504d295c2d888577a651dcbc98b7b84c41b055920fbf11ef27755c",
+    "external": "6e10473121415e885109a80dedae7110c8b006458b045cb720923f3a0644f562"
+  },
+  "validation": {
+    "catalog": {
+      "flagged": 0,
+      "total": 214,
+      "rate": 0.0,
+      "upper95": 0.013901222070988156,
+      "lexicalOnly": 0,
+      "diagnostic": 0
+    },
+    "popularHoldout": {
+      "flagged": 1,
+      "total": 60000,
+      "rate": 1.6666666666666667e-05,
+      "upper95": 7.906194196241574e-05,
+      "lexicalOnly": 0,
+      "diagnostic": 3
+    },
+    "suspectHoldout": {
+      "flagged": 463,
+      "total": 12586,
+      "rate": 0.03678690608612745,
+      "upper95": 0.0396670746515734,
+      "lexicalOnly": 333,
+      "diagnostic": 599
+    },
+    "otherFeed": {
+      "flagged": 134,
+      "total": 18159,
+      "rate": 0.007379260972520513,
+      "upper95": 0.00851229478061734,
+      "lexicalOnly": 45,
+      "diagnostic": 156
+    }
+  },
+  "elapsedSeconds": 128.2
+}

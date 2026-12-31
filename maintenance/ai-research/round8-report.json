@@ -1,0 +1,525 @@
+{
+  "schema": 8,
+  "enabled": false,
+  "eligibleForClient": false,
+  "temporalHoldout": false,
+  "representativeFieldSample": false,
+  "training": {
+    "lexical": 52024,
+    "meta": 46731
+  },
+  "development": 39530,
+  "thresholds": {
+    "host": {
+      "0": 5.204113869466217,
+      "1": 5.02346952721119,
+      "5": 3.8889572903923195,
+      "30": 1.685976345430955
+    },
+    "url": {
+      "0": 3.319413968115675,
+      "1": 3.0985649851753525,
+      "5": 2.1111362311545387,
+      "30": -0.13459263239392708
+    }
+  },
+  "inputs": {
+    "uci": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+    "majestic": "293e86433974f03a09b054ab6313c2d5733c7b015b04bedaa78f375f8a19bd60",
+    "phishdestroy": "6e10473121415e885109a80dedae7110c8b006458b045cb720923f3a0644f562",
+    "dragline": "f6cbb2530d34d25cf9e30dec0e925c3516e719c4e69999eac6b4017b2e28677d"
+  },
+  "validation": {
+    "uciNormal": {
+      "host": {
+        "0": {
+          "flagged": 0,
+          "total": 39560,
+          "groups": 37862,
+          "groupsFlagged": 0,
+          "rate": 0.0,
+          "upper95": 7.572342893231818e-05
+        },
+        "1": {
+          "flagged": 0,
+          "total": 39560,
+          "groups": 37862,
+          "groupsFlagged": 0,
+          "rate": 0.0,
+          "upper95": 7.572342893231818e-05
+        },
+        "5": {
+          "flagged": 6,
+          "total": 39560,
+          "groups": 37862,
+          "groupsFlagged": 5,
+          "rate": 0.00015166835187057634,
+          "upper95": 0.0002993306672757233
+        },
+        "30": {
+          "flagged": 37,
+          "total": 39560,
+          "groups": 37862,
+          "groupsFlagged": 34,
+          "rate": 0.0009352881698685541,
+          "upper95": 0.0012302401776156206
+        }
+      },
+      "url": {
+        "0": {
+          "flagged": 1,
+          "total": 39560,
+          "groups": 37862,
+          "groupsFlagged": 1,
+          "rate": 2.5278058645096057e-05,
+          "upper95": 0.00011991001138184165
+        },
+        "1": {
+          "flagged": 1,
+          "total": 39560,
+          "groups": 37862,
+          "groupsFlagged": 1,
+          "rate": 2.5278058645096057e-05,
+          "upper95": 0.00011991001138184165
+        },
+        "5": {
+          "flagged": 5,
+          "total": 39560,
+          "groups": 37862,
+          "groupsFlagged": 4,
+          "rate": 0.0001263902932254803,
+          "upper95": 0.0002657305960655624
+        },
+        "30": {
+          "flagged": 32,
+          "total": 39560,
+          "groups": 37862,
+          "groupsFlagged": 29,
+          "rate": 0.0008088978766430738,
+          "upper95": 0.0010863621549507187
+        }
+      }
+    },
+    "uciPhishing": {
+      "host": {
+        "0": {
+          "flagged": 22912,
+          "total": 26841,
+          "groups": 15472,
+          "groupsFlagged": 14259,
+          "rate": 0.8536194627621921,
+          "upper95": 0.8571586611687977
+        },
+        "1": {
+          "flagged": 23148,
+          "total": 26841,
+          "groups": 15472,
+          "groupsFlagged": 14316,
+          "rate": 0.8624119816698335,
+          "upper95": 0.865859916861401
+        },
+        "5": {
+          "flagged": 23971,
+          "total": 26841,
+          "groups": 15472,
+          "groupsFlagged": 14514,
+          "rate": 0.89307402853843,
+          "upper95": 0.8961636243383722
+        },
+        "30": {
+          "flagged": 24607,
+          "total": 26841,
+          "groups": 15472,
+          "groupsFlagged": 14802,
+          "rate": 0.9167691218658023,
+          "upper95": 0.9195276341825233
+        }
+      },
+      "url": {
+        "0": {
+          "flagged": 26524,
+          "total": 26841,
+          "groups": 15472,
+          "groupsFlagged": 15383,
+          "rate": 0.9881897097723632,
+          "upper95": 0.9892536438272631
+        },
+        "1": {
+          "flagged": 26540,
+          "total": 26841,
+          "groups": 15472,
+          "groupsFlagged": 15389,
+          "rate": 0.9887858127491524,
+          "upper95": 0.9898222819628736
+        },
+        "5": {
+          "flagged": 26586,
+          "total": 26841,
+          "groups": 15472,
+          "groupsFlagged": 15408,
+          "rate": 0.9904996088074215,
+          "upper95": 0.99145262056699
+        },
+        "30": {
+          "flagged": 26652,
+          "total": 26841,
+          "groups": 15472,
+          "groupsFlagged": 15431,
+          "rate": 0.9929585335866771,
+          "upper95": 0.9937768649647036
+        }
+      }
+    },
+    "uciPhishingWithPath": {
+      "host": {
+        "0": {
+          "flagged": 5018,
+          "total": 7344,
+          "groups": 3196,
+          "groupsFlagged": 2481,
+          "rate": 0.6832788671023965,
+          "upper95": 0.6922209745090878
+        },
+        "1": {
+          "flagged": 5162,
+          "total": 7344,
+          "groups": 3196,
+          "groupsFlagged": 2503,
+          "rate": 0.7028867102396514,
+          "upper95": 0.7116654954973953
+        },
+        "5": {
+          "flagged": 5527,
+          "total": 7344,
+          "groups": 3196,
+          "groupsFlagged": 2570,
+          "rate": 0.7525871459694989,
+          "upper95": 0.7608624044187348
+        },
+        "30": {
+          "flagged": 5788,
+          "total": 7344,
+          "groups": 3196,
+          "groupsFlagged": 2725,
+          "rate": 0.7881263616557734,
+          "upper95": 0.7959522373789814
+        }
+      },
+      "url": {
+        "0": {
+          "flagged": 7344,
+          "total": 7344,
+          "groups": 3196,
+          "groupsFlagged": 3196,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "1": {
+          "flagged": 7344,
+          "total": 7344,
+          "groups": 3196,
+          "groupsFlagged": 3196,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "5": {
+          "flagged": 7344,
+          "total": 7344,
+          "groups": 3196,
+          "groupsFlagged": 3196,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "30": {
+          "flagged": 7344,
+          "total": 7344,
+          "groups": 3196,
+          "groupsFlagged": 3196,
+          "rate": 1.0,
+          "upper95": 1.0
+        }
+      }
+    },
+    "popularExternal": {
+      "host": {
+        "0": {
+          "flagged": 64912,
+          "total": 71806,
+          "groups": 67396,
+          "groupsFlagged": 61687,
+          "rate": 0.9039913099183913,
+          "upper95": 0.9057945502266579
+        },
+        "1": {
+          "flagged": 65469,
+          "total": 71806,
+          "groups": 67396,
+          "groupsFlagged": 62172,
+          "rate": 0.9117483218672534,
+          "upper95": 0.9134841620135218
+        },
+        "5": {
+          "flagged": 65711,
+          "total": 71806,
+          "groups": 67396,
+          "groupsFlagged": 62380,
+          "rate": 0.9151185137732223,
+          "upper95": 0.9168238361916508
+        },
+        "30": {
+          "flagged": 68189,
+          "total": 71806,
+          "groups": 67396,
+          "groupsFlagged": 64499,
+          "rate": 0.9496281647773167,
+          "upper95": 0.950964192899491
+        }
+      },
+      "url": {
+        "0": {
+          "flagged": 71806,
+          "total": 71806,
+          "groups": 67396,
+          "groupsFlagged": 67396,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "1": {
+          "flagged": 71806,
+          "total": 71806,
+          "groups": 67396,
+          "groupsFlagged": 67396,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "5": {
+          "flagged": 71806,
+          "total": 71806,
+          "groups": 67396,
+          "groupsFlagged": 67396,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "30": {
+          "flagged": 71806,
+          "total": 71806,
+          "groups": 67396,
+          "groupsFlagged": 67396,
+          "rate": 1.0,
+          "upper95": 1.0
+        }
+      }
+    },
+    "phishdestroyExternal": {
+      "host": {
+        "0": {
+          "flagged": 20208,
+          "total": 23781,
+          "groups": 21595,
+          "groupsFlagged": 18702,
+          "rate": 0.8497540052983474,
+          "upper95": 0.8535544998377562
+        },
+        "1": {
+          "flagged": 20245,
+          "total": 23781,
+          "groups": 21595,
+          "groupsFlagged": 18736,
+          "rate": 0.8513098692233295,
+          "upper95": 0.8550939084770623
+        },
+        "5": {
+          "flagged": 20377,
+          "total": 23781,
+          "groups": 21595,
+          "groupsFlagged": 18823,
+          "rate": 0.8568605189016442,
+          "upper95": 0.860584671690773
+        },
+        "30": {
+          "flagged": 21268,
+          "total": 23781,
+          "groups": 21595,
+          "groupsFlagged": 19570,
+          "rate": 0.8943274042302679,
+          "upper95": 0.8975916993285066
+        }
+      },
+      "url": {
+        "0": {
+          "flagged": 23781,
+          "total": 23781,
+          "groups": 21595,
+          "groupsFlagged": 21595,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "1": {
+          "flagged": 23781,
+          "total": 23781,
+          "groups": 21595,
+          "groupsFlagged": 21595,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "5": {
+          "flagged": 23781,
+          "total": 23781,
+          "groups": 21595,
+          "groupsFlagged": 21595,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "30": {
+          "flagged": 23781,
+          "total": 23781,
+          "groups": 21595,
+          "groupsFlagged": 21595,
+          "rate": 1.0,
+          "upper95": 1.0
+        }
+      }
+    },
+    "draglineExternal": {
+      "host": {
+        "0": {
+          "flagged": 476,
+          "total": 476,
+          "groups": 445,
+          "groupsFlagged": 445,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "1": {
+          "flagged": 476,
+          "total": 476,
+          "groups": 445,
+          "groupsFlagged": 445,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "5": {
+          "flagged": 476,
+          "total": 476,
+          "groups": 445,
+          "groupsFlagged": 445,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "30": {
+          "flagged": 476,
+          "total": 476,
+          "groups": 445,
+          "groupsFlagged": 445,
+          "rate": 1.0,
+          "upper95": 1.0
+        }
+      },
+      "url": {
+        "0": {
+          "flagged": 476,
+          "total": 476,
+          "groups": 445,
+          "groupsFlagged": 445,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "1": {
+          "flagged": 476,
+          "total": 476,
+          "groups": 445,
+          "groupsFlagged": 445,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "5": {
+          "flagged": 476,
+          "total": 476,
+          "groups": 445,
+          "groupsFlagged": 445,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "30": {
+          "flagged": 476,
+          "total": 476,
+          "groups": 445,
+          "groupsFlagged": 445,
+          "rate": 1.0,
+          "upper95": 1.0
+        }
+      }
+    },
+    "official": {
+      "host": {
+        "0": {
+          "flagged": 156,
+          "total": 289,
+          "groups": 213,
+          "groupsFlagged": 155,
+          "rate": 0.5397923875432526,
+          "upper95": 0.5892742724520745
+        },
+        "1": {
+          "flagged": 157,
+          "total": 289,
+          "groups": 213,
+          "groupsFlagged": 156,
+          "rate": 0.5432525951557093,
+          "upper95": 0.5926801309074478
+        },
+        "5": {
+          "flagged": 157,
+          "total": 289,
+          "groups": 213,
+          "groupsFlagged": 156,
+          "rate": 0.5432525951557093,
+          "upper95": 0.5926801309074478
+        },
+        "30": {
+          "flagged": 159,
+          "total": 289,
+          "groups": 213,
+          "groupsFlagged": 157,
+          "rate": 0.5501730103806228,
+          "upper95": 0.599484855454377
+        }
+      },
+      "url": {
+        "0": {
+          "flagged": 289,
+          "total": 289,
+          "groups": 213,
+          "groupsFlagged": 213,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "1": {
+          "flagged": 289,
+          "total": 289,
+          "groups": 213,
+          "groupsFlagged": 213,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "5": {
+          "flagged": 289,
+          "total": 289,
+          "groups": 213,
+          "groupsFlagged": 213,
+          "rate": 1.0,
+          "upper95": 1.0
+        },
+        "30": {
+          "flagged": 289,
+          "total": 289,
+          "groups": 213,
+          "groupsFlagged": 213,
+          "rate": 1.0,
+          "upper95": 1.0
+        }
+      }
+    }
+  },
+  "elapsedSeconds": 34.4
+}

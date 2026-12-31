@@ -1,0 +1,164 @@
+{
+  "schema": 6,
+  "enabled": false,
+  "eligibleForClient": false,
+  "temporalHoldout": false,
+  "representativeFieldSample": false,
+  "training": {
+    "lexical": [
+      172003,
+      51438
+    ],
+    "meta": [
+      65000,
+      5394
+    ]
+  },
+  "development": [
+    60000,
+    885
+  ],
+  "thresholds": {
+    "0": 5.22817127693242,
+    "1": 5.206418986513977,
+    "5": 4.798958544056622,
+    "30": 3.6280993265557977,
+    "60": 3.3443262477450886
+  },
+  "validation": {
+    "popularHoldout": {
+      "0": {
+        "flagged": 1,
+        "total": 60000,
+        "rate": 1.6666666666666667e-05,
+        "upper95": 7.906194196241574e-05,
+        "labelFlags": 1,
+        "labels": 56610
+      },
+      "1": {
+        "flagged": 1,
+        "total": 60000,
+        "rate": 1.6666666666666667e-05,
+        "upper95": 7.906194196241574e-05,
+        "labelFlags": 1,
+        "labels": 56610
+      },
+      "5": {
+        "flagged": 1,
+        "total": 60000,
+        "rate": 1.6666666666666667e-05,
+        "upper95": 7.906194196241574e-05,
+        "labelFlags": 1,
+        "labels": 56610
+      },
+      "30": {
+        "flagged": 40,
+        "total": 60000,
+        "rate": 0.0006666666666666666,
+        "upper95": 0.0008677355267419432,
+        "labelFlags": 40,
+        "labels": 56610
+      },
+      "60": {
+        "flagged": 66,
+        "total": 60000,
+        "rate": 0.0011,
+        "upper95": 0.001349961348125161,
+        "labelFlags": 66,
+        "labels": 56610
+      }
+    },
+    "suspectHoldout": {
+      "0": {
+        "flagged": 64,
+        "total": 922,
+        "rate": 0.06941431670281996,
+        "upper95": 0.08477752660837837,
+        "labelFlags": 64,
+        "labels": 885
+      },
+      "1": {
+        "flagged": 68,
+        "total": 922,
+        "rate": 0.0737527114967462,
+        "upper95": 0.08949322633492703,
+        "labelFlags": 68,
+        "labels": 885
+      },
+      "5": {
+        "flagged": 150,
+        "total": 922,
+        "rate": 0.16268980477223427,
+        "upper95": 0.18402100200882884,
+        "labelFlags": 150,
+        "labels": 885
+      },
+      "30": {
+        "flagged": 248,
+        "total": 922,
+        "rate": 0.26898047722342733,
+        "upper95": 0.29407182862592607,
+        "labelFlags": 248,
+        "labels": 885
+      },
+      "60": {
+        "flagged": 271,
+        "total": 922,
+        "rate": 0.29392624728850325,
+        "upper95": 0.319613381315815,
+        "labelFlags": 270,
+        "labels": 885
+      }
+    },
+    "otherFeed": {
+      "0": {
+        "flagged": 21,
+        "total": 18819,
+        "rate": 0.0011158935118762952,
+        "upper95": 0.001606515665157789,
+        "labelFlags": 21,
+        "labels": 18161
+      },
+      "1": {
+        "flagged": 22,
+        "total": 18819,
+        "rate": 0.0011690312981561188,
+        "upper95": 0.0016688958630467461,
+        "labelFlags": 22,
+        "labels": 18161
+      },
+      "5": {
+        "flagged": 51,
+        "total": 18819,
+        "rate": 0.0027100271002710027,
+        "upper95": 0.00342095821766944,
+        "labelFlags": 51,
+        "labels": 18161
+      },
+      "30": {
+        "flagged": 421,
+        "total": 18819,
+        "rate": 0.02237100802380573,
+        "upper95": 0.024226464129623173,
+        "labelFlags": 404,
+        "labels": 18161
+      },
+      "60": {
+        "flagged": 587,
+        "total": 18819,
+        "rate": 0.031191880546256445,
+        "upper95": 0.033357194638024015,
+        "labelFlags": 553,
+        "labels": 18161
+      }
+    }
+  },
+  "inputs": {
+    "majestic": "293e86433974f03a09b054ab6313c2d5733c7b015b04bedaa78f375f8a19bd60",
+    "gov": "aad0449bc724ed82bfb89938b6dfc777a2d80b9fbd1a6e8c5a7e61da4b3da869",
+    "pdb": "65bfc63736504d295c2d888577a651dcbc98b7b84c41b055920fbf11ef27755c",
+    "pd2": "aca4cf1e9481570fc82ba836e2217d6789035957c6aa528cf543f01cb783de78",
+    "external": "6e10473121415e885109a80dedae7110c8b006458b045cb720923f3a0644f562"
+  },
+  "elapsedSeconds": 25.5
+}

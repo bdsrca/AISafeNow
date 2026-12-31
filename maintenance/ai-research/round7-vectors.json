@@ -1,0 +1,26 @@
+{
+  "labels": [
+    "example",
+    "ordinary-example",
+    "bluewall-example",
+    "fictional-payment-verify",
+    "example-login-72836",
+    "abc123xyz789",
+    "example-support",
+    "fictional-account-update",
+    "sample-news",
+    "sample-password-reset"
+  ],
+  "scores": [
+    -0.8173200344216986,
+    -0.23234873768056763,
+    0.219997029473191,
+    4.734105514620738,
+    3.258732104460035,
+    2.3989819806305386,
+    2.552141534725777,
+    3.9403380812692097,
+    -1.339991137744959,
+    3.952716628866992
+  ]
+}
