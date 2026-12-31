@@ -12,19 +12,11 @@ const families = [
   ["US_delivery","usps"],
   ["global_account","microsoft office365 outlook appleid icloud paypal coinbase netflix amazon whatsapp instagram facebook dropbox googledrive gmail telegram metamask chatgpt openai claudeai anthropic geminiai copilotai"],
 ];
-const credentials = "secure-login|account-verification|password-reset|account-recovery|billing-update";
-const sector = {
-  CA_bank:"online-?banking-?login|fraud-?alert-?verify|pending-?fund-?verify|e-?transfer-?confirm",
-  US_bank:"online-?banking-?login|fraud-?alert-?verify|pending-?fund-?verify|transfer-?confirm",
-  CA_gov:"tax-?refund-?claim|tax-?debt-?payment|benefit-?verify",
-  US_gov:"tax-?refund-?claim|tax-?debt-?payment|benefit-?verify",
-  CA_delivery:"unpaid-?postage|delivery-?fee|unpaid-?toll|delivery-?reschedule",
-  US_delivery:"unpaid-?postage|delivery-?fee|delivery-?reschedule",
-  global_account:"desktop-?installer|security-?update-?download|restore-?wallet|seed-?phrase-?verify|suspended-?account"
-};
-const tlds = "(com|net|org|info|top|xyz|vip|online|app|site|live|cyou|shop|click|link|help|support|pro|icu|cc|us|me|biz|tech|store|space|tk|ml)";
-const start = "^https?://([a-z0-9-]+\\.)*";
-const end = "\\."+tlds+"\\.?(:[0-9]+)?(/|$)";
+// Chrome imposes a tight RE2 memory budget. Use compact literal lures and
+// a small suffix set; no subdomain wildcard or nested permutation grammar.
+const credentials = "(account-verification|secure-login|password-reset)";
+const start = "^https?://";
+const end = "\\.(com|net|org|info|top|xyz|tk)(:[0-9]+)?(/|$)";
 export function defaultProtection(data) {
   const excludedRequestDomains = [...new Set([
     ...data.brands.flatMap(b=>b.hostRules.map(x=>suffix(x.host).domain)),
@@ -41,16 +33,16 @@ export function defaultProtection(data) {
   }
   for (const [set, names] of families) {
     for (const brand of names.split(" ")) {
-      const action="("+credentials+"|"+sector[set].replaceAll("-?","-")+")";
+      const action=credentials;
       // One distinctive brand prefix and a compound action, anchored to the final registrable label.
-      add(set,brand+"-"+action+"[0-9]{0,8}",
+      add(set,brand+"-"+action,
         "https://"+brand+"-account-verification.net/");
     }
   }
   // Highly specific recurring kit labels already screened by the signed-feed
   // policy. Restrict to the exact compound and numeric campaign suffix.
   for (const brand of ["facebook","instagram"]) {
-    add("global_account",brand+"-?(verify-?issue-?meta|checkpoint-?policy-?violation-?social-?network|policy-?form|business-?help-?center-?fanpage-?checkpoint)[0-9]{3,16}",
+    add("global_account",brand+"-verify-issue-meta[0-9]{3,8}",
       "https://"+brand+"-verify-issue-meta123.tk/");
   }
   return result;

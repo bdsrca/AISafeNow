@@ -160,8 +160,8 @@ export async function verifyList(
 }
 export function groupedRules(hosts) {
   const groups = [];
-  for (let i=0;i<hosts.length;i+=6) {
-    const chunk=hosts.slice(i,i+6);
+  for (let i=0;i<hosts.length;i+=2) {
+    const chunk=hosts.slice(i,i+2);
     const r=rule(chunk[0],offset+groups.length);
     r.condition.regexFilter = "^https?://([^/@?#]*@)?(" +
       chunk.map(h=>h.replaceAll(".","\\.")).join("|") + ")\\.?(:[0-9]+)?(/|$)";

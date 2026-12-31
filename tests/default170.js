@@ -45,6 +45,6 @@ test("exact consensus requires both feeds and excludes popular and official root
  assert.equal((await apply(now,["account"])).count,0);
  assert.equal((await apply(now+3*day)).count,0);
  assert.equal(rules.length,0);
- assert.equal(groupedRules(Array.from({length:1500},(_,i)=>"qa-"+i+".example")).length,250);
- assert(groupedRules(Array.from({length:1500},(_,i)=>"a".repeat(60)+i+".example")).every(r=>r.condition.regexFilter.length<550));
+ assert.equal(groupedRules(Array.from({length:1500},(_,i)=>"qa-"+i+".example")).length,750);
+ assert(groupedRules(Array.from({length:1500},(_,i)=>"a".repeat(60)+i+".example")).every(r=>r.condition.regexFilter.length<200));
 });

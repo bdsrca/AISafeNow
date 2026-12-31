@@ -122,8 +122,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  c,w=start();check_worker(w)
  assert w.url.startswith(base)
  current=w.evaluate('chrome.runtime.getManifest()')
- for key in ['permissions','optional_permissions','host_permissions','optional_host_permissions','content_security_policy']:
+ for key in ['permissions','optional_permissions','host_permissions','optional_host_permissions']:
   assert current.get(key)==old_manifest.get(key)
+ old_csp=old_manifest['content_security_policy']['extension_pages']
+ assert current['content_security_policy']['extension_pages']==old_csp.replace('/feeds/v3.json','/feeds/v4.json')
  page=c.new_page();page.goto(base+'settings.html');expect(page.locator('.region')).to_have_value('US')
  expect(page.locator('header strong')).to_have_text('BlueWall')
  saved=prefs()['prefs']

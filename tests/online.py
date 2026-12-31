@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     check()
     wait_for("chrome.storage.local.get('listFloor').then(x=>x.listFloor?.version==="+str(vectors["consensusVersion"])+")")
     rules=w.evaluate("chrome.declarativeNetRequest.getDynamicRules()")
-    assert len(rules)==2
+    assert len(rules)==4
     for r in rules:
         assert w.evaluate('regex=>chrome.declarativeNetRequest.isRegexSupported({regex})',r['condition']['regexFilter'])['isSupported']
     for h in vectors["synthetic"]:
