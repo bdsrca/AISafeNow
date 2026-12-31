@@ -9,18 +9,18 @@ const identities = {
  global_account: "chatgpt openai claudeai anthropic geminiai google-gemini copilotai microsoft-copilot cursorai perplexityai deepseek grokai midjourney mistralai github-copilot",
 };
 const compound = {
- CA_bank: "(verify-account|account-unlock|login-verification|identity-verification|secure-signin|security-verification)",
- US_bank: "(verify-account|account-unlock|login-verification|identity-verification|secure-signin|security-verification)",
- CA_gov: "(verify-identity|identity-verification|tax-refund-claim|benefit-payment-claim|secure-signin)",
- US_gov: "(verify-identity|identity-verification|tax-refund-claim|benefit-payment-claim|secure-signin)",
- global_account: "(verify-account|login-verification|identity-verification|secure-signin|account-unlock|billing-verification)",
+ CA_bank: "(verify-account|login-verification|secure-signin)",
+ US_bank: "(verify-account|login-verification|secure-signin)",
+ CA_gov: "(verify-identity|tax-refund-claim|benefit-payment-claim)",
+ US_gov: "(verify-identity|tax-refund-claim|benefit-payment-claim)",
+ global_account: "(verify-account|login-verification|billing-verification)",
 };
 const second = {
- CA_bank: "(confirm-transfer|transfer-verification|card-unlock|card-verification)",
- US_bank: "(confirm-transfer|transfer-verification|card-unlock|card-verification)",
+ CA_bank: "(confirm-transfer|transfer-verification|card-verification)",
+ US_bank: "(confirm-transfer|transfer-verification|card-verification)",
  CA_gov: "(claim-tax-refund|verify-benefit-payment|refund-verification)",
  US_gov: "(claim-tax-refund|verify-benefit-payment|refund-verification)",
- global_account: "(account-verification|secure-login|password-reset|verify-subscription|subscription-verification)",
+ global_account: "(account-verification|secure-login|verify-subscription)",
 };
 // Explicit roots include official AI tools not yet in the reminder catalog.
 export const newOfficialRoots = [
@@ -40,7 +40,7 @@ export function extra171(excluded) {
       ? "(verify-subscription|subscription-verification)" : expr;
     const sample=clean===expr?lure:"verify-subscription";
     out.push({set,example:"https://"+brand+"-"+sample+".net/",rule:{id:id++,priority:1,action:{type:"block"},condition:{
-     regexFilter:"^https?://"+brand+"-?"+clean.replaceAll("-","-?")+end,excludedRequestDomains,resourceTypes:["main_frame"]
+     regexFilter:"^https?://"+brand+"-"+clean+end,excludedRequestDomains,resourceTypes:["main_frame"]
     }}});
    }
   }
@@ -60,11 +60,11 @@ export function extra171(excluded) {
  // Separate exact access label (or compound) must be present after the
  // impersonated hostname; no generic URL-path scanning.
  const label="[a-z0-9-]+";
- const access="(login|signin|verify|verification|account|secure|auth|account-verify|secure-login|verify-account)";
- const tlds="(com|net|org|info|top|xyz|tk|ru|co|site|online)";
+ const access="(login|verify|signin)";
+ const tlds="(com|net|org|ru|co)";
  for(const [set,names] of Object.entries(embedded))for(const identity of names.split(" ")){
   if(identity.length<6)continue; // very short identities are ambiguous
-  const regexFilter="^https?://(www\\.)?"+identity.replaceAll(".","\\.")+"\\.("+label+"\\.)?"+access+"\\."+label+"\\."+tlds+"\\.?(:[0-9]+)?(/|$)";
+  const regexFilter="^https?://(www\\.)?"+identity.replaceAll(".","\\.")+"\\."+access+"\\."+label+"\\."+tlds+"\\.?(:[0-9]+)?(/|$)";
   const exclusions=[...new Set([...excludedRequestDomains,...protectedServices])].sort();
   out.push({set,example:"https://"+identity+".verify.fixture-example.net/",rule:{id:id++,priority:1,action:{type:"block"},condition:{regexFilter,excludedRequestDomains:exclusions,resourceTypes:["main_frame"]}}});
  }
