@@ -84,7 +84,7 @@ try:
    require(result['rebuild']==sha256,'builds differ')
  if mode!='policy':
   env.update(SAFENOW_ZIP=str(path),SAFENOW_SHA256=sha256)
-  suites=['browser','upgrade','online','signatures']
+  suites=['browser','menus','upgrade','online','signatures']
   if full:suites.extend(['fault','migrate','regions'])
   if full:
    # Exercise a real same-profile upgrade from the exact last version.
@@ -99,18 +99,21 @@ try:
     env['SAFENOW_PREVIOUS_ZIP']=str(root/'BlueWall-Chrome-v1.6.2.zip')
     browser=command('browser','python3','tests/display.py',*suites,'upgrade162')
    require('D19 1.6.2 upgrade' in browser,'1.6.2 migration missing')
-   with tempfile.TemporaryDirectory() as previous:
-    root=Path(previous)
-    archive=root/'previous.tar'
-    subprocess.run(['git','archive','--format=tar','-o',str(archive),'c0d360d894b2f3dfe92d7d24d0ebc96e5838d283'],check=True)
-    with tarfile.open(archive) as tar:tar.extractall(root,filter='data')
-    (root/'node_modules').symlink_to(Path('node_modules').resolve(),target_is_directory=True)
-    subprocess.run(['npm','run','package'],cwd=root,check=True,stdout=subprocess.DEVNULL)
-    env['SAFENOW_PREVIOUS_ZIP']=str(root/'BlueWall-Chrome-v1.7.0.zip')
-    env['SAFENOW_PREVIOUS_VERSION']='1.7.0'
-    migration=command('1.7.0 migration','python3','tests/display.py','upgrade162')
-   require('D19 1.7.0 upgrade' in migration,'1.7.0 migration missing')
+   for old_version, revision in [('1.7.0','c0d360d894b2f3dfe92d7d24d0ebc96e5838d283'),
+                                 ('1.7.1','5d13e63ac4cdd2afb4553f06c75b1d9af51c5bc0')]:
+    with tempfile.TemporaryDirectory() as previous:
+     root=Path(previous)
+     archive=root/'previous.tar'
+     subprocess.run(['git','archive','--format=tar','-o',str(archive),revision],check=True)
+     with tarfile.open(archive) as tar:tar.extractall(root,filter='data')
+     (root/'node_modules').symlink_to(Path('node_modules').resolve(),target_is_directory=True)
+     subprocess.run(['npm','run','package'],cwd=root,check=True,stdout=subprocess.DEVNULL)
+     env['SAFENOW_PREVIOUS_ZIP']=str(root/f'BlueWall-Chrome-v{old_version}.zip')
+     env['SAFENOW_PREVIOUS_VERSION']=old_version
+     migration=command(f'{old_version} migration','python3','tests/display.py','upgrade162')
+    require(f'D19 {old_version} upgrade' in migration,f'{old_version} migration missing')
   else:browser=command('browser','python3','tests/display.py',*suites)
+  require('D21 Menu audit passed' in browser,'extension menu audit missing')
   if full:require(browser.count('Fault message verified')==2,'fault checks incomplete')
   require('Browser assertions passed' in browser and 'upgrade, migration' in browser,'browser checks incomplete')
   result['chromium']=re.search(r'([\d.]+) launch to worker',browser)[1]

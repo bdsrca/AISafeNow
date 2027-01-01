@@ -1012,3 +1012,17 @@ header strong .wall {color:#007970}
 header img {transform:scale(1.25)}
 .shieldArt img {width:80px}
 .pulsePreview { margin: 0 16px 16px; min-height:48px; }
+
+.toolShortcuts, .previewActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.linkPreview input {
+  width: 100%;
+  min-height: 48px;
+  margin-block: 0.5rem;
+}
+.previewResult bdi { overflow-wrap: anywhere; }
+.briefStory { margin-block: 1rem; }
+.officialAction { font-weight: 650; }

@@ -44,6 +44,12 @@ The popup counts days with confirmed protection, active rules and warnings shown
 
 Pin BlueWall to the browser toolbar. With reminders enabled, the shield briefly lights up on selected HTTPS banking, government and account hosts when the relevant protection is active. It returns to normal in roughly one second; repeated visits within a few seconds stay quiet. This describes BlueWall’s status, not the safety of the site or a transaction. An amber ? is an optional AI hint; a red ! marks an actual BlueWall warning page, not every blocked request.
 
+## Check a link or read the safety briefing
+
+Open **Check a link before opening** from the popup or Settings. Paste a complete HTTP or HTTPS address. BlueWall shows the actual host and checks its packaged default patterns, local reminder patterns and any verified cached list. It does not visit or store the pasted address. Shortened links are not resolved.
+
+The **Daily safety brief** is a manually opened trial with a dated, bundled edition. Open a source only if you want to read the original notice. The bundled edition changes with extension updates.
+
 ## Check your setup
 
 Open **Settings → Test your protection**. BlueWall runs fixed examples through the current reminder engine, checks the navigation listeners and asks Chrome to simulate enabled basic rules where supported. “Enabled, untested” means Chrome did not provide a match result. No test site is opened. Preview the shield from this screen, see the AI test when opted in, and check whether online list updates are enabled. Sample subdomains under example.org may return a DNS error if typed into a browser. This check does not test live redirection, advanced rules or the online feed.
@@ -56,7 +62,7 @@ BlueWall is available as an unlisted Chrome Web Store extension. [Add to Chrome 
 
 For development or manual testing, you can also load an unpacked copy:
 
-1. Unzip `BlueWall-Chrome-v1.7.1.zip`.
+1. Unzip `BlueWall-Chrome-v1.7.2.zip`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder containing `manifest.json`.
 
