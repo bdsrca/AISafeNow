@@ -48,7 +48,7 @@ Pin BlueWall to the browser toolbar. With reminders enabled, the shield briefly 
 
 Open **Check a link before opening** from the popup or Settings. Paste a complete HTTP or HTTPS address. BlueWall shows the actual host and checks its packaged default patterns, local reminder patterns and any verified cached list. It does not visit or store the pasted address. Shortened links are not resolved.
 
-The **Daily safety brief** is a manually opened trial with a dated, bundled edition. Open a source only if you want to read the original notice. The bundled edition changes with extension updates.
+The **Daily safety brief** opens manually. It includes a dated offline edition and an optional signed online edition with official campaign alerts and known-exploited vulnerability notices. Turn updates on in the briefing to check GitHub when opening the page, at most once every 24 hours. Failed checks keep the last verified edition or fall back to the bundled copy. **BlueWall safety briefing** in GitHub Actions prepares an edition daily and publishes on main when the selected stories change.
 
 ## Check your setup
 
@@ -62,7 +62,7 @@ BlueWall is available as an unlisted Chrome Web Store extension. [Add to Chrome 
 
 For development or manual testing, you can also load an unpacked copy:
 
-1. Unzip `BlueWall-Chrome-v1.7.2.zip`.
+1. Unzip `BlueWall-Chrome-v1.7.3.zip`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder containing `manifest.json`.
 

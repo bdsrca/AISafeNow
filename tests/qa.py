@@ -100,7 +100,8 @@ try:
     browser=command('browser','python3','tests/display.py',*suites,'upgrade162')
    require('D19 1.6.2 upgrade' in browser,'1.6.2 migration missing')
    for old_version, revision in [('1.7.0','c0d360d894b2f3dfe92d7d24d0ebc96e5838d283'),
-                                 ('1.7.1','5d13e63ac4cdd2afb4553f06c75b1d9af51c5bc0')]:
+                                 ('1.7.1','5d13e63ac4cdd2afb4553f06c75b1d9af51c5bc0'),
+                                 ('1.7.2','cee7957b2b4bc93957ceae8c217f8c10e4edf648')]:
     with tempfile.TemporaryDirectory() as previous:
      root=Path(previous)
      archive=root/'previous.tar'
@@ -114,6 +115,7 @@ try:
     require(f'D19 {old_version} upgrade' in migration,f'{old_version} migration missing')
   else:browser=command('browser','python3','tests/display.py',*suites)
   require('D21 Menu audit passed' in browser,'extension menu audit missing')
+  require('D22 Briefing consent' in browser,'briefing browser verification missing')
   if full:require(browser.count('Fault message verified')==2,'fault checks incomplete')
   require('Browser assertions passed' in browser and 'upgrade, migration' in browser,'browser checks incomplete')
   result['chromium']=re.search(r'([\d.]+) launch to worker',browser)[1]

@@ -1117,14 +1117,54 @@ async function render() {
   }
   if (page === "briefing") {
     para(t.briefingNote);
-    para(t.edition + " · " + briefing.edition);
-    for (const story of briefing.stories) {
-      const article = el("article", "", main, "card briefStory");
-      el("h2", t[story.key], article);
-      el("time", story.date, article).dateTime = story.date;
-      para(t[story.key + "Help"], article);
-      link(t.sourceStory, story.url, article);
+    const controls = panel(main);
+    const content = el("section", "", main);
+    let interaction = 0;
+    const draw = (state) => {
+      if (attempt !== renderId || !content.isConnected) return;
+      controls.replaceChildren();
+      const setting = toggle(controls, t.briefingAuto, state.enabled, async () => {
+        const version = ++interaction;
+        setting.disabled = true;
+        try {
+          const next = await send("briefingToggle", { on: !state.enabled });
+          if (version !== interaction) return;
+          draw(next);
+          if (next.enabled) await refresh(version);
+        } finally {
+          if (setting.isConnected) setting.disabled = false;
+        }
+      });
+      setting.classList.add("briefingToggle");
+      para(t.briefingDisclosure, controls);
+      content.replaceChildren();
+      const bundled = !state.edition;
+      const date = bundled ? briefing.edition : new Date(state.edition.issued).toISOString().slice(0, 10);
+      const label = state.error
+        ? bundled ? t.briefingFailed : t.briefingFallback
+        : bundled ? t.briefingBundled : t.briefingVerified;
+      const status = para(label + " · " + t.edition + " " + date, content);
+      status.setAttribute("role", "status");
+      for (const story of state.edition?.stories ?? briefing.stories) {
+        const article = el("article", "", content, "card briefStory");
+        const heading = el("h2", story.title ?? t[story.key], article);
+        if (story.title) heading.lang = "en";
+        el("time", story.date, article).dateTime = story.date;
+        if (story.kind) {
+          const category = story.kind === "campaign" ? "briefingCampaign" : "briefingExploited";
+          el("strong", t[category], article);
+          para(t[category + "Help"], article);
+        } else para(t[story.key + "Help"], article);
+        link(t.sourceStory, story.url, article);
+      }
+    };
+    async function refresh(version) {
+      const updated = await send("briefingRefresh").catch(() => null);
+      if (updated && version === interaction) draw(updated);
     }
+    const state = await send("briefingState").catch(() => ({ enabled: false, edition: null }));
+    draw(state);
+    if (state.enabled && attempt === renderId) await refresh(interaction);
   }
   if (page === "exit") {
     para(t.after);

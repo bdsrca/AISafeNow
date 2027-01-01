@@ -1,13 +1,18 @@
+import { briefingLimit } from "./briefing-format.js";
+
 // Static public data only. Never accept a destination from messages or storage.
 const endpoint = "https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v4.json";
 const day = 86400000;
-const limit = 351000;
+const briefingEndpoint = "https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/briefing.json";
+
+export const download = (signal) => downloadPublic(endpoint, 351000, signal);
+export const downloadBriefing = (signal) => downloadPublic(briefingEndpoint, briefingLimit, signal);
 
 export function due(last, now) {
   return !Number.isSafeInteger(last) || last > now || now - last >= day;
 }
 
-export async function download(signal) {
+async function downloadPublic(endpoint, limit, signal) {
   const response = await fetch(endpoint, {
     method: "GET",
     mode: "cors",

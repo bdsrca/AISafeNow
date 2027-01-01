@@ -3,6 +3,7 @@
 import { generateKeyPairSync, sign } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { build } from "esbuild";
+import { kevSource, signatureDomain } from "../src/briefing-format.js";
 import {autoKey} from "../src/auto-policy.js";
 import {combine,expand,consensus} from "../maintenance/finance.js";
 import { verifyList } from "../src/threat.js";
@@ -59,6 +60,14 @@ const consensusTrust={...trust,keys:{...trust.keys,[autoKey]:trust.keys.qa},sour
 await verifyList(signedConsensus,consensusTrust,data);
 const first = bundle(1, ["sample-qa-only.org"]);
 await verifyList(first, trust, data);
+const briefingBytes = Buffer.from(signatureDomain + JSON.stringify({
+  schema: 1, issued: now - 1000, stories: [{
+    kind: "exploited", date: new Date(now - 86400000).toISOString().slice(0, 10),
+    title: "Briefing browser fixture · CVE-2026-10000", url: kevSource,
+  }],
+}));
+const briefing = { bytes: briefingBytes.toString("base64"),
+  signature: sign("sha256", briefingBytes, { key: privateKey, dsaEncoding: "ieee-p1363" }).toString("base64") };
 writeFileSync(
   out + "/vectors.json",
   JSON.stringify({
@@ -67,6 +76,7 @@ writeFileSync(
     next: bundle(2, ["next-qa-only.org"]),
     removed: bundle(3, []),
     consensus:signedConsensus,
+    briefing,
     consensusVersion:now,
     synthetic,
   }),
