@@ -3,8 +3,10 @@ import es from "./es.json" with { type: "json" };
 import { scope, regional, available } from "./region.js";
 import en from "./en.json" with { type: "json" };
 import zh from "./zh.json" with { type: "json" };
+import { previewLink } from "./link-preview.js";
+import { briefing } from "./briefing.js";
 import data from "./data.json" with { type: "json" };
-import { defaults, migrate, host, suffix, validate } from "./core.js";
+import { defaults, migrate, host, suffix, validate, entry } from "./core.js";
 const version = chrome.runtime.getManifest().version;
 const main = document.querySelector("main"),
   page = location.pathname.slice(1, -5);
@@ -575,6 +577,8 @@ function settings(s) {
       "val",
     );
     const tools = panel(detail);
+    const shortcuts = el("nav", "", tools, "toolShortcuts");
+    for (const name of ["linkcheck", "briefing"]) link(t[name], name + ".html", shortcuts);
     route(tools, "demoRun");
     route(tools, "advanced");
     route(el("footer", "", detail), "about");
@@ -784,22 +788,30 @@ async function warning(attempt) {
   el("strong", domain, address);
   leave.before(box);
   const brand = data.brands.find((b) => b.id === r.id);
+  const sceneInfo = data.sensitive.find((item) => item.id === r.id);
+  const microsoft = data.brands.find((b) => b.id === "microsoft");
+  const official = (label, url) => {
+    const a = link(t.officialOpen + " · " + label + " · " + new URL(url).hostname, url);
+    a.target = "_self";
+    a.className = "officialAction";
+  };
   if (r.id === "government") {
-    link(t.government + " · www.canada.ca", data.government.start);
+    official(t.government, data.government.start);
     for (const id of data.government.members) {
       const b = data.brands.find((x) => x.id === id);
-      link(brandLabel(b), b.officialStarts[0].url);
+      official(brandLabel(b), b.officialStarts[0].url);
     }
   } else if (brand) {
-    const start = brand.officialStarts[0].url;
-    link(
-      t.links + " · " + brandLabel(brand) + " · " + new URL(start).hostname,
-      start,
-    );
+    official(brandLabel(brand), brand.officialStarts[0].url);
+  } else if (pause && sceneInfo?.category === "DEVICE_CODE" && microsoft) {
+    official(brandLabel(microsoft), microsoft.officialStarts[0].url);
+  } else if (pause && sceneInfo?.category === "REMOTE_SUPPORT") {
+    official(t.REMOTE_SUPPORT, new URL(entry(sceneInfo)).origin + "/");
   } else if (!pause) {
     const b = p.personalLists.watch.find((x) => "user:" + x.host === r.id);
     if (b) para(t.watch + " · " + b.name + " · " + b.host);
     para(t.app);
+    link(t.officialDirectory, "links.html");
   }
   if (r.advanced) para(t.callFirst).className = "callFirst";
   if (p.contacts.length) family(section("shortContact", !!r.advanced));
@@ -1051,7 +1063,67 @@ async function render() {
       else if (s.on) link(t.help, "help.html").className = "primary";
       else link(t.enable, "settings.html").className = "primary";
       if (!s.on || broken) link(t.help, "help.html");
+      const tools = el("nav", "", main, "toolShortcuts");
+      for (const name of ["linkcheck", "briefing"]) link(t[name], name + ".html", tools);
       el("footer", "BlueWall " + version + " · " + data.release.packagedAt);
+    }
+  }
+  if (page === "linkcheck") {
+    const box = el("section", "", main, "card linkPreview");
+    para(t.previewNote, box);
+    const label = el("label", t.previewInput, box);
+    label.htmlFor = "checkAddress";
+    const input = el("input", "", box);
+    input.id = "checkAddress";
+    input.type = "text";
+    input.dir = "ltr";
+    input.inputMode = "url";
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.maxLength = 4096;
+    input.placeholder = "https://example.org/";
+    const actions = el("div", "", box, "previewActions");
+    const result = el("div", "", box, "previewResult");
+    result.setAttribute("role", "status");
+    let generation = 0;
+    input.oninput = () => { generation++; result.replaceChildren(); };
+    const check = button(t.previewRun, async () => {
+      const current = ++generation;
+      const preview = await previewLink(input.value);
+      if (current !== generation || !result.isConnected) return;
+      result.replaceChildren();
+      if (!preview) { para(t.previewInvalid, result); return; }
+      const notes = [
+        preview.offline && t.previewOffline, preview.signed && t.previewSigned,
+        preview.reminder && t.previewReminder, preview.shortened && t.previewShort,
+        preview.credentials && t.previewCredentials,
+      ].filter(Boolean);
+      el("strong", notes.length ? t.previewReview : t.previewQuiet, result);
+      const actual = el("p", t.actual + " ", result);
+      el("bdi", preview.hostname, actual).dir = "ltr";
+      for (const note of notes) para(note, result);
+      if (!preview.listAvailable) para(t.previewNoList, result);
+    }, actions, "primary");
+    button(t.previewClear, () => {
+      generation++;
+      input.value = "";
+      result.replaceChildren();
+      input.focus();
+    }, actions);
+    input.onkeydown = (event) => {
+      if (event.key === "Enter") { event.preventDefault(); check.click(); }
+    };
+    nav("links", "help");
+  }
+  if (page === "briefing") {
+    para(t.briefingNote);
+    para(t.edition + " · " + briefing.edition);
+    for (const story of briefing.stories) {
+      const article = el("article", "", main, "card briefStory");
+      el("h2", t[story.key], article);
+      el("time", story.date, article).dateTime = story.date;
+      para(t[story.key + "Help"], article);
+      link(t.sourceStory, story.url, article);
     }
   }
   if (page === "exit") {

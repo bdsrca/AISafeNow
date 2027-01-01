@@ -1,5 +1,13 @@
 # 1.7.1
 
+## 1.7.2
+
+- Check a pasted link locally before opening it. The preview displays the actual host and checks the default rules, verified cached list and local warning patterns without visiting or saving the address.
+- Warnings can open a reviewed official entry point. The official destination is distinct from continuing to the original address.
+- Open the trial safety briefing from the popup or settings. The dated edition ships with the extension and updates with the package.
+- Browser QA audits the extension menus in four languages and tests migration from 1.7.1.
+
+
 Expand 95 built-in patterns to 331, focusing on banking, government and AI account impersonation. Keep the existing signed feed, permissions and optional AI. Historical test results and limitations: [1.7.1](docs/1.7.1.md).
 
 # 1.7.0

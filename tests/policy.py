@@ -32,7 +32,7 @@ def verify(path,expected=None):
   require(len(data['brands'])>=60 and len({r['host'] for x in data['brands'] for r in x['hostRules']})>=120 and len(data['sensitive'])>=32 and len({x['host'] for x in data['sensitive']})>=10,'insufficient coverage')
   allowed=set('region-catalog.json _locales/es/messages.json _locales/fr/messages.json defaults.json manifest.json ui.js release.json NOTICE.txt style.css shield.svg family.png mark.svg _locales/en/messages.json _locales/zh_CN/messages.json'.split())
   allowed.add(m['background']['service_worker'])
-  allowed.update(x+'.html' for x in 'welcome popup warning exit settings links help'.split())
+  allowed.update(x+'.html' for x in 'welcome popup warning exit settings links help linkcheck briefing'.split())
   for size in (16,32,48,128):
    icon=str(size)+'.png'
    require(m['icons'][str(size)]==icon and Image.open(BytesIO(z.read(icon))).size==(size,size),'invalid icon')

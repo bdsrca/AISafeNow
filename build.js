@@ -49,7 +49,8 @@ assert.equal(
 assert.equal(rules.length, 0, "Unsigned curated data is forbidden");
 put("defaults.json", read("src/defaults.json"));
 manifest.declarative_net_request ??= { rule_resources: [] };
-for (const [id, items] of Object.entries(packagedSets(data))) {
+const ruleSets = Object.entries(packagedSets(data));
+for (const [id, items] of ruleSets) {
   const path = "rules/" + id + ".json";
   put(path, items);
   manifest.declarative_net_request.rule_resources.push({
@@ -89,6 +90,8 @@ for (const name of [
   "settings",
   "warning",
   "help",
+  "linkcheck",
+  "briefing",
   "links",
   "exit",
 ])
@@ -105,10 +108,27 @@ for (const f of [
   ...fs.readdirSync("src/indicator").map(f => "indicator/" + f),
 ])
   put(f, fs.readFileSync("src/" + f));
+const domains = [];
+const domainIndexes = new Map();
+const checks = ruleSets.filter(([id]) => !id.startsWith("adv_")).flatMap(([, rows]) =>
+  rows.map(({ condition }) => {
+    const excluded = condition.excludedRequestDomains ?? [];
+    const key = JSON.stringify(excluded);
+    if (!domainIndexes.has(key)) {
+      domainIndexes.set(key, domains.length);
+      domains.push(excluded);
+    }
+    return { pattern: condition.regexFilter, sensitive: condition.isUrlFilterCaseSensitive,
+      include: condition.requestDomains, exclude: domainIndexes.get(key) };
+  }),
+);
 await build({
   entryPoints: {
     [manifest.background.service_worker.slice(0, -3)]: "src/worker.js",
     ui: "src/ui.js",
+  },
+  define: {
+    "globalThis.BLUEWALL_PREVIEW_RULES": JSON.stringify({ domains, checks }),
   },
   outdir: dir,
   bundle: true,

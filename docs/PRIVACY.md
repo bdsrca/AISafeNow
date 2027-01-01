@@ -1,5 +1,8 @@
 # BlueWall privacy policy · version 1.6.0
 
+**Check a link.** A pasted address is used only in the extension page to check built-in rules, local warning patterns and any verified cached list. BlueWall neither visits nor sends the pasted address and does not save it. The safety briefing is packaged with the extension. Choosing an official link or an article opens the named external site.
+
+
 This extension runs locally in your regular desktop Chrome profile. There is no user account, synchronization, telemetry, advertising, server, automated report, profiling service, sale or sharing of data. It does not inspect web page text, typed passwords, mail, files, calls or device codes.
 
 **Region and days.** A new installation uses English and covers the United States and Canada. Change either independently. We never infer your location. This profile stores a count and the most recent counted local date. A day counts once when protection is confirmed. Inactive or missed days are not filled in. Clearing personal data clears the count. The next active check can start again at one.

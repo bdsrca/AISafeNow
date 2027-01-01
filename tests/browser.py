@@ -304,6 +304,8 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert all(t['targetId']!=target['targetId'] for t in cd.send('Target.getTargets')['targetInfos'])
  pause(q,remote+'?code=PRIVATE&sentinel=QA_QUERY#QA_FRAGMENT')
  w=c.service_workers[-1];shot(q,'en-remote')
+ expect(q.locator('a.officialAction')).to_have_attribute('href','https://anydesk.com/')
+ expect(q.locator('a.officialAction')).to_have_attribute('target','_self')
  state=str(w.evaluate('Promise.all([chrome.storage.session.get(null),chrome.storage.local.get(null)])'))
  for needle in ['PRIVATE','QA_QUERY','QA_FRAGMENT']:assert needle not in state
  btn(q,'I arranged this. Continue once').click()
@@ -419,8 +421,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  goto(q,remote);goto(q,'https://example.org/quiet');q.wait_for_timeout(400)
  assert q.url.endswith('/quiet')
  closing=c.new_page();goto(closing,remote);closing.close()
- p.wait_for_timeout(250)
- assert len(w.evaluate('chrome.storage.session.get(null)'))<=1
+ p.wait_for_function("async()=>Object.keys(await chrome.storage.session.get(null)).length<=1",timeout=5000)
  localeTo(p,'en')
  p.bring_to_front()
  p.locator('.access').click();p.locator('[data-level=Basic]').click();confirm(p)
