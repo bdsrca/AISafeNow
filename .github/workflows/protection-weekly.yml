@@ -1,0 +1,65 @@
+name: BlueWall protection weekly
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/protection-weekly.yml'
+      - 'maintenance/protection-weekly.js'
+  workflow_dispatch:
+  schedule:
+    - cron: '27 14 * * 1'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Fetch and verify evaluation inputs
+        run: |
+          mkdir -p "$RUNNER_TEMP/weekly-input"
+          cd "$RUNNER_TEMP/weekly-input"
+          curl --fail --silent --show-error --location --retry 2 --max-time 90 --max-filesize 20000000 \
+            'https://archive.ics.uci.edu/static/public/967/phiusiil+phishing+url+dataset.zip' -o uci.zip
+          echo '0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a  uci.zip' | sha256sum -c -
+          python3 - <<'PY'
+          from csv import DictReader
+          from io import TextIOWrapper
+          from zipfile import ZipFile
+          with ZipFile("uci.zip") as archive, archive.open("PhiUSIIL_Phishing_URL_Dataset.csv") as source:
+              with open("historical.tsv", "w", encoding="utf-8") as output:
+                  for row in DictReader(TextIOWrapper(source, encoding="utf-8-sig")):
+                      output.write(f'{1 - int(row["label"])}\t{row["URL"]}\n')
+          PY
+          curl --fail --silent --show-error --location --retry 2 --max-time 60 --max-filesize 2097152 \
+            'https://raw.githubusercontent.com/spider-rs/dragline/HEAD/dist/dragline.json' -o dragline.json
+          curl --fail --silent --show-error --location --retry 2 --max-time 60 --max-filesize 351000 \
+            'https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v4.json' -o v4.json
+      - name: Score the three protection layers
+        run: |
+          mkdir -p artifacts/protection-weekly
+          result=0
+          node maintenance/protection-weekly.js "$RUNNER_TEMP/weekly-input/historical.tsv" \
+            "$RUNNER_TEMP/weekly-input/dragline.json" "$RUNNER_TEMP/weekly-input/v4.json" \
+            artifacts/protection-weekly/report || result=$?
+          if test -f artifacts/protection-weekly/report.md; then
+            cat artifacts/protection-weekly/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$result"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: bluewall-protection-weekly
+          path: |
+            artifacts/protection-weekly/report.md
+            artifacts/protection-weekly/report.json
+          retention-days: 60
+          if-no-files-found: warn
