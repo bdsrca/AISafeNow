@@ -11,8 +11,9 @@ class Fixture(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
     def do_GET(self):
         requests.append((self.path, self.headers))
-        payload = json.dumps(reply).encode()
-        self.send_response(200)
+        news = self.path.endswith("/feeds/briefing.json")
+        payload = json.dumps(briefing_reply if news else reply).encode()
+        self.send_response(briefing_status if news else 200)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Content-Type", "text/plain")
         self.send_header("Content-Length", str(len(payload)))
@@ -25,6 +26,8 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     subprocess.run(["node","tests/keys.js",folder,"worker-"+VERSION+".js"],check=True)
     vectors = json.loads(Path(folder+"/vectors.json").read_text())
     reply = vectors["first"]
+    briefing_reply = vectors["briefing"]
+    briefing_status = 200
     subprocess.run(["openssl","req","-x509","-newkey","rsa:2048","-nodes",
                     "-subj","/CN=raw.githubusercontent.com","-keyout",tmp+"/key",
                     "-out",tmp+"/cert"],check=True,stderr=subprocess.DEVNULL)
@@ -92,6 +95,38 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     check()
     page.wait_for_timeout(300)
     assert len(requests)==4
+    news = c.new_page()
+    origin = w.url.rsplit("/", 1)[0]
+    news.goto(origin + "/briefing.html")
+    toggle = news.get_by_role("switch")
+    expect(toggle).to_have_attribute("aria-checked", "false")
+    expect(news.get_by_role("status")).to_contain_text("Bundled edition")
+    assert len(requests) == 4
+    toggle.click()
+    expect(news.get_by_role("status")).to_contain_text("Verified online edition")
+    expect(news.get_by_role("heading", name="Briefing browser fixture · CVE-2026-10000")).to_be_visible()
+    assert len(requests) == 5 and requests[4][0] == "/bdsrca/AISafeNow/main/feeds/briefing.json"
+    assert not any(requests[4][1].get(k) for k in ["Cookie","Authorization","Referer"])
+    news.reload()
+    expect(news.get_by_role("status")).to_contain_text("Verified online edition")
+    assert len(requests) == 5
+    briefing_reply = dict(vectors["briefing"], signature="x"*88)
+    w.evaluate("chrome.storage.local.remove('briefingAttempt')")
+    news.reload()
+    expect(news.get_by_role("status")).to_contain_text("Showing the last verified edition")
+    assert len(requests) == 6
+    briefing_status = 503
+    w.evaluate("chrome.storage.local.set({briefingError:false}).then(()=>chrome.storage.local.remove('briefingAttempt'))")
+    news.reload()
+    expect(news.get_by_role("status")).to_contain_text("Showing the last verified edition")
+    assert len(requests) == 7
+    toggle.click()
+    expect(toggle).to_have_attribute("aria-checked", "false")
+    w.evaluate("chrome.storage.local.remove('briefingAttempt')")
+    news.reload()
+    expect(toggle).to_have_attribute("aria-checked", "false")
+    assert len(requests) == 7
+    print("D22 Briefing consent, request privacy, daily limit, signature, offline fallback and opt-out passed")
     c.close()
     server.shutdown()
     print("Signed online update, default fresh install, grouped v4 DNR, cooldown, bad signature, withdrawal and opt-out passed")

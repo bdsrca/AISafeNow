@@ -5,6 +5,7 @@ import { reminders, checkBlocking } from "./check.js";
 import { level, warnings, waitUntil } from "./levels.js";
 import { groups, plan, regional, setId, countDay } from "./region.js";
 import trust from "./trust.json" with { type: "json" };
+import { createBriefingUpdates } from "./briefing-updates.js";
 import { download, due } from "./updates.js";
 import { verifyList, reconcileList } from "./threat.js";
 import data from "./data.json" with { type: "json" };
@@ -25,6 +26,7 @@ const {
   tabs,
   declarativeNetRequest: dnr,
 } = chrome;
+const briefingUpdates = createBriefingUpdates(local);
 const enabled = () => permissions.contains({ permissions: ["webNavigation"] });
 const page = (name) => runtime.getURL(name + ".html");
 const warning = (ref) => page("warning") + "#" + ref;
@@ -675,6 +677,7 @@ async function handle(m, s) {
     return true;
   }
   if (m.type === "clear" && settings) {
+    await briefingUpdates.clear();
     await local.remove(["hadAccess","accessLost"]);
     await permissions.remove({ permissions: ["webNavigation"] });
     await revoke();
@@ -725,6 +728,15 @@ async function handle(m, s) {
   return true;
 }
 runtime.onMessage.addListener((m, s, reply) => {
+  if (s.id === runtime.id && s.frameId === 0 && s.url === page("briefing")) {
+    const action = m.type === "briefingState" ? briefingUpdates.state() :
+      m.type === "briefingRefresh" ? briefingUpdates.refresh() :
+      m.type === "briefingToggle" && typeof m.on === "boolean" ? briefingUpdates.toggle(m.on) : null;
+    if (action) {
+      action.then(reply, () => reply(null));
+      return true;
+    }
+  }
   serial(() => handle(m, s)).then(reply, () => reply(null));
   return true;
 });

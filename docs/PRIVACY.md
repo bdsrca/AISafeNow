@@ -1,6 +1,6 @@
 # BlueWall privacy policy · version 1.6.0
 
-**Check a link.** A pasted address is used only in the extension page to check built-in rules, local warning patterns and any verified cached list. BlueWall neither visits nor sends the pasted address and does not save it. The safety briefing is packaged with the extension. Choosing an official link or an article opens the named external site.
+**Check a link.** A pasted address is used only in the extension page to check built-in rules, local warning patterns and any verified cached list. BlueWall neither visits nor sends the pasted address and does not save it. The safety briefing has a packaged offline edition. Its separate update switch starts off. With the switch enabled, opening the briefing can request a fixed public GitHub URL at most once per 24 hours. GitHub can see ordinary network metadata including your IP address. BlueWall sends no visited addresses, identifiers or preferences, and stores only the briefing choice, update status and verified public edition. Choosing an official link or an article opens the named external site.
 
 
 This extension runs locally in your regular desktop Chrome profile. There is no user account, synchronization, telemetry, advertising, server, automated report, profiling service, sale or sharing of data. It does not inspect web page text, typed passwords, mail, files, calls or device codes.

@@ -88,9 +88,11 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
     expect(address).to_have_value("")
     expect(page.get_by_role("status")).to_be_empty()
     page.goto(base + "briefing.html")
-    expect(page.locator("article")).to_have_count(2)
+    expect(page.locator("article")).to_have_count(3)
+    expect(page.locator(".briefingToggle")).to_have_attribute("aria-checked", "false")
     for link in page.locator("article a").all():
-        assert link.get_attribute("href").startswith("https://consumer.ftc.gov/consumer-alerts/")
+        assert link.get_attribute("href").startswith(("https://consumer.ftc.gov/consumer-alerts/",
+            "https://www.cyber.gc.ca/en/alerts-advisories/", "https://github.com/cisagov/kev-data"))
         assert link.get_attribute("rel") == "noopener noreferrer"
     assert len(browser.pages) == tabs_before
     assert not any(url for url in external_requests[requests_before:]

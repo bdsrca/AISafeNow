@@ -1,5 +1,12 @@
 # 1.7.1
 
+## 1.7.3
+
+- Offer opt-in signed briefing updates when the page opens, limited to once per day. Keep the last verified edition or the bundled copy when updates fail.
+- Include official cyberattack campaign notices and known-exploited vulnerability records. GitHub Actions checks the selected official feeds daily and publishes a signed edition when the selected stories change.
+- Test reminder permissions, briefing consent, signature validation, fallback and upgrades from 1.7.2. The briefing remains manually opened.
+
+
 ## 1.7.2
 
 - Check a pasted link locally before opening it. The preview displays the actual host and checks the default rules, verified cached list and local warning patterns without visiting or saving the address.

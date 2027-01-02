@@ -13,7 +13,7 @@ def require(ok,reason):
 def manifest(m,v):
  require(m['version']==v and m['manifest_version']==3,'version')
  require(sorted(m['permissions'])==['declarativeNetRequest','storage'] and m['optional_permissions']==['webNavigation'],'permission drift')
- require(m['incognito']=='not_allowed' and m['content_security_policy']=={'extension_pages':"default-src 'self'; script-src 'self'; object-src 'none'; connect-src https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v4.json; base-uri 'none'; form-action 'none'"},'CSP or private window change')
+ require(m['incognito']=='not_allowed' and m['content_security_policy']=={'extension_pages':"default-src 'self'; script-src 'self'; object-src 'none'; connect-src https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v4.json https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/briefing.json; base-uri 'none'; form-action 'none'"},'CSP or private window change')
  require(not set(m)-set('manifest_version name version description default_locale minimum_chrome_version incognito permissions optional_permissions background action options_page icons content_security_policy declarative_net_request'.split()),'unexpected manifest property')
  require(m['background']=={'service_worker':'worker-'+v+'.js','type':'module'} and m['action']=={'default_popup':'popup.html'} and m['options_page']=='settings.html','entry point')
 def verify(path,expected=None):
@@ -72,7 +72,7 @@ def verify(path,expected=None):
    if f!='release.json':require(sha256(b).hexdigest()==rel['hashes'][f],'resource digest')
    if f.endswith(('.js','.html','.json','.css','.svg')):
     if f == m['background']['service_worker']:
-     require(b'AI research audit' not in b and b'publicationEffect' not in b,'research model leaked');require(len(re.findall(rb'\bfetch\(',b))==1 and b'https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v4.json' in b,'expected one fixed update client')
+     require(b'AI research audit' not in b and b'publicationEffect' not in b,'research model leaked');require(len(re.findall(rb'\bfetch\(',b))==1 and all(endpoint in b for endpoint in [b'https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/v4.json', b'https://raw.githubusercontent.com/bdsrca/AISafeNow/main/feeds/briefing.json']),'expected fixed signed update clients')
     else:
      require(not re.search(rb'\bfetch\(',b),'unexpected network client')
     require(not re.search(rb'PRIVATE KEY|localhost:|127\.0\.0\.1|demobank\.example|storage\.sync|XMLHttpRequest|sendBeacon|WebSocket\(|<script[^>]+https?://|QA_FRAGMENT|555-0100',b),'unexpected network or test marker')
